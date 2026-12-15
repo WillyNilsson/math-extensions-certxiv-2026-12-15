@@ -13,3 +13,7 @@ rev = "0df444a360eaa60ab8c11dca51a86af692955474"
 
 [[lean_lib]]
 name = "FixedQuery"
+
+[[lean_lib]]
+name = "OAI"
+globs = ["OAI.NumberTheory.SingleFold.+"]

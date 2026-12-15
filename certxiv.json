@@ -2,7 +2,14 @@
   "checks": [
     {
       "run": "verify.py",
+      "timeout_seconds": 120
+    },
+    {
+      "run": "table_excerpt.py",
       "timeout_seconds": 45
     }
+  ],
+  "lean": [
+    "lean"
   ]
 }

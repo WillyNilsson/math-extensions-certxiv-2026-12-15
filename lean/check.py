@@ -1,18 +1,22 @@
-"""Independent, sequential build and kernel replay of the FixedQuery target."""
+"""Independent, dependency-ordered build and kernel replay of the FixedQuery target."""
 import argparse
 import hashlib
 import json
 import os
 from pathlib import Path
 import subprocess as sp
+import sys
 import tempfile
 from graphlib import TopologicalSorter
+from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
 
 ROOT = Path(__file__).resolve().parent
 os.chdir(ROOT)
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("--packages", type=Path, default=ROOT / ".lake/packages",
                     help="pinned Lake package directory after cache get")
+parser.add_argument("--jobs", type=int, default=3, choices=(1, 2, 3, 4),
+                    help="Prover processes for independent modules. Use 1 for low memory.")
 parser.add_argument("--write", action="store_true", help="refresh theorem registry after successful audit")
 args = parser.parse_args()
 packages = args.packages.resolve()
@@ -32,27 +36,57 @@ for pkg in manifest["packages"]:
         raise SystemExit(f"Wrong revision in {pkg['name']}")
     paths.append(dep / ".lake/build/lib/lean")
 
-files = [*sorted(Path("FixedQuery").glob("*.lean")), Path("FixedQuery.lean")]
+sp.run([sys.executable, "-I", "-S", "-B", "vendor/check.py"], check=True)
+local = sorted(Path("FixedQuery").glob("*.lean"))
+upstream = sorted(Path("OAI/NumberTheory/SingleFold").glob("*.lean"))
+files = [*local, *upstream, Path("FixedQuery.lean")]
 sources = {str(f.with_suffix("")).replace("/", "."): f for f in files}
 deps = {m: {line.split()[1] for line in f.read_text().splitlines()
-            if line.startswith("import FixedQuery.")} for m, f in sources.items()}
-if deps["FixedQuery"] != set(sources) - {"FixedQuery"}:
+            if line.startswith(("import FixedQuery.", "import OAI."))} for m, f in sources.items()}
+if deps["FixedQuery"] != {f"FixedQuery.{f.stem}" for f in local}:
     raise SystemExit("Every local module must occur in the umbrella")
+reachable = {"FixedQuery"}
+for mod in reversed(tuple(TopologicalSorter(deps).static_order())):
+    if mod in reachable:
+        reachable.update(deps[mod])
+if reachable != set(sources):
+    raise SystemExit("Local or vendor module missing from the imported closure")
 inputs = files + list(map(Path, ("lean-toolchain", "lakefile.toml", "lake-manifest.json",
-                                "Audit.lean", "check.py")))
+                                "Audit.lean", "check.py", "vendor/check.py",
+                                "vendor/manifest.json", "vendor/LICENSE")))
 def hashes():
     return {str(p): hashlib.sha256(p.read_bytes()).hexdigest() for p in inputs}
 
 before = hashes()
 with tempfile.TemporaryDirectory(dir=build) as temp:
     out = Path(temp)
-    (out / "FixedQuery").mkdir()
+    for directory in {p.parent for p in files}:
+        (out / directory).mkdir(exist_ok=True, parents=True)
     env["LEAN_PATH"] = os.pathsep.join(map(str, [out, *paths]))
     flags = ["lean", "-j1", "-DwarningAsError=true", "-DautoImplicit=false"]
-    for mod in TopologicalSorter(deps).static_order():
-        print("Checking", mod, flush=True)
+    def compile_module(mod):
         f = sources[mod]
         sp.run([*flags, "-o", out / f.with_suffix(".olean"), f], check=True, env=env)
+        return mod
+
+    order = TopologicalSorter(deps)
+    order.prepare()
+    with ThreadPoolExecutor(max_workers=args.jobs) as pool:
+        running = set()
+        ready = set()
+        while order.is_active():
+            ready.update(order.get_ready())
+            # Minimize idle time on the long dependency chain in SingleFold.
+            for mod in sorted(ready, key=lambda x: (not x.startswith("OAI."), x)):
+                if len(running) >= args.jobs:
+                    break
+                ready.remove(mod)
+                running.add(pool.submit(compile_module, mod))
+            done, running = wait(running, return_when=FIRST_COMPLETED)
+            for task in done:
+                mod = task.result()
+                print("Checked", mod, flush=True)
+                order.done(mod)
     with (build / "audit.txt").open("w") as log:
         sp.run([*flags, "Audit.lean"], env=env, stdout=log, check=True)
     records = [json.loads(line[6:]) for line in (build / "audit.txt").read_text().splitlines()
@@ -63,9 +97,12 @@ with tempfile.TemporaryDirectory(dir=build) as temp:
     print("Replaying from an empty environment", flush=True)
     sp.run(["leanchecker", "--fresh", "-v", "FixedQuery"], env=env, check=True)
     print("Kernel replay passed", flush=True)
-if hashes() != before:
+if (hashes() != before or sorted(Path("FixedQuery").glob("*.lean")) != local or
+        sorted(Path("OAI/NumberTheory/SingleFold").glob("*.lean")) != upstream):
     raise SystemExit("Sources changed during replay")
-data = {"files": before, "modules": len(files) - 1, "public_rows": len(rows),
+vendor_count = sum(r["module"].startswith("OAI.") for r in rows)
+data = {"files": before, "modules": len(local), "vendor_modules": len(upstream),
+        "public_rows": len(rows), "vendor_rows": vendor_count,
         "replay": "leanchecker --fresh -v FixedQuery", "theorems": rows}
 payload = json.dumps(data, ensure_ascii=False, indent=2) + "\n"
 registry = Path("theorems.json")
@@ -74,4 +111,5 @@ if args.write:
 elif payload != registry.read_text():
     (build / "actual.json").write_text(payload)
     raise SystemExit("Mismatch against theorems.json. Inspect build/actual.json")
-print(f"{len(files)-1} modules, {len(rows)} public theorem rows. All local declarations audited.")
+print(f"{len(local)} FixedQuery modules, {len(rows)-vendor_count} public rows. "
+      f"{len(upstream)} OpenAI modules, {vendor_count} public rows. All declarations audited.")

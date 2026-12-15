@@ -10,7 +10,7 @@ run_cmd do
   let env ← getEnv
   let mut count := 0
   for mod in env.header.moduleNames, data in env.header.moduleData do
-    if !(`FixedQuery).isPrefixOf mod then continue
+    if !(`FixedQuery).isPrefixOf mod && !(`OAI.NumberTheory.SingleFold).isPrefixOf mod then continue
     for name in data.constNames do
       let some info := env.find? name | throwError "Cannot inspect {name}"
       if let .axiomInfo _ := info then throwError "Local axiom {name}"
