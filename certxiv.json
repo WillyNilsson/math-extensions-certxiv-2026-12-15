@@ -35,6 +35,10 @@
     {
       "run": "frontier/fixed-v2/verify.py",
       "timeout_seconds": 45
+    },
+    {
+      "run": "frontier/fixed-v3/verify.py",
+      "timeout_seconds": 45
     }
   ]
 }

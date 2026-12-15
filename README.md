@@ -34,7 +34,7 @@ The [first editions and original manifest](https://github.com/WillyNilsson/math-
 
 ## Reproduce the checks
 
-Use Python 3.11 or later at the repository root. Read the nine entries from the manifest, check every checksum and compare the complete output of each isolated script with its own archived transcript.
+Use Python 3.11 or later at the repository root. Read the ten entries from the manifest, check every checksum and compare the complete output of each isolated script with its own archived transcript.
 
 ```sh
 python3 - <<'PYTHON'
@@ -61,6 +61,10 @@ Each folder contains the matching PDF and self-contained LaTeX source. Run pdfLa
 The [research repository](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions) holds the original notes and supervision history. See the [integration record](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/pull/39) and [edition dossier](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/main/research/supervision/2026-12-15-december-math).
 
 ## Fixed queries and two jumps
+
+[Third edition](frontier/fixed-v3/fixed-query-v3.pdf) · [LaTeX](frontier/fixed-v3/fixed-query-v3.tex) · [six revisions and new theorem](frontier/fixed-v3/RESPONSE.md) · [Lean sources and verification scope](frontier/fixed-v3/lean) · [replay](frontier/fixed-v3/verify.py).
+
+Theorem 8.4 gives the sharp asymptotic error bound for successive computable solver proposals without labelled examples. The [Lean registry](frontier/fixed-v3/lean/theorems.json) records exact types and assumptions separately from the finite checks. The archived [proof project](frontier/fixed-v3/lean) includes a complete proof of Theorem 1.3 and partial formalizations of the main result.
 
 [Second edition](frontier/fixed-v2/fixed-query-v2.pdf) · [LaTeX](frontier/fixed-v2/fixed-query-v2.tex) · [scope of every finite test and response to the referee](frontier/fixed-v2/RESPONSE.md) · [primary sources](frontier/fixed-v2/source-map.json) · [additional replay](frontier/fixed-v2/verify.py).
 

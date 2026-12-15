@@ -1,0 +1,2 @@
+{"parity": 8385, "powers": 693, "prefix_errors": 45057, "simultaneous": 93312}
+Finite counts, shared residues and power gates only.

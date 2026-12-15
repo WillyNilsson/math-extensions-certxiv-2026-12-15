@@ -1,0 +1,525 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs,microtype}
+\usepackage[letterpaper,margin=1.12in,headheight=14pt]{geometry}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[pdfencoding=auto,colorlinks=true,linkcolor=MidnightBlue,citecolor=MidnightBlue,urlcolor=MidnightBlue]{hyperref}
+\hypersetup{pdftitle={Every fixed query is computable, but the theory needs two jumps},pdfauthor={Willy Nilsson}}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\U}{U_B}
+\newcommand{\Inf}{\mathsf{INF}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\title[Fixed queries and two jumps]{Every fixed query is computable,\\ but the theory needs two jumps}
+\author{Willy Nilsson}
+\address{Independent researcher}
+\date{December 15, 2026, third edition}
+\thanks{Willy Nilsson directed the research. ChatGPT and Codex developed the mathematical arguments, wrote the software and drafted the article. The collaboration included a prior working derivation of the target tables, single-fold encoding and compiler obstruction. This paper presents proposed proofs with AI scrutiny and finite checks. Parts of the proof have been checked in Lean. The final section specifies the remaining gaps in formal coverage. Independent expert review is open.}
+\begin{document}
+\begin{abstract}
+Let $B\ge2$ be an integer. In additive arithmetic with the unary predicate $\{nB^n:n\ge0\}$, every first-order definable relation is recursive. The complete theory has degree $0''$, and precisely this oracle strength is needed to compile formulas into ordinary decision algorithms, even for existential formulas. Every fixed existential query is polynomial-time. For every total computable time bound some fixed unary query with one quantifier alternation exceeds that bound. For either answer, the displayed definitions have a unique winning leading tuple. The lower bound on witness size concerns that presentation. One family has this uniqueness at every coefficient and realizes the full compiler lower bound. On its initial-segment subfamily even repeated computable revisions of a solver have optimal worst-case asymptotic error $1/2$ on growing prefixes. The computability conclusion extends to any finite family of integer linear recurrence ranges whose roots of unity are simple. Its proof reduces arbitrary alternations to a finite prefix followed by a suffix of a fixed computable word. The restriction on roots of unity is sharp. Replacing $nB^n$ by $nB^n+n$ makes multiplication positive existentially definable. We also obtain a single-fold linear representation, lower bounds on explicit witnesses and a compiler for three restricted variables.
+\end{abstract}
+\maketitle
+
+\section{Which part of the question can carry a program?}
+Write $\PP=(\N,0,1,+,<)$, with $0\in\N$. The set
+\[
+  U_2=\{0,2,8,24,64,160,\ldots\}
+\]
+illustrates a difference between two ways of asking arithmetic questions. Consider any one fixed formula $\varphi(x)$ about addition and membership in $U_2$. There exists an ordinary algorithm for all its numerical inputs $x$. Give a computer the task of producing such an algorithm from the formula, and even an oracle for the halting problem is insufficient.
+
+For $B\ge2$ put $T_n=B^n$, $A_n=nB^n$, $\U=\{A_n:n\in\N\}$ and $\mathcal M_B=(\PP,\U)$. A fixed query is the relation on numerical inputs defined by a fixed first-order formula, with all quantified variables ranging over $\N$. Numerals are allowed. There is no operation taking the index of a sequence value. A compiler must return code for an ordinary total decision procedure. Any oracle is available only while writing that code.
+
+\begin{theorem}\label{main}
+For every fixed integer $B\ge2$ the following assertions hold.
+\begin{enumerate}
+\item Every fixed query in $\mathcal M_B$ is recursive, in every finite arity. Fixed existential queries take polynomial time in binary input length.
+\item The set of true sentences is many-one complete for the sets truth-table reducible to the canonical jump set $J$ defined below. In particular its Turing degree is $0''$. The existential theory has degree $0'$.
+\item An oracle can compile all first-order queries if and only if it computes $0''$. This equivalence persists for compiling just existential queries, even if a polynomial running time is required for each output program.
+\item For every total computable function $f\colon\N\to\N$ there exists a fixed unary $\exists\forall$ query outside deterministic time $O(1+f(L))$, where $L$ is the binary input length. Both answers admit $\exists\forall$ definitions with exactly one leading tuple for the true answer, with a choice of presentation forcing more than $f(L)$ bits in a coordinate at every input. Each block may contain several variables.
+\end{enumerate}
+\end{theorem}
+
+In particular, the quantifiers in (4) are $\forall f\,\exists\varphi_f$. No fixed decidable predicate can outrun all computable bounds. Truth-table reducibility here means a computable finite list of nonadaptive oracle queries with a computable Boolean rule for combining their answers. Its length may depend on the input. Fix an acceptable numbering of oracle programs. Put $K=\{e:M_e^\varnothing(e)\downarrow\}$ and $J=\{e:M_e^K(e)\downarrow\}$. Their Turing degrees are $0'$ and $0''$. Every truth-table comparison with the second jump in this article uses the specific set $J$. A choice of an arbitrary representative of its Turing degree would not justify the same comparison. We recall the completeness fact used below in Section~\ref{sec:degrees}.
+
+\begin{theorem}\label{general}
+Expand $\PP$ by the nonnegative ranges of finitely many integer linear recurrence sequences, each satisfying a monic integral recurrence whose roots of unity have multiplicity at most one. Every fixed first-order query in this expansion is recursive. Sentence truth reduces by a truth table to $J$, and $0''$ suffices for compilation. The reductions are uniform on the stated presentations. Fixed existential queries with only positive occurrences of the range predicates take polynomial time.
+\end{theorem}
+
+\begin{theorem}\label{contrast}
+Let $P,Q\in\Q[X]$ be nonconstant, with $P$ of positive leading coefficient and $P(n)B^n+Q(n)$ integral for $n\in\N$. In $\PP$ with the nonnegative range of this sequence, multiplication on $\N$ is positive existentially definable. In particular this holds for $nB^n+n$.
+\end{theorem}
+
+The last example has a double root at $1$. Thus the simplicity requirement in Theorem~\ref{general} cannot be relaxed even to multiplicity two throughout the class. We give no dichotomy for individual sequences outside the hypothesis. For instance the range of $n$ itself adds nothing.
+
+Karimov, Nieuwveld and Ouaknine \cite[Section 1.4]{KNO} identified $n2^n$ as a concrete open case of first-order decidability. The two passages on \href{https://arxiv.org/pdf/2609.20415\#page=9}{p.~9} of \cite{KNO} concern different languages. For multiplicatively dependent distinct roots they use the function $n\mapsto\rho^n$ and say the structure \textquotedblleft has a decidable first-order theory by Sem\"enov's criterion.'' In the following repeated-root case $D=0$, for the \emph{range} language, they write \textquotedblleft A concrete open example is $u_n=n2^n$''. They give the recurrence $u_{n+2}=4u_{n+1}-4u_n$. We refer to the open status reported there. The earlier paper \cite[Section 7]{RT} proposed a positive existential reduction and a single varying matrix entry. We give the needed arithmetic argument here, with unique witnesses and no disjunction in its homogeneous encoding. The main new issue is the upper bound with arbitrary quantifier alternation. A finite table for existential questions does not explain why a fixed formula with alternating quantifiers is computable. In particular, witnesses far beyond the numerical inputs can carry information about the next event in a computation.
+
+\section{From arithmetic to a word of finite blocks}\label{sec:blocks}
+
+We use the following separation property. Suppose the unary predicates are the nonnegative ranges of finitely many computable integer sequences $F_j(n)$. We may split off bounded, computable contributions from finite sets of values, by cases on the individual indices. Thus $F_j$ below denotes the remaining part, with a fixed common denominator allowed and cleared in each test. Let $u_0<u_1<\cdots$ be computable positive integers. For each fixed finite collection of integer linear tests, require that from some stage $i_0$ onwards the following holds for every $i\ge i_0$.
+\begin{quote}
+In each test assign any subset of terms to indices $n<u_i$ and a disjoint subset to indices $n\ge u_{i+1}$. Omit the other terms. If the high sum is nonzero its absolute value exceeds the sum of absolute values of the low terms plus $2^i$.
+\end{quote}
+All coefficients are fixed and there are only finitely many term slots. The threshold may be ineffective. Failure at a given cut is computably enumerable by searching tuples. For $A_n=nB^n$ one can take $u_i=2^{i+1}$. The high sum is divisible by $B^{2u_i}$ and the sum of absolute low terms is at most a fixed multiple of $u_i B^{u_i}$. Section~\ref{sec:subspace} treats the general case.
+
+\begin{lemma}\label{val}
+One can effectively replace all quantifiers over ordinary values by quantifiers over indices, leaving Boolean combinations of affine comparisons and fixed-modulus congruences in the free values and sequence outputs. Computable unary tests on individual indices may be retained.
+\end{lemma}
+\begin{proof}
+Replace range tests by existential equalities with sequence values. First write equality as two weak inequalities and remove strict inequalities by unit shifts. Work from the inside out as in \cite{RT}. For $\exists y\in\N$ followed only by index quantification, let $q$ be a common positive multiple of all congruence moduli. If the least successful $y$ is at least $q$, the truth value changes between $y-q$ and $y$. Some comparison must change for some assignment of the inner indices. Otherwise every atomic value at every such assignment agrees. Orient that comparison, allowing negation, as $a y\le D$ with $a>0$. Then $y=\lfloor D/a\rfloor+j$ for some $1\le j\le q$. Try all these candidates with fresh existential copies of the indices used in $D$, and all $0\le y<q$. Retain nonnegativity and recheck the full inner formula. Split on $D\bmod a$ and clear denominators, scaling moduli too. Universal quantifiers follow by negation. A bounded contribution split off from a sequence can now be handled by unary cases.
+\end{proof}
+
+\subsection*{The block representation}
+Fix a formula after the lemma. For ordinary input $\mathbf b$ choose $s\ge i_0$ sufficiently large that every constant part, including the free input contribution, has absolute value at most $2^s$. Partition the index set into blocks
+\[
+ I_0=[0,u_s),\qquad I_j=[u_{s+j-1},u_{s+j})\quad(j\ge1).
+\]
+Indices are called points. Keep a distinguished point in block zero representing the constant parts of comparisons, even when a constant vanishes. For a test with a fixed tuple of points, list the occupied blocks including block zero. Join successive occupied blocks into runs when their numbers differ by one. The sign of the sum is the sign of the highest run with nonzero sum, or zero if none exists. Indeed, one empty block separates that run from all lower terms. If it is the first run, all higher sums have already vanished. Congruences can be evaluated from separate residues of individual terms, keeping the input residue in block zero.
+
+The number of occupied blocks in one test is bounded by the number of point slots plus one. There are finitely many orders, coincidences and choices of adjacency of their block numbers, all expressible in first-order order logic on the block numbers. Within one run the sign test is a computable relation on points in a bounded window. The sign of a higher run uses no data from the input. The following projection argument accounts for repeated quantifier alternation.
+
+\begin{lemma}\label{project}
+After the point quantifiers are eliminated, truth is equivalent to a fixed first-order sentence over an ordered word of finitely many unary colors. The word is a computable finite prefix depending on the input followed by a suffix, starting at a computable position given $s$, of a single computable infinite word independent of the input.
+\end{lemma}
+\begin{proof}
+Maintain Boolean combinations of two kinds of tests.
+\begin{enumerate}
+\item Word formulas in the block numbers of the free points, with order and finitely many unary colors.
+\item Local tests on nonempty tuples of points. Each test is false beyond a fixed block diameter $R$ and is computed by a finite procedure inside that diameter. Far enough from the first block it uses only the absolute block labels $s+j-1$ and the actual points, by a rule independent of $s,\mathbf b$. A test with input dependence can be made to include the distinguished point.
+\end{enumerate}
+For colors we require the analogous property of eventual independence from the start, with a fixed finite exceptional prefix. The block representation gives the initial invariant, including unary congruence tests. We can enlarge $R$ to cover all current local tests.
+
+To eliminate one existential point $x$, take disjunctive normal form. In each conjunction keep the word formula with the block of $x$ as a variable. Split the other free points, including the distinguished point, according to whether their block is within distance $R$ of that of $x$. For near points specify the exact signed differences. All of these conditions belong to the word language. Any local atom involving $x$ and a far point is false, with its negation true. Keep local literals independent of $x$ outside the projection.
+
+If there is a near point, its specified difference fixes the block of $x$. Existentially quantify its block number in the word condition with those differences imposed. Project the remaining local literals involving $x$ together by a finite search through that one block. The result is a local test on the near points of diameter at most $2R$, taken false outside the specified configuration. The two projections agree on the block because it was unique. If there is no near point, all remaining local tests involving $x$ concern $x$ alone. The simultaneous search in its block defines a new unary color. Include this color in the word condition before quantifying the block number. This covers empty conjunctions as well.
+
+Each finite search accesses only a bounded number of neighboring blocks. Increasing the exceptional prefix by the maximal distance used keeps the invariant, including when a required predecessor block is absent. Negation and disjunction preserve the Boolean form. At the end, tests on the distinguished point alone can be placed in colors of the first block. The number of colors and exceptional prefix length are bounded effectively by the construction. On all later blocks the color algorithms use their absolute labels and bounded neighborhoods by the same rules for all inputs. Explicitly, if the exceptional prefix has length $H\ge1$, let letter $i$ of the common word be the colors at block $i+1$ for $s=0$ and zero input. These raw finite computations exist even where separation is invalid. The actual tail from block $H$ is the suffix starting at absolute position $s+H-1$. This proves the claimed description.
+\end{proof}
+
+\begin{lemma}\label{automata}
+Under separation, each fixed query is recursive. With $0''$ one can produce a decider. Sentence truth is truth-table reducible to $0''$, uniformly given the computable presentations and cuts, under the promise of separation.
+\end{lemma}
+\begin{proof}
+The effective B\"uchi and McNaughton theorems \cite{Thomas,McN} turn the fixed word sentence into a deterministic Muller automaton. Its acceptance is a Boolean function of the states visited infinitely often. There is no assumption of periodicity on the common word.
+
+For each pair $(i,q)$ run the automaton on the common word starting at absolute position $i$ in state $q$. Identify two such pairs if the runs meet in the same state at a common absolute time at or after both starts. This is an equivalence relation by determinism, and equivalent pairs have the same acceptance bit. There are at most as many classes as states. Otherwise at a time after the starts of a finite list of too many inequivalent runs two must coincide.
+
+For a fixed query store one representative per class and its acceptance bit. Compute the prefix on the new input and the resulting pair at the start of the common suffix. Advance this run and the representative runs, synchronizing by absolute time, until a match occurs. This always terminates. The representatives, their bits and a valid initial threshold are finitely many constants for this one program.
+
+A $0'$ oracle finds a threshold by asking whether a failing cut exists beyond a proposed stage. Existence of $k$ pairwise nonmerging runs is $\Sigma^0_2$, by guessing start pairs and requiring disagreement at all common times. Use $0''$ to find the maximum $k$, then find representatives by testing individual lists with $0'$. Whether a state occurs infinitely often is $\Pi^0_2$, giving all acceptance bits with $0''$.
+
+For the truth-table assertion we must avoid adaptive threshold selection. Construct the automaton independently of the threshold. On a given sentence let $s_r$ be the maximum of the required bound for the constants, zero, and one more than each failing cut found in the first $r$ steps of a dovetailed search. There are only finitely many bad cuts, so $s_r$ stabilizes at a valid choice. Compute the state at time $r$ by running from the start on the word for $s_r$. All such finite computations terminate even for an invalid early estimate. Eventually these states agree term by term with the run for the final estimate. For each state ask in parallel whether it occurs infinitely often in this computable sequence. These finitely many $\Pi^0_2$ answers suffice.
+\end{proof}
+
+\section{Separation for recurrence ranges}\label{sec:subspace}
+
+The key cancellation estimate must allow indices on very different scales, several sequences and polynomial coefficients. The number of terms in one comparison is fixed.
+
+\begin{lemma}\label{exp}
+Fix a finite list of exponential polynomial terms $P_j(n)\beta_j^n$ in a number field, where each $\beta_j$ is a nonzero algebraic integer that is not a root of unity. Consider sums of sublists at arbitrary nonnegative indices whose total $y$ is rational. Delete zero terms and vanishing subsums until no nonempty zero subsum remains. There is $c>0$ such that if $y\ne0$ and the largest surviving index $N$ is sufficiently large, then $|y|\ge\exp(cN)$.
+\end{lemma}
+\begin{proof}
+Scale once by a positive integer to make all polynomial coefficients integral over $\Z$, keeping the name $y$ for the scaled total. Let $x_j$ denote the surviving terms. Take a normal containing field $K$ and $S$ containing the infinite places and all prime divisors of the bases. Use product-formula absolute values normalized by $[K:\Q]$. Set $Y=\max_{\sigma,j}|\sigma x_j|$ using the ordinary complex absolute value over embeddings. Every base has a conjugate of modulus greater than one by Kronecker's theorem. For a surviving term at index $N$ the polynomial factor at that embedding is bounded below away from zero for all sufficiently large $N$. Thus $\log Y\gg N$ uniformly over the finitely many choices.
+
+Here is the precise estimate we use.\footnote{J.-H. Evertse, \emph{On sums of $S$-units and linear recurrences}, Compositio Math. 53 (1984), no.~2, 225--244, \href{https://www.numdam.org/item/CM_1984__53_2_225_0.pdf\#page=5}{Theorem 2, p.~228, NUMDAM CM\_1984\_\_53\_2\_225\_0}.} Write $d=[K:\Q]$. At a real or complex place use ordinary modulus to the power $\lambda_v=1/d$ or $2/d$ respectively. At a prime ideal $\mathfrak p$ use $(\mathrm{N}\mathfrak p)^{-\operatorname{ord}_{\mathfrak p}(\cdot)/d}$. For a fixed number of algebraic integers $x_j$ in $K$, with no nonempty zero subsum, every nonempty $T\subseteq S$ and $\epsilon>0$, one has
+\[
+ \left(\prod_{w\in S}\prod_j|x_j|_w\right)
+ \prod_{v\in T}\left|\sum_j x_j\right|_v
+ \ \ge\ c_\epsilon\left(\prod_{v\in T}\max_j|x_j|_v\right)
+ \left(\max_{\sigma,j}|\sigma x_j|\right)^{-\epsilon}.
+\]
+In the source, \textquotedblleft for each non-empty subset $T$ of $S$'' precedes the integral-vector and subsum conditions. The source vector has $n+1$ entries. Here that number is the surviving sublist length. Its maximum conjugate norm is precisely $Y$ after the one-time clearing of denominators. In the notation on p.~225 the local absolute value on a rational number is the one at the place below raised to $[K_v:\Q_p]/[K:\Q]$. This is our normalization, including the factor two at a complex place. No additional exponent of the degree enters the height. The positive constant may depend on the field, $S$, the number of terms and $\epsilon$. All entries here are integral after scaling, and deletion gives the subsum condition. Only the bases need be $S$-units in our application. Take $T=\{v\}$ for an archimedean place attaining $Y$. The right side becomes $c_\epsilon Y^{\lambda_v-\epsilon}$ and the sum factor on the left becomes $|y|^{\lambda_v}$. The total is rational, which is essential in using its ordinary magnitude at this place. Each base is an $S$-unit. For the polynomial factors the finite-place factors are at most one by integrality, and the archimedean product is at most polynomial in $1+N$. Take $\epsilon$ less than half the smallest archimedean weight. This gives the asserted bound, absorbing the initial scaling and taking the worst of finitely many constants. A single surviving term also gives the conclusion directly.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{general}, apart from the time bound]
+After a finite transient the standard recurrence expansion is a sum of terms as in Lemma~\ref{exp} and a periodic component. The periodic component is rational by Galois invariance and has bounded denominator. Treat it and any finite transient by unary cases and clear common denominators. For instance, isolate the torsion factors of the minimal polynomial, split the corresponding component by the Chinese remainder theorem on the shift and compute its finite period. These are effective operations on algebraic numbers. We may set the remaining functions to zero on the initial exceptional indices. No high index is then exceptional once the threshold is large.
+
+Every nonzero high sum is rational, and after deleting vanishing subsums its largest surviving index is still at least the least allowed high index. By Lemma~\ref{exp} its magnitude is at least exponential in that lower bound. Low terms with indices below $u_i$ have aggregate magnitude at most $\exp(Cu_i)$ for a fixed $C$. Thus $u_0=2$, $u_{i+1}=2^{u_i}$ gives separation. Lemmas~\ref{val}--\ref{automata} apply. If all the remaining terms vanish, the separation assertion is vacuous.
+\end{proof}
+
+The proof also works for arbitrary computable sequences with effectively growing common tail divisors. Suppose for each $H$ we can find a cutoff and an integer $d>H$ dividing all values of all sequences beyond that cutoff. Given $u_i$, request
+$d>2^i(1+\max_{j,n<u_i}|F_j(n)|)$ and put $u_{i+1}$ beyond both $u_i$ and the returned cutoff. For any fixed list of tests this absorbs the coefficients eventually. Examples include arbitrary computable integer multiples of $B^n$ and factorials. Arbitrary computable relations \emph{between} indices are not among the permitted extra tests.
+
+\section{Existential queries and fixed matrices}\label{sec:tables}
+
+For a fixed matrix $M$ with integer entries and a fixed set of columns $S$, write
+\[
+ L_{M,S}=\{\mathbf b\in\Z^m:\exists \mathbf x\in\N^d\
+ (M\mathbf x=\mathbf b\ \land\ \bigwedge_{j\in S}x_j\in\U)\}.
+\]
+Signed inputs can also be represented by pairs of naturals. Write $k=|S|$. For positive range predicates, introduce a variable for each use, retaining its argument by an equality. Eliminate all ordinary existential variables with the range variables and targets free, by Presburger elimination or the least-witness argument of Lemma~\ref{val}. Use signed integer elimination with explicit nonnegativity conditions on ordinary natural variables and on all retained range values. Keep those conditions when substituting the original signed sequences, before separating off bounded components. There remains a fixed Boolean combination of signs and congruences of forms
+\[
+ c_\ell(\mathbf b)+\sum_{j=1}^k a_{\ell j} F_j(n_j),
+\]
+where $c_\ell$ is affine and all moduli divide a fixed integer $q\ge1$. Finite disjunctions can be handled separately. In Theorem~\ref{general} split off periodic and exceptional contributions as above, retaining the corresponding individual index tests. In $\mathcal M_B$ even negated memberships are allowed. For $x\ge0$,
+\[
+ x\notin\U\ \Longleftrightarrow\
+ 0<x<B\ \lor\ \exists u,v\in\U\ (0<u<x<v\le2Bu).
+\]
+Indeed consecutive positive terms have ratio in $(B,2B]$ and skipping a term exceeds $2B$. Negative arguments of membership tests can be treated separately.
+
+For a nonempty high subset $I$ write $G_\ell=\sum_{j\in I}a_{\ell j}F_j(n_j)$. Let $J_s$ index forms tested for sign (including equality), and $J_r$ forms tested modulo a fixed modulus. A form used in both belongs to both lists. With $u$ denoting the vector of individual unary case outcomes, set
+\[
+ \begin{aligned}
+ \Sigma_I(\mathbf n)&=\big((\sgn G_\ell)_{\ell\in J_s},
+              (G_\ell\bmod q)_{\ell\in J_r},u\big),\\
+ K(I,\sigma)&=\sup\left\{\min_{j\in I}n_j:\Sigma_I(\mathbf n)=\sigma\right\}.
+ \end{aligned}
+\]
+A residue-only row has no sign field. One can equivalently store its required residue modulo its own modulus. These are simultaneous constraints on the same tuple of indices.
+Use $-1$ for an empty set and $\infty$ for an unbounded one. There are finitely many entries. For no high indices use the always available zero contribution.
+
+\begin{proposition}\label{time}
+Each of the fixed existential queries just described is decidable in polynomial time.
+\end{proposition}
+\begin{proof}
+Let $L$ be the total binary input length. Start at $v_0=C(1+L)$ and put $v_{i+1}=D v_i$ for sufficiently large fixed integers $C,D$. By Lemma~\ref{exp}, any nonzero high sum with indices above $v_{i+1}$ dominates the low terms at indices at most $v_i$ and the input part. Indeed the latter together are at most $\exp(C_1 v_i)$ while the former is at least $\exp(cD v_i)$. Enlarge $C$ past the exceptional thresholds. One of the $k+1$ bands $(v_i,v_{i+1}]$, $0\le i\le k$, contains no index. Try all cuts, high subsets, low assignments up to $v_i$ and patterns with $K(I,\sigma)>v_{i+1}$. A nonzero high sign wins, a zero high sign leaves the low part, and residues add. Every accepted pattern has actual joint witnesses. Conversely the empty band of any solution supplies an accepted choice.
+
+There are $O((1+L)^k)$ low assignments per cut, with constants depending on the formula. Sequence terms up to these linear indices have $O(1+L)$ bits and can be evaluated by iteration of the fixed recurrences. The table and the two scale constants are finite data for this one algorithm.
+\end{proof}
+
+For $A_n$ there is an effective cut even when the matrix is given. Bound every $|c_\ell|+\sum_j|a_{\ell j}|$ by $H\ge1$, let $\ell_2$ denote bit length and put
+\[
+ D=2(1+\ell_2(H)+\ell_2(k+2)).
+\]
+Then $2^D>H(1+kD)$. At an empty band $(jD,(j+1)D]$ with $0\le j\le k$ the low part has magnitude less than $B^{(j+1)D}$ and the high part is divisible by that number. This applies to all rows simultaneously. In particular, if every variable is restricted and only equations occur, all high sums must vanish. Setting all high coordinates to zero gives a witness with indices at most $kD$. Thus the variable-matrix problem in that model is in NP. It is NP-hard by Exact Cover \cite{Karp}, taking a zero-one incidence matrix and row targets $B$. Each column meeting a row can take only $0$ or $B$.
+
+\begin{proposition}\label{three}
+For $\U$ there is an effective compiler with no oracle when at most three columns are restricted. In fact arbitrarily many restricted columns are allowed if every projected sign test involves at most three of them.
+\end{proposition}
+\begin{proof}
+The pair $(B^n,A_n)$ modulo $q$ is effectively eventually periodic by its finite-state update $(x,y)\mapsto(Bx,B(x+y))$. We show each sign is effectively expressible in $(\PP,n\mapsto B^n)$, whose theory is decidable by Sem\"enov's theorem on a unary \emph{function} with addition \cite[Theorem 2, pp.~616--617]{SemF}. To check effective compatibility, the residues of $B^n$ modulo any given integer follow a finite orbit. A fixed sum of translates $\sum_i a_i B^{n+c_i}$ is eventually $rB^n$ with computable rational $r=\sum_i a_iB^{c_i}$. Resolve the finite initial indices directly. If $r=0$ the sum is eventually zero. Otherwise its sign is known and a computable shift $h$ with $|r|B^h>1$ gives strict domination of $B^n$ after shifting. The function is computable and strictly increasing. One can give it value zero at zero and restore the exceptional pair by a finite definition. For the base-$B$ application see also \cite[Section 1.4]{KNO}. The earlier 1980 results on expansions by predicates are unnecessary for this step.
+
+More precisely, the criterion on p.~616 applies to a strictly increasing computable unary function $g$. One must compute the periodic residue data for every modulus and, for every integer combination $A(x)=\sum_i a_i g(x+c_i)$, effectively obtain a bound, or a shift $\Delta$ with $A(x+\Delta)>g(x)$ for every natural $x$, or the same inequality for $-A$. On p.~617 the hypothesis of Theorem 2 is \textquotedblleft If the function $f$ is effectively compatible with addition''. Its conclusion is decidability for addition with that function. The example $2^x$ on p.~616 allows a preperiod for powers modulo even integers. For general $B$, compute the preperiod and period by the first repeated residue. In the zero-value case for $r$ above take the maximum absolute value over the finite exceptions and zero. Otherwise enlarge $h$ until $h+c_i\ge1$ for every $i$, retaining $|r|B^h>1$. This gives the required dominance for \emph{all} $x$, even with $g(0)=0$ and negative shifts. The difference $g(x)-x$ is unbounded. Both order and the constants are definable in addition.
+
+Crucially, the three-column restriction concerns $J_s$ alone. For a congruence with any number of columns compute the eventual residue classes of each $A_{n_j}$ modulo its modulus. Enumerate the finitely many possible residue tuples satisfying the requested linear congruence for the high part. Each tuple imposes a conjunction of unary tests on the same indices, using explicit exceptional values and ordinary arithmetic progressions. Intersect these disjunctions with all the sign formulas, keeping common indices shared. This never introduces a wide sign test. Sampling each row separately and combining its supremum would lose the shared witnesses.
+
+For a sign row use zero coefficients for missing arguments and sort three indices as $m+d+e,m+d,m$. If $B^e>2C$ for $C$ an upper bound on the absolute coefficients and the top coefficient is nonzero, its sign wins. A zero top coefficient leaves two terms. In that case a sufficiently large gap decides the sign of a nonzero higher term, and for fixed gap the test is affine in $m$. Handle zero terms directly.
+
+For each remaining fixed $e$ the sign, after division by $B^m$, is that of
+\[
+ B^d\big[(aB^e+b)(m+d)+a e B^e\big]+c m.
+\]
+For bounded $d$ this is affine in $m$. For sufficiently large $d$, a nonzero $aB^e+b$ forces its sign, for example when $d>2|a e B^e|$ and $B^d>2|c|$. If that slope vanishes the comparison uses only addition, fixed coefficients and $B^d$. Consequently the entire simultaneous pattern with arbitrary lower bounds on the indices has an effective formula. Ask whether it is realized above every threshold. If it is bounded, test emptiness and then increase the threshold until realizations cease. Apply the effective cut to the resulting table.
+\end{proof}
+
+\subsection*{Why the direct implementation terminates with the exact table}
+The program \texttt{threshold\_table} bypasses the decision theorem for up to three columns. We give its correctness argument, including assignment of infinite entries. Use its variable names below. Try every permutation and call the sorted indices $n+g+d,n+g,n$. Pad missing leading columns by zeros and set their gaps to zero. This preserves the minimum and includes ties. Set $C=\max(1,\max |a_{ij}|)$. Compute the preperiod $p$ and period $P$ of the above pair modulo $q$ by the first repetition. Set $s=\max(1,p)$ and take $D\ge\max(1,p)$ with $B^D>2C$. For $d\ge D$, a nonzero first coefficient $a$ determines the sign since the two smaller contributions have combined magnitude at most $2C(n+g)B^{n+g}$. Otherwise the sign ignores $d$. Thus $0\le d<D+P$ suffices for signs and residues with the same minimum $n$.
+
+At fixed $d$ the row $(a,b,c)$ has the sign of
+\[
+       (A(n+g)+H)B^g+cn,\quad A=aB^d+b,\quad H=aB^d d.
+\]
+Use $(0,\operatorname{sgn} a,0)$ for an already dominated row for signs only. Always evaluate residues from the original rows. At fixed $g$ each comparison is the sign of an affine function of $n$. Keep all $n<s$. Split $n\ge s$ at each floor of an affine root and its successor in range. On each bounded half-open integer interval take the last $P$ integers, or all if shorter. This keeps the maximum for every pattern present since the signs are constant and the residues repeat. On the final ray take one period and mark every resulting key infinite.
+
+Choose $G\ge D$ with $|A|G>|H|$ for each $AH<0$. For $g\ge G$ and $A\ne0$, the bracket has sign $A$ and magnitude at least $n+1$, so $cn$ cannot change the sign. Apart from zero the only remaining roots are
+\[
+                n=(u/v)B^g,\qquad u/v=-H/c>0,\quad A=0,
+\]
+in lowest terms. Here $v\le C$. Merge coincidences. Each fraction is at least $1/C$ and distinct fractions differ by at least $1/C^2$. If there are positive roots let $T=\ell_2(C)$ and compute the preperiod $p_0$ and period $P_0$ of $B^i\bmod P$, including $P=1$. Increase $G$ so that
+\[
+ G\ge T+p_0,\qquad B^G>C^2(s+P+1).
+\]
+The endpoint is integral exactly when $v\mid B^g$. Each prime exponent in $v$ is at most $T$, so either divisibility is impossible or $v\mid B^T$. In the latter case the endpoint equals $(u B^T/v) B^{g-T}$ and repeats modulo $P$ with period $P_0$.
+
+Scan all $g<G$, then one full period starting at $G$ of length $\operatorname{lcm}(P,P_0)$, or just $P$ in the absence of positive roots. For this last scan mark every sample with $n\ge s$ infinite. Indeed, along each represented progression of gaps, $n<s$ stays below every positive root with repeating signs and residues. For $n\ge s$ each open interval between roots, including the first after zero, contains all residue classes modulo $P$, and its length grows without bound. The last interval is a ray. Hence each class occurs at arbitrarily large $n$ in the same interval type. At an integral endpoint the value itself tends to infinity with unchanged residue. Conversely every large-gap pattern arises in the representative gap by this interval or endpoint classification. All three raw indices at $n\ge s$ are beyond the preperiod. Thus the infinity flags are exact. Taking maxima, with infinity absorbing and absence meaning impossible, gives precisely the required table. For one column only the fixed scan at $g=d=0$ is needed.
+
+In the front end, opposite inequalities can fix an ordinary variable by substitution, testing integrality and nonnegativity. Otherwise, if $y$ is the least feasible value for fixed other variables and $L$ the common multiple of the congruence moduli, either $y<L$ or lowering it by $L$ violates a row $ay+R\ge0$ with $a>0$. In the latter case $0\le ay+R<aL$. Trying the indicated finitely many residuals and substituting back proves both directions. An original equation with coefficients of one sign bounds each participating variable by the absolute target, already covered by $H$ in the cut. For a fixed low tuple the earliest admissible cut suffices, as any later high witness also clears that cut. Doubling the width until the strict separation inequality holds keeps logarithmic width for fixed column count. We claim no small preprocessing cost or general four-column compiler.
+
+\section{The significance of recovering the index}\label{sec:square}
+
+\begin{lemma}\label{square}
+For $a\ge3$ let $M=B^a-1$. There exists $r\in\N$ satisfying
+\[
+ B^b=1+rM^2+2aB^a M,\qquad b<3B^a
+\]
+if and only if $b=2a^2$. In that case $r$ is unique and $0<r<B^b$.
+\end{lemma}
+\begin{proof}
+Modulo $M$ the order of $B$ is $a$, by $0<B^j-1<M$ for $0<j<a$. Thus $b=aq$ with $q>0$. Modulo $M^2$ the binomial expansion gives $q\equiv 2a\bmod M$. Since $0<2a<M$ and $q<3B^a/a\le M+1$, this forces $q=2a$. Conversely $2a^2<3B^a$ by induction from $a=3$. The numerator of
+\[
+ r=\frac{(1+M)^{2a}-1-2a(1+M)M}{M^2}
+\]
+is divisible by $M^2$, with positive quadratic coefficient $\binom{2a}{2}-2a$ and nonnegative higher ones. The upper bound and uniqueness follow from the equation.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{contrast}]
+Let $u_n=P(n)B^n+Q(n)$ and let $E$ denote forward shift. Eventually the sequence is positive and increasing, with adjacent ratio tending to $B$ and two-step ratio tending to $B^2$. Choose a rational $\eta$ strictly between them. Beyond a fixed value threshold, the tests $x,y$ in the range and $x<y<\eta x$ identify consecutive terms. Choose the threshold above all exceptional initial values, at the beginning of a suitable tail. A fixed number of consecutive values can therefore be obtained by positive existential tests.
+
+Write $d=\deg P\ge1$, $k=\deg Q\ge1$. Applied to the tail, $(E-1)^{k-1}(E-B)^{d+1}$ gives a nonconstant affine function of $n$. Similarly $(E-B)^{d-1}(E-1)^{k+1}$ gives $(c+hn)B^n$ with $h\ne0$. One more application of $E-B$ gives $hB^{n+1}$. These identities follow by differencing the polynomial on the matching base and preserving its degree on a different base. Fixed rational linear combinations therefore recover $(n,T_n,A_n)$. Clear denominators and add finitely many explicit triples for the discarded indices. In the example $nB^n+n$ the first three readings suffice since $(E-B)^2 u_n=(B-1)^2 n-2(B-1)$.
+
+For $a\ge3$ impose
+\[
+ A_{r+2a}-2A_{r+a}+A_r+T_r=T_{r+b},\qquad A_b<3T_{b+a}.
+\]
+Divide the equality by $B^r$ and the inequality by $B^b$. They are exactly Lemma~\ref{square}. All subscripts here are ordinary sums of variables. Testing $a=0,1,2$ separately gives a positive existential definition of $b=2a^2$. The identity $2(x+y)^2=2x^2+2y^2+4xy$ gives multiplication. In particular every computably enumerable relation is positive existentially definable by the Davis--Putnam--Robinson--Matiyasevich theorem \cite{DPRM}. The full theory has the degree of true arithmetic, since the predicate itself is arithmetically definable.
+\end{proof}
+
+For constant $Q$ the same conclusion about multiplication is impossible. By Theorem~\ref{general} it would give a recursive halting set. The next construction instead stores indices inside a solution.
+
+\section{A single witness for each emitted number}\label{sec:marker}
+
+\begin{theorem}\label{marker}
+For any computably enumerable $E\subseteq\N^2$ and fixed $B\ge2$ there is a fixed system of homogeneous linear equations and strict inequalities, all its variables in $\U$, in which only one coefficient $z\in\N$ varies. At $z=B^e$ its solutions are in computably decodable bijection with $t$ satisfying $(e,t)\in E$. Other values of $z$ yield no solutions. A designated coordinate $a$ satisfies $a\ge t$. The least of the indices of all coordinates tends to infinity as $t$ tends to infinity.
+\end{theorem}
+
+\begin{proof}
+\emph{Arithmetic wires.}
+The input we use is the following exponential single-fold theorem of Matiyasevich \cite[pp.~80--81, (2) and (6)]{Single}. For each effectively enumerable subset $R\subseteq\N^r$ there are $m\ge1$ and an integer polynomial $P$ such that at every $\mathbf a\in\N^r$ the equation
+\[
+          P(\mathbf a,x_1,\ldots,x_{m-1})=4^{x_m}+x_m
+\]
+has exactly one solution $(x_1,\ldots,x_m)\in\N^m$ if $\mathbf a\in R$, and none otherwise. Zero is allowed. Equation (2) states single-fold representation in the exponential language. The normal form (6) makes the one remaining exponential explicit and retains uniqueness. We take $r=2$, $\mathbf a=(e,t)$, $\mathbf u=(x_1,\ldots,x_{m-1})$ and $y=x_m$. No polynomial-only single-fold conjecture enters. For clarity, \href{https://www.mathnet.ru/eng/znsl3816}{the original}, p.~80, just before (2), says \textquotedblleft for every enumerable set'' and requires \textquotedblleft exactly one solution'' on a member. Its variables are nonnegative integers. The bridge to (6), p.~81, calls these \textquotedblleft single-fold exponential Diophantine representations of very special kind''. In that display the polynomial takes the parameters and only $x_1,\ldots,x_{m-1}$, and the right side is $4^{x_m}+x_m$. Thus the quantified assertion used here counts the exponent too. All added variables below are required to be functional on solutions.
+
+There is also a direct route from (2) alone. For each variable power $x^y$ in an exponential expression, put $h=(x+1)(y+1)+2$ and $H=B^h$. For $x\ge1$, $2^x\ge x+1$ gives $H\ge 4(2^x)^{y+1}>x^y+x$. For $x=0$ the inequality holds with $0^0=1$. The remainder of $B^{hy}=H^y$ modulo $H-x$ is therefore $x^y$ itself. Introduce the quotient and bounded remainder by equality and a strict inequality. Both are unique, including at $y=0$. Applying this operation from the leaves upwards implements the exponential expressions by functional addition, multiplication and fixed-base power gates. This gives the needed circuit independently of the reduction to (6).
+
+To obtain $4^y$ using only powers to base $B$, set $H=B^{2y+3}$. Divide $B^{(2y+3)y}$ by $H-4$. Since $H-4>4^y$ the unique remainder is $4^y$. Use unique quotient, remainder and slack for the strict bound. This also handles $y=0$. Move negative monomials to the other side. Introduce the intermediate values as wires in an arithmetic circuit. Products can be replaced by sums and doubled squares at arguments at least three. In fact for $xy=w$ put $u=x+3$, $v=y+3$, $s=w+3$ and require
+\[
+ d_{u+v}+48=d_u+d_v+4s+12u+12v,\qquad d_j=2j^2.
+\]
+Every square argument and output is a stored wire. All steps are functional on the original witnesses. The circuit now uses linear relations, $w=B^v$, and $b=2a^2$ with $a\ge3$.
+
+\emph{Positions.}
+Each position $m$ uses two raw variables $P,Q$ in $\U$ satisfying
+\[
+ P>0,\qquad BP<Q<2BP .
+\]
+They must be $A_{m-1},A_m$ for a unique $m\ge3$, by the adjacent ratio, its strict upper bound beyond index one and the two-step ratio. Conversely every such $m$ works. Thus $A_m=Q$ and $T_m=Q-BP$ are linear expressions. A power used on its own has this same unique pair of raw variables.
+
+\emph{Digits.}
+List the wires $v_1,\ldots,v_h$ including $e,t$. At an anchor position $N$ require $A_N$ to be a sum of $h+2$ strictly increasing powers $P_0,\ldots,P_{h+1}$ represented by pairs. Require also $P_{h+1}=B^K P_h$, for fixed $K$ chosen below. By divisibility by $B^N$ and the uniqueness of base-$B$ digits,
+\[
+ P_i=B^{N+D+c_i},\quad
+ N=\sum_{i=0}^{h+1}B^{D+c_i},\quad
+ 0=c_0<c_1<\cdots<c_h<c_{h+1}=C=c_h+K .
+\]
+Here $D\ge0$. The wires are encoded by $v_i=c_i-c_{i-1}-1$, so zero and repeated values cause no choice of ordering.
+
+A working position $m$ must satisfy $BT_m>T_N$ and $T_m<BP_0$, exactly $N\le m\le N+D$. At each such position used in the circuit require strictly increasing powers $V_0,\ldots,V_{h+1}$ with $V_0>T_m$ and
+\[
+ -T_m<R(m)=A_m-\sum_i V_i<V_0.
+\]
+All summands are divisible by $T_m$, hence $0\le R(m)<V_0$. Division by $V_0$ gives precisely the displayed leading unit digits. In fact $m-N\le D<B^D$ implies that the $h+2$ most significant nonzero digits of $m$ are exactly those of $N$. Therefore the only possibilities are
+\[
+ V_i(m)=B^{m+D+c_i},\qquad R(m)=(m-N)B^m .
+\]
+Take $N$ itself as a working position, reusing its powers. The strict lower test on $V_0$ excludes $D=0$. Auxiliary pairs used just for powers are never required to lie in the working interval.
+
+\emph{Arithmetic tests.}
+The move $m'=m+v_i$ is the single equality $V_i(m)=B V_{i-1}(m')$. A fixed move by $j$ uses $T_{m'}=B^j T_m$. Starting at $N$, compare the endpoints of paths for the two nonnegative sides of each linear test. A power gate $w=B^v$ uses $R(N+w)=T_{N+w+v}$. The square gate uses a fresh working position $m$ and the guard $T_{N+a}>B^2T_N$ enforcing $a\ge3$, together with
+\[
+ R(m+2a)-2R(m+a)+R(m)+T_m=T_{m+b},\qquad
+ R(N+b)<3T_{N+b+a}.
+\]
+The shifted positions in these formulas are all obtained by the moves above. Lemma~\ref{square} forces $b=2a^2$ and the unique displacement $r=m-N$. Every position mentioned must exist in the working interval. These are finitely many linear tests on raw variables.
+
+\emph{Unique padding.}
+Use two working positions $p,w$ and impose
+\[
+ T_w=P_0,\qquad V_{h+1}(p)=V_0(w),\qquad R(p)=T_w .
+\]
+The first equations give $w=N+D=p+C$. The last gives $p-N=B^C$. Thus $D=C+B^C$ is forced. Conversely this choice realizes the boundary tests. Write $X=c_h$. Choose $L$ large enough that every ordinary path displacement in the circuit is bounded by $L(X+1)$, by summing its fixed coefficients and constants. For the square paths the additional displacement is $r<B^b\le B^X$. Choose $K\ge2$ with $B^K>L+1$. Then $B^X+L(X+1)< B^{X+K}\le D$. All positions fit and all power indices are at least three.
+
+\emph{The external coefficient.}
+Use the raw column $a=A_N$ and one final row
+\[
+ z A_N=\sum_{i=0}^{h+1} V_i(N+e).
+\]
+Use fresh pairs for the powers on the right, even if $e=0$. This sum is $B^e A_N$ and the anchor is positive. The coefficient therefore occurs on one raw variable exactly once.
+
+Use no unused variables. From a solution the wire gaps and $t$ can be read by finite integer computations. Conversely the unique arithmetic tuple fixes $C,D,N$, all path endpoints, all square displacements and every power pair. The least index is at least $N-1$, and $C\ge t$ implies both asserted growth properties. In particular an accepted pair has a computable partial procedure returning its unique anchor. Enumerate solutions, decoding $t$ until the requested one appears.
+\end{proof}
+
+With $E=\{(e,0): e\in W\}$, replace each strict inequality $L>0$ by $L-s=1$ with its own ordinary nonnegative slack. This gives a fixed mixed system with exactly one solution at $z=B^e$ for $e\in W$ and none otherwise. Splitting fixed coefficients by copies with equality rows preserves uniqueness and gives fixed entries in $\{-1,0,1\}$ with targets in $\{0,1\}$. This is an existence theorem, without a small explicit halting matrix. The unrestricted slacks explain why the NP bound for equations with all variables restricted does not apply.
+
+\section{Exact oracle costs}\label{sec:degrees}
+Let $W_e$ be the halting domain of program $e$. The set $\Inf=\{e:W_e\text{ is infinite}\}$ is $\Pi^0_2$-complete.\footnote{A. Marks, \emph{Computability theory}, lecture notes dated February 25, 2024, \href{https://math.berkeley.edu/~marks/notes/computability_notes_v1.pdf\#page=72}{Proposition 17.5, p.~72}.} Indeed infinitude asks for arbitrarily large halting inputs. Conversely, for a computable $R$, accept $n$ once witnesses $s$ for $R(e,i,s)$ have been found for every $i\le n$. There are infinitely many such $n$ exactly when $\forall i\,\exists s\, R(e,i,s)$. In particular $\Inf$ and $\overline J$ are many-one equivalent. To see the connection directly, a halting computation relative to $K$ has a finite transcript with witnesses to all positive replies and a universal check that no negative reply is ever refuted. Conversely $K$ can test each universal computable condition for a proposed existential witness, so a $K$-program can search for one. Thus $J$ is $\Sigma^0_2$-complete by inserting the input as a constant. Complementing the output of a truth table implements either polarity. We use the usual effective enumeration, with the ability to insert numerical constants into programs.
+
+\begin{proposition}\label{tablehard}
+Deciding whether a specified simultaneous sign and residue entry $K$ for $\U$ is infinite is $\Pi^0_2$-complete. Hardness holds for $q=1$, all columns high and one varying coefficient in a fixed list of rows.
+\end{proposition}
+\begin{proof}
+Membership asks for witnesses above every threshold. Apply Theorem~\ref{marker} to $E(e,t)\iff t\in W_e$. At $z=B^e$ request zero signs on equalities and positive signs on the oriented strict inequalities. Finitely many accepted $t$ give finitely many solutions by uniqueness. Infinitely many give unbounded minimum index. These are rows supplied to the table problem, with no assumption that a particular elimination algorithm retains them.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}, parts (1)--(3)]
+The upper bounds are proved above. For the lower bound on sentence truth, write the condition in Proposition~\ref{tablehard} as a sentence asking for a solution with every raw coordinate above an arbitrary bound. This uses one universal block followed by an existential block, since $A_n$ increases strictly. Any finite Boolean function of queries to $\Inf$ can effectively be written as a single Boolean combination of these sentences. This gives many-one completeness for the stated truth-table class. Existential truth is computably enumerable by evaluating the decidable predicate on all tuples. The single-witness halting instance gives $0'$-hardness.
+
+For compilation we must exclude algorithms that never use the table. Use the same relation $t\in W_e$ and $z=B^e$. Replace the strict tests by ordinary slacks as above. Add just one row
+\[
+                        a-s=b,\qquad s\in\N ,
+\]
+using the raw anchor column $a$. All other targets are fixed. Restricted to $b\in\N$, the query accepts an empty set, a finite initial segment or all of $\N$. This follows by taking the union of $[0,a]$ over solutions. The last case occurs precisely for $e\in\Inf$.
+
+Suppose an oracle $D$ produces ordinary total deciders for these lines. Running the program for $e$ at zero tests nonemptiness of $W_e$, so $0'\le_T D$. Now form an ordinary program searching for a rejected $b$. Since the compiled code runs without $D$, the halting query for this search can be answered by $0'$ and hence by $D$. This decides $\Inf$, proving $0''\le_T D$. In fact two adaptive compiler calls suffice. Given the first code $c$, form a program ignoring its input that searches for a rejection by $c$. Compile the line for this program and run the second code at zero. Its rejection is exactly infinitude of the original domain. The argument applies even if the compiler merely handles the full matrix target and one then specializes all but one coordinate. Conversely $0''$ computes all finite tables since it detects infinity and can answer each existential cutoff test on a bounded entry. Proposition~\ref{time} gives polynomial-time output for existential queries.
+\end{proof}
+
+\section{Arbitrarily slow fixed decisions}\label{sec:diagonal}
+A subtlety in the one-sided test is easy to see. Suppose successive anchors $2,5,8$ have tags $1,1,0$. At input $1$ either of the first two records certifies tag one if we merely forbid an earlier opposite tag. Forbidding an earlier record of the same tag as well leaves just the record at $2$. This extra guard is the starting point for the following result.
+
+\begin{theorem}\label{both}
+For fixed $B$ there is a single pair of unary $\exists\forall$ templates, indexed by a numerical coefficient $z$, with the following properties.
+\begin{enumerate}
+\item For every $z,b\in\N$, exactly one answer holds and its entire leading tuple is unique. The positive query also has a $\forall\exists$ definition.
+\item Compiling the positive queries of this family into ordinary deciders has exact oracle degree $0''$.
+\item For each total computable $f$ there is a coefficient for which the positive query lies outside deterministic time $O(1+f(L))$. At that coefficient the leading tuple of the winning answer contains a coordinate of more than $f(L)$ bits for \emph{every} input of length $L$.
+\end{enumerate}
+The vocabulary, number of variables and two underlying systems are fixed. The same coefficient may occur more than once. Writing numerals or expanding scalar multiplication can change the length of a formula.
+\end{theorem}
+
+\begin{proof}[Proof, including Theorem~\ref{main}(4)]
+Define two computably enumerable relations $E_j(e,t)$, $j=0,1$, by asking whether program $e$ on input $e$ ever emits $(j,t)$. Choose the two systems of Theorem~\ref{marker} once for these relations. Write $S_j(X)$ for the raw conjunction at coefficient $z$, $a_j(X)$ for its anchor. For a fixed $z$ and tag, equal anchors of solutions force equal raw tuples. Indeed the anchor $A_N$ determines $N$, whose ordered digits recover all the wires including $t$. Single-fold uniqueness then applies. Nonpowers give no solutions.
+
+\emph{First witnesses.}
+On any cofinal stream with distinct anchors the proposed two guards for answer $j$ are
+\[
+\begin{aligned}
+ \exists X\,\forall Y\,\forall Z\quad
+ & S_j(X)\land b\le a_j(X)\\
+ {}\land{}&\neg(S_j(Y)\land b\le a_j(Y)<a_j(X))\\
+ {}\land{}&\neg(S_{1-j}(Z)\land b\le a_{1-j}(Z)\le a_j(X)).
+\end{aligned}
+\]
+Excluding earlier solutions of the same tag selects the very first eligible tuple. The original test already excluded every opposite tag in $[b,a_j(X)]$. More precisely, if any tuple passes the original opposite-tag test, the first eligible tuple has that same tag and passes both tests. Thus the new test preserves the predicate at every input and makes its leading witness unique.
+
+\emph{A total rule, even at arbitrary coefficients.}
+Use the key $q=2a_j(X)+j$ so that a tie of anchors is resolved in favour of tag zero. Among valid events with key at least $2b$ choose the least key, or a distinguished absent record if none exists. If present, choose also the first record with key strictly above this first key, using the same absence convention. After an absent first record the second must be absent. The answer is the first tag, defaulting to zero. This also handles a last event and an empty stream.
+
+Here are syntax details. A record stores a presence bit, a tag, both raw slots and a key. On a present record require its active system and the displayed key equality, and set the unused slot to zero. On absence set all fields to zero. For a lower bound $u$, a present record must have key at least $u$, with no valid record of key in $[u,q)$. Absence requires no valid record of key at least $u$. These exclusions are universal tests on fresh raw slots for each tag. Use $u=2b$ and then $u=q+1$ for the second selection when the first is present. Finite choices use guarded Boolean combinations with no unused existential variables. Moving the universal tests into a common final block is valid since the domains are nonempty. Well-ordering and injectivity give exactly one pair of records for every input. Condition on either answer bit. Negating the zero-answer formula gives a $\forall\exists$ definition of the positive answer.
+
+\emph{Compiler cost.}
+Given $e$, effectively write a program ignoring its own input and emitting precisely $(1,t)$ for $t\in W_e$ by dovetailing. Insert its index $p$ via $z=B^p$. There are no zero-tag events, so the positive query has the initial-segment form of Section~\ref{sec:degrees} for this marked enumeration. Finite endpoints may depend on the encoding. It accepts zero precisely for nonemptiness and accepts every input precisely for infinitude. The same two compiler calls therefore work, and the general upper bound applies.
+
+\emph{Simultaneous time and size.}
+Fix a deterministic machine model on canonical binary inputs, with $\ell_2(0)=1$. For the given $f$ write a program of index $p$ which on input $e$ starts with $x_0=1$. At stage $i$ visit machine number $\pi_1(i)$, where $\pi_1$ is the first projection of a computable pairing, so each machine recurs arbitrarily late.
+\begin{enumerate}
+\item Simulate that machine on $x_i$ for $L(1+f(L))$ steps with $L=\ell_2(x_i)$. If it returns a bit, take $j_i$ to be the opposite bit. Otherwise take $j_i=0$.
+\item Emit $(j_i,x_i)$. Only then search the corresponding system at $z=B^e$ for the raw tuple whose decoded wire is $x_i$. Calling its anchor $a_i$, set
+\[
+ x_{i+1}=1+\max\left(a_i,\ 2^{\max_{0\le b\le a_i}f(\ell_2(b))}\right).
+\]
+\end{enumerate}
+Run this program on input $p$. Each search terminates by induction. The finite computation through emission already certifies $E_{j_i}(p,x_i)$, independently of any later search. Theorem~\ref{marker} gives $x_i\le a_i<x_{i+1}$. These are all the events, each with a unique raw tuple. They have strictly increasing cofinal anchors. The first record at $b=x_i$ therefore has tag $j_i$. A correct decider with running time $O(1+f(L))$ would eventually return within the allowance on its own stages, contradicting the choice of tag. Even the one-record formula above suffices for this time lower bound.
+
+For every $b$, let $i$ be the first stage with $b\le a_i$. The second record is present, and its actual anchor satisfies
+\[
+                  a_{i+1}\ge x_{i+1}>2^{f(\ell_2(b))}.
+\]
+It occurs as a raw coordinate of the unique leading tuple, proving the claimed size on both answers. This last assertion concerns the displayed presentation. It gives no intrinsic lower bound on witness size for equivalent formulas, no uniqueness for the universal block and no efficient verification procedure for a proposed record.
+\end{proof}
+
+\begin{corollary}\label{witness}
+For every total computable $f$ there is a fixed mixed linear system with one varying target $b$ accepting \emph{every} $b\in\N$, in which every explicit solution has a coordinate of more than $f(L)$ bits for $L$ the binary length of $b$.
+\end{corollary}
+\begin{proof}
+Use the same two emission relations, with another program. Start with $t_0=1$, emit $(i\bmod 2,t_i)$ at stage $i$, recover its anchor $a_i$ on self-input as above, and set
+\[
+ t_{i+1}=1+\max\left(a_i,\ 2^{\max_{0\le b\le a_i} f(\ell_2(b))}\right),
+\]
+taking $\ell_2(0)=1$. This computation is finite at each step. Fix the two systems at the program's own index, convert strict tests to equations, and require an anchor of each tag at least $b$. The same single target suffices, using $a^{(0)}-s_0=b$ and $a^{(1)}-s_1=a^{(0)}-s_0$. Both tags occur cofinally. Let $i$ be the first stage with $a_i\ge b$. A solution must include an anchor of the other parity, hence some $a_j$ with $j\ge i+1$. It is at least $t_{i+1}$, proving the bound.
+\end{proof}
+
+In this corollary the template depends on the bound. There is no single template whose shortest witnesses beat every computable function. For a fixed template decide existence first, then enumerate solutions on yes instances.
+
+\begin{proposition}\label{finite}
+For a fixed mixed template every finite fiber has all its solutions of linear binary length in the target length. On the promise that every fiber along a specified integer affine target line is finite, compilation of polynomial-time deciders for that line has exact oracle degree $0'$.
+\end{proposition}
+\begin{proof}
+In the proof of Proposition~\ref{time} enlarge the initial scale above every finite entry of the fixed table. If a solution leaves a nonempty high set beyond an empty band then the joint pattern has unbounded minimum. Keeping the same low terms yields infinitely many distinct restricted assignments with ordinary completions for that target. Thus for finite fibers every restricted index is at most linear in input length.
+
+A nonzero nonnegative integer kernel vector of the ordinary columns makes every nonempty fiber infinite. Otherwise the convex hull of these columns misses zero, by rational linear feasibility and clearing denominators. Its distance from zero bounds the sum of ordinary coordinates by a constant times the norm of the residual target, by normalizing the nonnegative combination to a convex combination. This proves the length bound, including the case of no ordinary columns by omission.
+
+With $0'$ search for a constant bounding all restricted indices by that constant times one plus the input length on the line. A violation is computably enumerable and the promise ensures termination. Enumerate the resulting polynomially many restricted assignments and use the fixed Presburger projection. Conversely take the unique halting instance following Theorem~\ref{marker} and add a fresh ordinary coordinate required to equal $b$. Each fiber on the line has at most one solution. Evaluating a compiled decider at zero suffices for the halting problem.
+\end{proof}
+
+\subsection*{How often can a revising compiler be right?}
+A compiler could keep offering different solvers, with no limit on how many times it changes its mind. We give an exact error bound even in the simple case where every individual query is an initial segment. The proposer receives the coefficient and a stage number. No labeled examples are provided.
+
+\begin{theorem}\label{minimax}
+Use the coefficient subfamily in the compiler-cost paragraph of Theorem~\ref{both}, obtained by specializing to positive events only. Let $A(z,s)$ and $L(z,s)$ be any total computable functions returning a proposed program and a prefix length. At stage $s$ count errors $E(z,s)$ on $0\le b<L(z,s)$ by comparing rejection (halting with output zero) to the correct negative predicate. For some fixed coefficient $z$ in the subfamily and some constant $C$,
+\[
+           \forall N\ \exists s\ge N\qquad 2E(z,s)+C\ge L(z,s).
+\]
+Conversely, accepting even inputs only gives $2E(z,s)\le L(z,s)+1$ for every such coefficient and every prefix. Hence, for each length rule tending to infinity at every coefficient, the infimum over proposers of the worst, over coefficients, limit superior of error fractions is $1/2$.
+\end{theorem}
+\begin{proof}
+Write $z(e)$ for the computable coefficient associated with the halting domain $W_e$. At this coefficient all inputs are accepted exactly when $W_e$ is infinite. Otherwise the positives form a bounded initial segment, possibly empty.
+
+Call a stage a hit at $e$ if at least half the tested inputs are rejected by $A(z(e),s)$. This is uniformly computably enumerable. Simulate all the runs for increasing common fuel. If the threshold is met, finitely many actual rejections suffice. No totality promise is required of a proposed solver.
+
+By Kleene's recursion theorem take an index $e$ for a program that on input $b$ halts exactly if there is a hit at $e$ at some stage $s\ge b$. Dovetail stages and fuel. This program only watches proposals, without asking for the truth of its query. Its domain is infinite precisely if hits occur arbitrarily late. In that case the line is all positive, so on each hit at least half the answers are wrong. Take $C=0$. Otherwise choose $n$ such that all positives are below $n$. Eventually fewer than half the answers are rejections, and at most $n$ nonrejections are correct. Take $C=2n$. The error convention even gives credit for divergence on a positive input.
+
+For the upper bound split the prefix at the end of its positive segment. The errors are the odd inputs before the cut and even inputs after it. There are at most $\lceil L/2\rceil$ of these in total. Division by growing $L$ gives the assertion about limit superiors. This argument uses a general property of marked halting domains. It implies no such bound for a single known cutoff.
+\end{proof}
+
+\section{A sharp comparison threshold on named indices}\label{sec:four}
+
+Here the variables name indices and one can add those indices. This is a separate language from $\mathcal M_B$. The proof of Proposition~\ref{three} shows decidability for $\PP$ expanded by any finite list of sign tests on homogeneous linear forms in at most three terms $A_n$. The indices in each test are arguments. A single additional argument can change what is definable.
+
+\begin{theorem}
+Over $\PP$ the single relation
+\[
+ R(x,y,z,w)\quad\Longleftrightarrow\quad A_x+B A_w\ge B A_y+A_z
+\]
+defines multiplication by a positive existential conjunction with unique auxiliaries. One construction uses 28 occurrences of $R$.
+\end{theorem}
+\begin{proof}
+For $d\ge1$ put $D=2B d$, $C=B^{2B}$. For $e\ge D$, substitute
+\[
+ x=m+D+e+1,\quad y=m+D+e,\quad z=m+D+1,\quad w=m .
+\]
+Since $A_{y+1}-BA_y=B^{y+1}$, the relation tests
+\[
+ m\le F(e,D)=\frac{B^e-D-1}{1-B^{-D}}.
+\]
+Write $e=qD+r$, $0\le r<D$. Geometric summation gives
+\[
+ F(e,D)+D+1=\sum_{j=0}^{q} B^{e-jD}+\frac{B^r-D-1}{B^D-1}.
+\]
+The fraction has absolute value less than one and cannot vanish, as $D$ is a positive multiple of $B$. Thus $F$ is positive and nonintegral. Two positive tests define $H(e,D)=\lfloor F(e,D)\rfloor+D+1$. Require $R(x,y,z,w)$ and $R(z+1,w+1,x+1,y+1)$, the latter reversing the comparison at $m+1$. Return $m+D+1$.
+
+Let $t$ be least with $B^t>D+1$. Then $1\le t<D$ since $2^{D-1}>D+1$ for $D\ge4$. Hence
+\[
+ H(e,D)=\sum_{j=0}^{q} B^{e-jD}-\mathbf1_{r<t}.
+\]
+In particular $H(D,D)=C^d$. Also $H(e+1,D)-B H(e,D)$ equals $B-1$ for $r<t-1$, equals $B$ for $r=t-1$ and is zero afterwards. At the wrap the new summand one cancels the new indicator. The event that this difference is $B$ uniquely fixes $t$ via $1\le t<D$ and $e=D+t-1$. Test the same event at $e=2B(n+d)+t-1$. This holds exactly when $d\mid n$, including $n=0$. Each divisibility test needs four evaluations of $H$.
+
+For arbitrary $x,y$ put $a=x+y+1$ and obtain $M=C^a$ and $M^2=C^{2a}$ by two evaluations of $H$. Impose
+\[
+ x\le T<M^2-M,\qquad M\mid T,\qquad (M-1)\mid(T-x).
+\]
+Writing $T=kM$ gives $0\le k<M-1$ and $k\equiv x\bmod(M-1)$, so $T=xM$. Finally require
+\[
+ z<M-y,\qquad z\le T,\qquad (M-y)\mid(T-z).
+\]
+Then $z\equiv xy\bmod(M-y)$. Since $M\ge16^a>a^2\ge xy+y$ and $M>x+1$, the unique answer is $xy$, which satisfies all the tests. Every difference uses a nonnegative variable determined by addition. There are two power evaluations and three divisibility tests, giving $4+3\cdot8=28$ comparisons. No multiplication of variables appears in the defining conjunction.
+\end{proof}
+
+This result gives no obstruction to a four-column compiler in Section~\ref{sec:tables}. In that problem only the values, with no named indices, occur in the linear system.
+
+\section{Proof status and replay}
+The \href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/main/research/frontier/decision/lean}{Lean project} separates general proofs from experimental controls. Its checked results include the mixed near and far projection for a point logic, synchronized runs on a common suffix, the empty-band arithmetic, the square gate, marker identities, first-record selection and the diagonal contradiction given a trace. The compiler reduction uses ordinary partial recursive program codes and assumes the marked representation. For Theorem~\ref{contrast} the full statement about multiplication is proved in a finite positive existential syntax with variables, $0,1,+$, equality, strict order and one membership predicate. Its proof includes general rational polynomials, tail estimates and the translation into that syntax. These are components. The project still needs, among other steps, end-to-end logical translations, the automaton construction, the general number-theoretic input, and a complete derivation of the uniform single-fold systems from enumerable relations. There is no claim of a machine proof of Theorem~\ref{main}.
+
+The edition archive includes the proof sources, locked toolchain and dependency revisions, exact theorem types, audit and fresh replay log. In particular \texttt{FixedQuery.\allowbreak DriftSyntax.\allowbreak polynomial\_multiplication} is the syntactic conclusion of Theorem~\ref{contrast}. For Theorem~\ref{minimax} the integer bounds are checked in \texttt{FixedQuery.Minimax} under the marked representation and computable specialization hypotheses. The analytic restatement follows by division. The archive maps every section to checked and outstanding steps.
+
+The finite replay covers cutoff tables, signed cancellations, paired readings, arithmetic gates, padding, drift, block examples and the comparison threshold on named indices. It compares both guards with direct lookup on 5,460 ordered streams at 67,356 covered thresholds and separately tests ties and absent records. The checks use no universal halting matrix. The accompanying scope notes distinguish exact finite comparisons from checks on particular witnesses. No finite replay tests an infinite time lower bound.
+
+\begin{thebibliography}{99}
+\bibitem{KNO} T. Karimov, J. Nieuwveld and J. Ouaknine, \emph{Rich sequences and decidability of arithmetic theories}, \href{https://arxiv.org/abs/2609.20415}{arXiv:2609.20415}.
+\bibitem{Karp} R. M. Karp, \emph{Reducibility among combinatorial problems}, in Complexity of Computer Computations (1972), 85--103. \href{https://doi.org/10.1007/978-1-4684-2001-2_9}{DOI}.
+\bibitem{DPRM} Yu. V. Matiyasevich, \emph{Diophantine representation of enumerable predicates}, Math. USSR-Izv. 5 (1971), 1--28. \href{https://doi.org/10.1070/IM1971v005n01ABEH001004}{DOI}.
+\bibitem{Single} Yu. Matiyasevich, \emph{Towards finite-fold Diophantine representations}, Zap. Nauchn. Sem. POMI 377 (2010), 78--90. \href{https://www.mathnet.ru/eng/znsl3816}{Original article}.
+\bibitem{McN} R. McNaughton, \emph{Testing and generating infinite sequences by a finite automaton}, Information and Control 9 (1966), 521--530.
+\bibitem{RT} W. Nilsson, research direction, ChatGPT, mathematical work, \emph{Recovering time from a set of recurrence values and deciding the boundary of Presburger arithmetic}, \href{https://certxiv.org/abs/certxiv:2612.00109v2}{certXiv 2612.00109v2}, Section 7.
+\bibitem{SemF} A. L. Sem\"enov, \emph{Logical theories of one-place functions on the set of natural numbers}, Math. USSR-Izv. 22 (1984), 587--618. \href{https://doi.org/10.1070/IM1984v022n03ABEH001456}{DOI}.
+\bibitem{Thomas} W. Thomas, \emph{Languages, automata, and logic}, in Handbook of Formal Languages, vol. 3 (1997), 389--455. \href{https://www.labri.fr/perso/anca/Logic/thomas96_handbook.pdf}{Author manuscript}, Section 5.
+\end{thebibliography}
+\end{document}

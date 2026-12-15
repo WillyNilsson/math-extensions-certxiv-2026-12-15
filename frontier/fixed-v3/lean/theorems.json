@@ -1,0 +1,3943 @@
+{
+  "files": {
+    "FixedQuery/Anchor.lean": "116f2bf0aae3922b5c5b5f96a699854af46e73c8eae64133f82ddb666521c0a5",
+    "FixedQuery/Comparison.lean": "30ea9a364299760ac7026bec2e7619a60bec5bc8cf24ce26e8522930b7057693",
+    "FixedQuery/Compiler.lean": "586e440c498fb64383bf76e3a23344911447bc9fac9cf5c4a02d3bde0ef19366",
+    "FixedQuery/Diagonal.lean": "db66a2cea2621e3234b4e2824cac812193070adfef39f443355dfe4ae99dd3c6",
+    "FixedQuery/Differences.lean": "ab9cd12bbb5d75294e0e3c7df00acce4990a42216534ce10612e8ec89c34ac27",
+    "FixedQuery/Drift.lean": "5d08786f531c9eb82527cc30006660d59ed9e7bb9563dcff56c4a03f04cb9e7b",
+    "FixedQuery/DriftSyntax.lean": "61d1a753323d2ca8dd8455f721bcca3dad6ecaf5eb5c3d20bce6b59773939fae",
+    "FixedQuery/Events.lean": "1abafa9c6d5494aa582207fd7b9acf2b05dd3eb7373ea285dee33f9ede52e2d2",
+    "FixedQuery/Family.lean": "38478680f43cb0ab9b91d85cc4dddbc1257d199efa7c4bf6e7febcd85a1219ce",
+    "FixedQuery/First.lean": "8eaccc3bd2933e6aa2cd970293fd12e84e7695f1f5c26aeebc9902b56e936851",
+    "FixedQuery/GeneralDrift.lean": "2c5b69f5496596cfe06a5ca0a2c807f65b3610fefa66cdcc010a97fa058554a7",
+    "FixedQuery/Half.lean": "8c8a5612a0601f7a3517078f85296dbe963609ee665d396a08635c209a142114",
+    "FixedQuery/Learning.lean": "e1b64e154972306e8cdc8f44c4a3dc245320d61eec5684d125432ed72ecb3131",
+    "FixedQuery/Limit.lean": "c292587ec53db7e9aa0ea1c0acd97658dab01b98eed7a349610b991e6c866d43",
+    "FixedQuery/Local.lean": "85989873c4e0be158fd50c668eb4bda0898869615079a4b0ecd267fb253fe100",
+    "FixedQuery/LocalComputable.lean": "532fadd6c116333dd9a127a7455a8855cd924e6f5b0eaa47158d31a292a6c4ed",
+    "FixedQuery/Majority.lean": "e736afc01697b7d20c0652f36cdf3bbc4fc17860b99323b13ef6abaead8d03bb",
+    "FixedQuery/Minimax.lean": "259c98375d5d1a2361ed2280113bb9f9cc9656f88a1cc0080b1f47a0665da6e8",
+    "FixedQuery/PolynomialDrift.lean": "de2c7d4ed568e98eeb4b4acfeecf8c0606bc59426ff4e44229344e915817b3ba",
+    "FixedQuery/Revision.lean": "b7228c96c8796414ff8b206b0fbb6ead76e7886b204de624e0c88a8aeff824c9",
+    "FixedQuery/Runs.lean": "4abcdfa2e66fb219aadbbb3dc7d85c8d1bd94c479b8ae730645a92ca67b0c660",
+    "FixedQuery/Square.lean": "22646cacdcd8ac5ba4546b290398d1dbe5910a9a06a0d95bcfccb6f72bf797b5",
+    "FixedQuery/Table.lean": "b8f8f7cf425267c4317415179dd1c47fe57d8f2bde46c41d290d72ad53e6420b",
+    "FixedQuery/TailEstimate.lean": "b8f7dca1ea0d3bb3eceb91b709ca8d97b983fd3150b963dce84db564aa3a91a0",
+    "FixedQuery/Three.lean": "f0c78ee9dba4d3a15fd918c8bfc16d968463dcb1ce1ba27ab6358082f4b78311",
+    "FixedQuery/ThreeFO.lean": "9b09ee2dad43beb744c5a218338d795e7628b7025134d0ee34f1f0aff3f8b81b",
+    "FixedQuery/Windows.lean": "4fae66f165fe00fbceae8ef90490ea3f2165e345ad32ff7a58dfd98c5e2b6b0d",
+    "FixedQuery.lean": "60ee0a348997c7004b42858b1f19f820db9d21fd1ab6ac81a0e40eb69cbea97f",
+    "lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+    "lakefile.toml": "0028aed35409de6ebc508e0cc3c2c80ec1574c19b0738462977909730f3ef001",
+    "lake-manifest.json": "511b07edb95f5a1366e393b701ea6dae283cbdfcfe8e935d369dbd59e8180cb2",
+    "Audit.lean": "0e4724c53896c85b34bb4d5b2e7edb52332d6b576b4090bf9b3890748736e825",
+    "check.py": "dc555d1c6f779a931bc9a557daae113c7e1057eaf74871a3f4d5dda9eab91b76"
+  },
+  "modules": 27,
+  "public_rows": 411,
+  "replay": "leanchecker --fresh -v FixedQuery",
+  "theorems": [
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Anchor",
+      "name": "FixedQuery.Anchor.AnchorRows.unique",
+      "statement": "∀ {B h K N : ℕ} {x : Fin (h + 2) → ℕ},\n  1 < B →\n    FixedQuery.Anchor.AnchorRows B K N x →\n      ∀ {x' : Fin (h + 2) → ℕ}, FixedQuery.Anchor.AnchorRows B K N x' → x = x'"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Anchor",
+      "name": "FixedQuery.Anchor.Decoded.anchor",
+      "statement": "∀ {B h K N D : ℕ} {x c : Fin (h + 2) → ℕ},\n  1 < B → FixedQuery.Anchor.Decoded B K N D x c → FixedQuery.Anchor.AnchorRows B K N x"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Anchor",
+      "name": "FixedQuery.Anchor.Decoded.boundary_iff",
+      "statement": "∀ {B h K N D : ℕ} {x c : Fin (h + 2) → ℕ},\n  1 < B →\n    FixedQuery.Anchor.Decoded B K N D x c →\n      ∀ {p w : ℕ} {u v : Fin (h + 2) → ℕ},\n        FixedQuery.Anchor.Boundary B N x p w u v ↔\n          D = FixedQuery.Anchor.pad B c ∧\n            p = N + B ^ FixedQuery.Anchor.top c ∧\n              w = N + D ∧\n                u = FixedQuery.Anchor.shift (p + D) c ∧ v = FixedQuery.Anchor.shift (w + D) c"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Anchor",
+      "name": "FixedQuery.Anchor.Decoded.compare_paths",
+      "statement": "∀ {B h K N D m : ℕ} {x c y : Fin (h + 2) → ℕ},\n  1 < B →\n    FixedQuery.Anchor.Decoded B K N D x c →\n      FixedQuery.Anchor.Work B N x m y →\n        ∀ {ss ts : List (FixedQuery.Anchor.Move h)} {qs ps : List (FixedQuery.Anchor.Stop h)}\n          {k j : ℕ},\n          FixedQuery.Anchor.PathRows B N x k m y ss qs →\n            FixedQuery.Anchor.PathRows B N x j m y ts ps →\n              (B ^ k = B ^ j ↔\n                  FixedQuery.Anchor.distance (FixedQuery.Anchor.wires c) ss =\n                    FixedQuery.Anchor.distance (FixedQuery.Anchor.wires c) ts) ∧\n                (B ^ k < B ^ j ↔\n                  FixedQuery.Anchor.distance (FixedQuery.Anchor.wires c) ss <\n                    FixedQuery.Anchor.distance (FixedQuery.Anchor.wires c) ts)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Anchor",
+      "name": "FixedQuery.Anchor.Decoded.external",
+      "statement": "∀ {B h K N D : ℕ} {x c y : Fin (h + 2) → ℕ},\n  1 < B →\n    FixedQuery.Anchor.Decoded B K N D x c →\n      ∀ {e z : ℕ},\n        FixedQuery.Anchor.Work B N x (N + e) y →\n          (z * FixedQuery.Anchor.term B N = FixedQuery.Anchor.mass B y ↔ z = B ^ e)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Anchor",
+      "name": "FixedQuery.Anchor.Decoded.growth",
+      "statement": "∀ {B h K N D m : ℕ} {x c y : Fin (h + 2) → ℕ},\n  1 < B →\n    2 ≤ K →\n      FixedQuery.Anchor.Decoded B K N D x c →\n        FixedQuery.Anchor.Work B N x m y →\n          3 ≤ N ∧\n            N ≤ m ∧\n              (∀ (j : Fin (h + 2)), m < y j) ∧\n                ∀ (i : Fin h),\n                  FixedQuery.Anchor.wires c i ≤ FixedQuery.Anchor.term B N ∧\n                    FixedQuery.Anchor.wires c i ≤ m - 1 ∧\n                      ∀ (j : Fin (h + 2)), FixedQuery.Anchor.wires c i ≤ y j - 1"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Anchor",
+      "name": "FixedQuery.Anchor.Decoded.index_bound",
+      "statement": "∀ {B h K N D : ℕ} {x c : Fin (h + 2) → ℕ},\n  1 < B → FixedQuery.Anchor.Decoded B K N D x c → D + FixedQuery.Anchor.top c < N"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Anchor",
+      "name": "FixedQuery.Anchor.Decoded.mass_at",
+      "statement": "∀ {B h K N D : ℕ} {x c : Fin (h + 2) → ℕ},\n  FixedQuery.Anchor.Decoded B K N D x c →\n    ∀ (m : ℕ), FixedQuery.Anchor.mass B (FixedQuery.Anchor.shift (m + D) c) = N * B ^ m"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Anchor",
+      "name": "FixedQuery.Anchor.Decoded.move_iff",
+      "statement": "∀ {B h K N D m : ℕ} {x c : Fin (h + 2) → ℕ} {m' : ℕ} {y y' : Fin (h + 2) → ℕ},\n  1 < B →\n    FixedQuery.Anchor.Decoded B K N D x c →\n      FixedQuery.Anchor.Work B N x m y →\n        FixedQuery.Anchor.Work B N x m' y' →\n          ∀ (s : FixedQuery.Anchor.Move h),\n            FixedQuery.Anchor.Move.row B m y m' y' s ↔\n              m' = m + FixedQuery.Anchor.Move.step (FixedQuery.Anchor.wires c) s"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Anchor",
+      "name": "FixedQuery.Anchor.Decoded.path_iff",
+      "statement": "∀ {B h K N D m : ℕ} {x c y : Fin (h + 2) → ℕ},\n  1 < B →\n    FixedQuery.Anchor.Decoded B K N D x c →\n      FixedQuery.Anchor.Work B N x m y →\n        ∀ (ss : List (FixedQuery.Anchor.Move h)) (qs : List (FixedQuery.Anchor.Stop h)) (k : ℕ),\n          FixedQuery.Anchor.PathRows B N x k m y ss qs ↔\n            k = m + FixedQuery.Anchor.distance (FixedQuery.Anchor.wires c) ss ∧\n              k ≤ N + D ∧ qs = FixedQuery.Anchor.stops D c m ss"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Anchor",
+      "name": "FixedQuery.Anchor.Decoded.power_gate",
+      "statement": "∀ {B h K N D : ℕ} {x c y : Fin (h + 2) → ℕ},\n  1 < B →\n    FixedQuery.Anchor.Decoded B K N D x c →\n      ∀ {w v : ℕ},\n        FixedQuery.Anchor.Work B N x (N + w) y →\n          (FixedQuery.Anchor.remainder B (N + w) y = B ^ (N + w + v) ↔ w = B ^ v)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Anchor",
+      "name": "FixedQuery.Anchor.Decoded.reading_iff",
+      "statement": "∀ {B h K N D m : ℕ} {x c : Fin (h + 2) → ℕ},\n  1 < B →\n    FixedQuery.Anchor.Decoded B K N D x c →\n      FixedQuery.Anchor.Window B N x m →\n        ∀ {y : Fin (h + 2) → ℕ},\n          FixedQuery.Anchor.Reading B m y ↔ 0 < D ∧ y = FixedQuery.Anchor.shift (m + D) c"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Anchor",
+      "name": "FixedQuery.Anchor.Decoded.realize_path",
+      "statement": "∀ {B h K N D : ℕ} {x c : Fin (h + 2) → ℕ},\n  1 < B →\n    FixedQuery.Anchor.Decoded B K N D x c →\n      D = FixedQuery.Anchor.pad B c →\n        ∀ {r L : ℕ},\n          L + 1 < B ^ K →\n            r ≤ B ^ FixedQuery.Anchor.span c →\n              ∀ (ss : List (FixedQuery.Anchor.Move h)),\n                FixedQuery.Anchor.cost ss ≤ L →\n                  FixedQuery.Anchor.Work B N x (N + r) (FixedQuery.Anchor.shift (N + r + D) c) ∧\n                    ∃! q,\n                      FixedQuery.Anchor.PathRows B N x q.1 (N + r)\n                        (FixedQuery.Anchor.shift (N + r + D) c) ss q.2"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Anchor",
+      "name": "FixedQuery.Anchor.Decoded.remainder_eq",
+      "statement": "∀ {B h K N D m : ℕ} {x c : Fin (h + 2) → ℕ},\n  1 < B →\n    FixedQuery.Anchor.Decoded B K N D x c →\n      FixedQuery.Anchor.Window B N x m →\n        ∀ {y : Fin (h + 2) → ℕ},\n          FixedQuery.Anchor.Reading B m y → FixedQuery.Anchor.remainder B m y = (m - N) * B ^ m"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Anchor",
+      "name": "FixedQuery.Anchor.Decoded.room",
+      "statement": "∀ {B h K N D : ℕ} {x c : Fin (h + 2) → ℕ},\n  1 < B →\n    FixedQuery.Anchor.Decoded B K N D x c →\n      D = FixedQuery.Anchor.pad B c →\n        ∀ {r l L : ℕ},\n          L + 1 < B ^ K →\n            r ≤ B ^ FixedQuery.Anchor.span c →\n              l ≤ L * (FixedQuery.Anchor.span c + 1) → FixedQuery.Anchor.Window B N x (N + r + l)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Anchor",
+      "name": "FixedQuery.Anchor.Decoded.split_at",
+      "statement": "∀ {B h K N D m : ℕ} {x c : Fin (h + 2) → ℕ},\n  1 < B →\n    FixedQuery.Anchor.Decoded B K N D x c →\n      FixedQuery.Anchor.Window B N x m →\n        FixedQuery.Anchor.mass B (FixedQuery.Anchor.shift (m + D) c) + (m - N) * B ^ m = m * B ^ m ∧\n          (m - N) * B ^ m < B ^ FixedQuery.Anchor.shift (m + D) c 0"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Anchor",
+      "name": "FixedQuery.Anchor.Decoded.square_rows",
+      "statement": "∀ {B h K N D : ℕ} {x c : Fin (h + 2) → ℕ},\n  1 < B →\n    FixedQuery.Anchor.Decoded B K N D x c →\n      ∀ {r a b : ℕ} {u v s t : Fin (h + 2) → ℕ},\n        FixedQuery.Anchor.Work B N x (N + r) u →\n          FixedQuery.Anchor.Work B N x (N + r + a) v →\n            FixedQuery.Anchor.Work B N x (N + r + a + a) s →\n              FixedQuery.Anchor.Work B N x (N + b) t →\n                (FixedQuery.Anchor.remainder B (N + r + a + a) s +\n                          FixedQuery.Anchor.remainder B (N + r) u +\n                        B ^ (N + r) =\n                      2 * FixedQuery.Anchor.remainder B (N + r + a) v + B ^ (N + r + b) ∧\n                    FixedQuery.Anchor.remainder B (N + b) t < 3 * B ^ (N + b + a) ↔\n                  FixedQuery.Square.Guard B a b r)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Anchor",
+      "name": "FixedQuery.Anchor.Decoded.unique",
+      "statement": "∀ {B h K N D : ℕ} {x c : Fin (h + 2) → ℕ},\n  FixedQuery.Anchor.Decoded B K N D x c →\n    ∀ {D' : ℕ} {c' : Fin (h + 2) → ℕ}, FixedQuery.Anchor.Decoded B K N D' x c' → D = D' ∧ c = c'"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Anchor",
+      "name": "FixedQuery.Anchor.Decoded.window_iff",
+      "statement": "∀ {B h K N D m : ℕ} {x c : Fin (h + 2) → ℕ},\n  1 < B →\n    FixedQuery.Anchor.Decoded B K N D x c → (FixedQuery.Anchor.Window B N x m ↔ N ≤ m ∧ m ≤ N + D)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Anchor",
+      "name": "FixedQuery.Anchor.Decoded.wire_move",
+      "statement": "∀ {B h K N D m : ℕ} {x c : Fin (h + 2) → ℕ} {m' : ℕ} {y y' : Fin (h + 2) → ℕ},\n  1 < B →\n    FixedQuery.Anchor.Decoded B K N D x c →\n      FixedQuery.Anchor.Work B N x m y →\n        FixedQuery.Anchor.Work B N x m' y' →\n          ∀ (i : Fin h),\n            B ^ y i.succ.castSucc = B * B ^ y' i.castSucc.castSucc ↔\n              m' = m + FixedQuery.Anchor.wires c i"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Anchor",
+      "name": "FixedQuery.Anchor.Decoded.work_iff",
+      "statement": "∀ {B h K N D m : ℕ} {x c y : Fin (h + 2) → ℕ},\n  1 < B →\n    FixedQuery.Anchor.Decoded B K N D x c →\n      (FixedQuery.Anchor.Work B N x m y ↔\n        (N ≤ m ∧ m ≤ N + D) ∧ 0 < D ∧ y = FixedQuery.Anchor.shift (m + D) c)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Anchor",
+      "name": "FixedQuery.Anchor.Frame.Rows.coefficient",
+      "statement": "∀ {B h K : ℕ},\n  1 < B →\n    ∀ {f : FixedQuery.Anchor.Frame h},\n      FixedQuery.Anchor.Frame.Rows B K f →\n        ∀ (i : Fin h) (z : ℕ),\n          (∃! y,\n              FixedQuery.Anchor.Work B f.N f.x (f.N + FixedQuery.Anchor.wires f.x i) y ∧\n                z * FixedQuery.Anchor.term B f.N = FixedQuery.Anchor.mass B y) ↔\n            z = B ^ FixedQuery.Anchor.wires f.x i"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Anchor",
+      "name": "FixedQuery.Anchor.Frame.Rows.external_iff",
+      "statement": "∀ {B h K m : ℕ} {y : Fin (h + 2) → ℕ},\n  1 < B →\n    ∀ {f : FixedQuery.Anchor.Frame h},\n      FixedQuery.Anchor.Frame.Rows B K f →\n        FixedQuery.Anchor.Work B f.N f.x m y →\n          ∀ (i : Fin h) (z : ℕ),\n            B ^ f.x i.succ.castSucc = B * B ^ y i.castSucc.castSucc ∧\n                z * FixedQuery.Anchor.term B f.N = FixedQuery.Anchor.mass B y ↔\n              m = f.N + FixedQuery.Anchor.wires f.x i ∧ z = B ^ FixedQuery.Anchor.wires f.x i"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Anchor",
+      "name": "FixedQuery.Anchor.Frame.Rows.recover",
+      "statement": "∀ {B h K : ℕ},\n  1 < B →\n    ∀ {f : FixedQuery.Anchor.Frame h},\n      FixedQuery.Anchor.Frame.Rows B K f →\n        f = FixedQuery.Anchor.encode B K (FixedQuery.Anchor.wires f.x)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Anchor",
+      "name": "FixedQuery.Anchor.Layout.distance_le",
+      "statement": "∀ {h K : ℕ} {c : Fin (h + 2) → ℕ},\n  FixedQuery.Anchor.Layout K c →\n    ∀ (path : List (FixedQuery.Anchor.Move h)),\n      FixedQuery.Anchor.distance (FixedQuery.Anchor.wires c) path ≤\n        FixedQuery.Anchor.cost path * (FixedQuery.Anchor.span c + 1)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Anchor",
+      "name": "FixedQuery.Anchor.Layout.reencode",
+      "statement": "∀ {h K : ℕ} {c : Fin (h + 2) → ℕ},\n  FixedQuery.Anchor.Layout K c → FixedQuery.Anchor.offsets K (FixedQuery.Anchor.wires c) = c"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Anchor",
+      "name": "FixedQuery.Anchor.Layout.square_room",
+      "statement": "∀ {B h K : ℕ} {c : Fin (h + 2) → ℕ},\n  1 < B →\n    FixedQuery.Anchor.Layout K c →\n      ∀ {a r : ℕ},\n        3 ≤ a →\n          ∀ (i : Fin h),\n            FixedQuery.Square.Guard B a (FixedQuery.Anchor.wires c i) r →\n              r < B ^ FixedQuery.Anchor.span c"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Anchor",
+      "name": "FixedQuery.Anchor.Layout.wire_lt",
+      "statement": "∀ {h K : ℕ} {c : Fin (h + 2) → ℕ},\n  FixedQuery.Anchor.Layout K c →\n    ∀ (i : Fin h), FixedQuery.Anchor.wires c i < FixedQuery.Anchor.span c"
+    },
+    {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Anchor",
+      "name": "FixedQuery.Anchor.Layout.wire_step",
+      "statement": "∀ {h K : ℕ} {c : Fin (h + 2) → ℕ},\n  FixedQuery.Anchor.Layout K c →\n    ∀ (i : Fin h), c i.succ.castSucc = c i.castSucc.castSucc + FixedQuery.Anchor.wires c i + 1"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Anchor",
+      "name": "FixedQuery.Anchor.ProductRows.sound",
+      "statement": "∀ {B : ℕ},\n  1 < B →\n    ∀ {x y w : ℕ} {u : FixedQuery.Anchor.ProductAux},\n      FixedQuery.Anchor.ProductRows B x y w u → x * y = w"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Anchor",
+      "name": "FixedQuery.Anchor.Reading.split",
+      "statement": "∀ {B n m : ℕ},\n  1 < B →\n    ∀ {y : Fin (n + 1) → ℕ},\n      FixedQuery.Anchor.Reading B m y →\n        FixedQuery.Anchor.mass B y + FixedQuery.Anchor.remainder B m y = m * B ^ m ∧\n          FixedQuery.Anchor.remainder B m y < B ^ y 0"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Anchor",
+      "name": "FixedQuery.Anchor.adjacent_upper_iff",
+      "statement": "∀ {B : ℕ},\n  1 < B → ∀ (i : ℕ), FixedQuery.Anchor.term B (i + 1) < 2 * B * FixedQuery.Anchor.term B i ↔ 2 ≤ i"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Anchor",
+      "name": "FixedQuery.Anchor.decode",
+      "statement": "∀ {B h K N : ℕ} {x : Fin (h + 2) → ℕ},\n  1 < B → FixedQuery.Anchor.AnchorRows B K N x → ∃ D c, FixedQuery.Anchor.Decoded B K N D x c"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Anchor",
+      "name": "FixedQuery.Anchor.first_ge",
+      "statement": "∀ {B n N : ℕ},\n  1 < B → ∀ {y : Fin (n + 1) → ℕ}, StrictMono y → B ^ N ∣ FixedQuery.Anchor.mass B y → N ≤ y 0"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Anchor",
+      "name": "FixedQuery.Anchor.fixed_move",
+      "statement": "∀ {B : ℕ}, 1 < B → ∀ (m m' j : ℕ), B ^ m' = B ^ j * B ^ m ↔ m' = m + j"
+    },
+    {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Anchor",
+      "name": "FixedQuery.Anchor.four_power_bound",
+      "statement": "∀ {B : ℕ}, 1 < B → ∀ (y : ℕ), 4 ^ y < B ^ (2 * y + 3) - 4"
+    },
+    {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Anchor",
+      "name": "FixedQuery.Anchor.four_power_remainder",
+      "statement": "∀ {B : ℕ}, 1 < B → ∀ (y : ℕ), B ^ ((2 * y + 3) * y) % (B ^ (2 * y + 3) - 4) = 4 ^ y"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Anchor",
+      "name": "FixedQuery.Anchor.four_rows_iff",
+      "statement": "∀ {B : ℕ},\n  1 < B →\n    ∀ (y q r s : ℕ),\n      FixedQuery.Anchor.FourRows B y q r s ↔\n        B ^ ((2 * y + 3) * y) / (B ^ (2 * y + 3) - 4) = q ∧\n          4 ^ y = r ∧ B ^ (2 * y + 3) - (r + 5) = s"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Anchor",
+      "name": "FixedQuery.Anchor.frame_iff",
+      "statement": "∀ {B h K : ℕ},\n  1 < B →\n    0 < K →\n      ∀ (f : FixedQuery.Anchor.Frame h),\n        FixedQuery.Anchor.Frame.Rows B K f ↔ ∃! v, f = FixedQuery.Anchor.encode B K v"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Anchor",
+      "name": "FixedQuery.Anchor.fromOffsets_decoded",
+      "statement": "∀ {h K : ℕ} {c : Fin (h + 2) → ℕ} (B : ℕ),\n  FixedQuery.Anchor.Layout K c →\n    FixedQuery.Anchor.Decoded B K (FixedQuery.Anchor.fromOffsets B c).N (FixedQuery.Anchor.pad B c)\n      (FixedQuery.Anchor.fromOffsets B c).x c"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Anchor",
+      "name": "FixedQuery.Anchor.fromOffsets_rows",
+      "statement": "∀ {B h K : ℕ} {c : Fin (h + 2) → ℕ},\n  1 < B →\n    FixedQuery.Anchor.Layout K c →\n      FixedQuery.Anchor.Frame.Rows B K (FixedQuery.Anchor.fromOffsets B c)"
+    },
+    {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Anchor",
+      "name": "FixedQuery.Anchor.gap_exists",
+      "statement": "∀ {B : ℕ}, 1 < B → ∀ (L : ℕ), ∃ K, 2 ≤ K ∧ L + 1 < B ^ K"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Anchor",
+      "name": "FixedQuery.Anchor.leading_unique",
+      "statement": "∀ {B n : ℕ},\n  1 < B →\n    ∀ {x y : Fin (n + 1) → ℕ} {r s : ℕ},\n      StrictMono x →\n        StrictMono y →\n          r < B ^ x 0 →\n            s < B ^ y 0 →\n              FixedQuery.Anchor.mass B x + r = FixedQuery.Anchor.mass B y + s → x = y ∧ r = s"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Anchor",
+      "name": "FixedQuery.Anchor.mass_digits",
+      "statement": "∀ {n : ℕ} (B N D : ℕ) (c : Fin n → ℕ),\n  FixedQuery.Anchor.mass B (FixedQuery.Anchor.shift (N + D) c) =\n    FixedQuery.Anchor.mass B (FixedQuery.Anchor.shift D c) * B ^ N"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Anchor",
+      "name": "FixedQuery.Anchor.mass_shift",
+      "statement": "∀ {n : ℕ} (B k : ℕ) (x : Fin n → ℕ),\n  FixedQuery.Anchor.mass B (FixedQuery.Anchor.shift k x) = B ^ k * FixedQuery.Anchor.mass B x"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Anchor",
+      "name": "FixedQuery.Anchor.offsets_last",
+      "statement": "∀ {h : ℕ} (K : ℕ) (v : Fin h → ℕ),\n  FixedQuery.Anchor.offsets K v (Fin.last (h + 1)) =\n    FixedQuery.Anchor.offsets K v (Fin.last h).castSucc + K"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Anchor",
+      "name": "FixedQuery.Anchor.offsets_layout",
+      "statement": "∀ {h K : ℕ}, 0 < K → ∀ (v : Fin h → ℕ), FixedQuery.Anchor.Layout K (FixedQuery.Anchor.offsets K v)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Anchor",
+      "name": "FixedQuery.Anchor.offsets_step",
+      "statement": "∀ {h : ℕ} (K : ℕ) (v : Fin h → ℕ) (i : Fin h),\n  FixedQuery.Anchor.offsets K v i.succ.castSucc =\n    FixedQuery.Anchor.offsets K v i.castSucc.castSucc + v i + 1"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Anchor",
+      "name": "FixedQuery.Anchor.offsets_zero",
+      "statement": "∀ {h : ℕ} (K : ℕ) (v : Fin h → ℕ), FixedQuery.Anchor.offsets K v 0 = 0"
+    },
+    {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Anchor",
+      "name": "FixedQuery.Anchor.pad_pos",
+      "statement": "∀ {B h : ℕ}, 1 < B → ∀ (c : Fin (h + 2) → ℕ), 0 < FixedQuery.Anchor.pad B c"
+    },
+    {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Anchor",
+      "name": "FixedQuery.Anchor.padding_bound",
+      "statement": "∀ {B h K : ℕ} {c : Fin (h + 2) → ℕ},\n  1 < B →\n    ∀ {L : ℕ},\n      L + 1 < B ^ K →\n        FixedQuery.Anchor.Layout K c →\n          B ^ FixedQuery.Anchor.span c + L * (FixedQuery.Anchor.span c + 1) <\n              B ^ FixedQuery.Anchor.top c ∧\n            B ^ FixedQuery.Anchor.top c ≤ FixedQuery.Anchor.pad B c"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Anchor",
+      "name": "FixedQuery.Anchor.pair_iff",
+      "statement": "∀ {B : ℕ},\n  1 < B →\n    ∀ {P Q : ℕ},\n      FixedQuery.Anchor.PairRows B P Q ↔\n        ∃! m, 3 ≤ m ∧ P = FixedQuery.Anchor.term B (m - 1) ∧ Q = FixedQuery.Anchor.term B m"
+    },
+    {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Anchor",
+      "name": "FixedQuery.Anchor.power_reading",
+      "statement": "∀ (B m : ℕ), 3 ≤ m → FixedQuery.Anchor.term B m - B * FixedQuery.Anchor.term B (m - 1) = B ^ m"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Anchor",
+      "name": "FixedQuery.Anchor.powers_mono_iff",
+      "statement": "∀ {B n : ℕ}, 1 < B → ∀ (x : Fin n → ℕ), (StrictMono fun i => B ^ x i) ↔ StrictMono x"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Anchor",
+      "name": "FixedQuery.Anchor.product_iff",
+      "statement": "∀ {B : ℕ}, 1 < B → ∀ (x y w : ℕ), (∃! u, FixedQuery.Anchor.ProductRows B x y w u) ↔ x * y = w"
+    },
+    {
+      "axioms": [
+        "propext"
+      ],
+      "module": "FixedQuery.Anchor",
+      "name": "FixedQuery.Anchor.shift_mono",
+      "statement": "∀ {n : ℕ} {x : Fin n → ℕ}, StrictMono x → ∀ (k : ℕ), StrictMono (FixedQuery.Anchor.shift k x)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Anchor",
+      "name": "FixedQuery.Anchor.shifted_product",
+      "statement": "∀ (x y w : ℕ),\n  2 * (x + 3 + (y + 3)) ^ 2 + 48 =\n      2 * (x + 3) ^ 2 + 2 * (y + 3) ^ 2 + 4 * (w + 3) + 12 * (x + 3) + 12 * (y + 3) ↔\n    x * y = w"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Anchor",
+      "name": "FixedQuery.Anchor.square_input",
+      "statement": "∀ {B : ℕ}, 1 < B → ∀ (N a : ℕ), B * B * B ^ N < B ^ (N + a) ↔ 3 ≤ a"
+    },
+    {
+      "axioms": [
+        "propext"
+      ],
+      "module": "FixedQuery.Anchor",
+      "name": "FixedQuery.Anchor.term_step",
+      "statement": "∀ (B i : ℕ), FixedQuery.Anchor.term B (i + 1) = B * FixedQuery.Anchor.term B i + B ^ (i + 1)"
+    },
+    {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Anchor",
+      "name": "FixedQuery.Anchor.term_strictMono",
+      "statement": "∀ {B : ℕ}, 1 < B → StrictMono (FixedQuery.Anchor.term B)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Anchor",
+      "name": "FixedQuery.Anchor.unique_four",
+      "statement": "∀ {B : ℕ}, 1 < B → ∀ (y : ℕ), ∃! u, FixedQuery.Anchor.FourRows B y u.1 u.2.1 u.2.2"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Anchor",
+      "name": "FixedQuery.Anchor.unique_frame",
+      "statement": "∀ {B h K : ℕ},\n  1 < B →\n    0 < K →\n      ∀ (v : Fin h → ℕ), ∃! f, FixedQuery.Anchor.Frame.Rows B K f ∧ FixedQuery.Anchor.wires f.x = v"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Anchor",
+      "name": "FixedQuery.Anchor.unique_power_pair",
+      "statement": "∀ {B m : ℕ}, 1 < B → 3 ≤ m → ∃! q, FixedQuery.Anchor.PairRows B q.1 q.2 ∧ q.2 - B * q.1 = B ^ m"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Anchor",
+      "name": "FixedQuery.Anchor.wires_encode",
+      "statement": "∀ {h : ℕ} (B K : ℕ) (v : Fin h → ℕ), FixedQuery.Anchor.wires (FixedQuery.Anchor.encode B K v).x = v"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Anchor",
+      "name": "FixedQuery.Anchor.wires_offsets",
+      "statement": "∀ {h : ℕ} (K : ℕ) (v : Fin h → ℕ), FixedQuery.Anchor.wires (FixedQuery.Anchor.offsets K v) = v"
+    },
+    {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Anchor",
+      "name": "FixedQuery.Anchor.wires_shift",
+      "statement": "∀ {h : ℕ} (k : ℕ) (c : Fin (h + 2) → ℕ),\n  FixedQuery.Anchor.wires (FixedQuery.Anchor.shift k c) = FixedQuery.Anchor.wires c"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Comparison",
+      "name": "FixedQuery.Comparison.multiplication_complete",
+      "statement": "∀ {B : ℕ},\n  2 ≤ B →\n    ∀ (x y : ℕ),\n      ∃ a, FixedQuery.Comparison.Holds B (FixedQuery.Comparison.multiplication B x y (x * y) a)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Comparison",
+      "name": "FixedQuery.Comparison.multiplication_existsUnique",
+      "statement": "∀ {B : ℕ},\n  2 ≤ B →\n    ∀ (x y : ℕ),\n      ∃! p, FixedQuery.Comparison.Holds B (FixedQuery.Comparison.multiplication B x y p.1 p.2)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Comparison",
+      "name": "FixedQuery.Comparison.multiplication_iff",
+      "statement": "∀ {B x y z : ℕ},\n  2 ≤ B →\n    ((∃ a, FixedQuery.Comparison.Holds B (FixedQuery.Comparison.multiplication B x y z a)) ↔\n      z = x * y)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Comparison",
+      "name": "FixedQuery.Comparison.multiplication_sound",
+      "statement": "∀ {B x y z : ℕ} {a : FixedQuery.Comparison.Aux},\n  2 ≤ B → FixedQuery.Comparison.Holds B (FixedQuery.Comparison.multiplication B x y z a) → z = x * y"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Comparison",
+      "name": "FixedQuery.Comparison.multiplication_unique",
+      "statement": "∀ {B x y z : ℕ} {a b : FixedQuery.Comparison.Aux},\n  2 ≤ B →\n    FixedQuery.Comparison.Holds B (FixedQuery.Comparison.multiplication B x y z a) →\n      FixedQuery.Comparison.Holds B (FixedQuery.Comparison.multiplication B x y z b) → a = b"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Compiler",
+      "name": "FixedQuery.Compiler.all_iff",
+      "statement": "∀ {α : Type} {e : Nat.Partrec.Code} {S : FixedQuery.First.System α}\n  (M : FixedQuery.Compiler.Marked e S),\n  (∀ (b : ℕ), FixedQuery.Compiler.Line S b) ↔ FixedQuery.Compiler.INF e"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Compiler",
+      "name": "FixedQuery.Compiler.arbitrary_matrix",
+      "statement": "∀ {α X : Type} [inst : Primcodable X] (F : Nat.Partrec.Code → FixedQuery.First.System α)\n  (marked : (c : Nat.Partrec.Code) → FixedQuery.Compiler.Marked c (F c))\n  (compile : Nat.Partrec.Code → Nat.Partrec.Code),\n  (∀ (c : Nat.Partrec.Code),\n      FixedQuery.Compiler.Decides (compile c) (FixedQuery.Compiler.Line (F c))) →\n    ∀ {R : X × ℕ → ℕ → Bool},\n      Computable₂ R →\n        ∃ g,\n          Computable g ∧\n            ∀ (x : X),\n              (∀ (i : ℕ), ∃ t, R (x, i) t = true) ↔\n                0 ∈ (compile (FixedQuery.Compiler.reject (compile (g x)))).eval 0"
+    },
+    {
+      "axioms": [],
+      "module": "FixedQuery.Compiler",
+      "name": "FixedQuery.Compiler.at_zero",
+      "statement": "∀ {α : Type} {e : Nat.Partrec.Code} {S : FixedQuery.First.System α}\n  (M : FixedQuery.Compiler.Marked e S), FixedQuery.Compiler.Line S 0 ↔ ∃ t, (e.eval t).Dom"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Compiler",
+      "name": "FixedQuery.Compiler.primitive_reject",
+      "statement": "Primrec FixedQuery.Compiler.reject"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Compiler",
+      "name": "FixedQuery.Compiler.reject_iff",
+      "statement": "∀ {c : Nat.Partrec.Code} {P : ℕ → Prop},\n  FixedQuery.Compiler.Decides c P →\n    ∀ (k : ℕ), ((FixedQuery.Compiler.reject c).eval k).Dom ↔ ∃ n, ¬P n"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Compiler",
+      "name": "FixedQuery.Compiler.two_calls",
+      "statement": "∀ {α : Type} (F : Nat.Partrec.Code → FixedQuery.First.System α)\n  (marked : (c : Nat.Partrec.Code) → FixedQuery.Compiler.Marked c (F c))\n  (compile : Nat.Partrec.Code → Nat.Partrec.Code),\n  (∀ (c : Nat.Partrec.Code),\n      FixedQuery.Compiler.Decides (compile c) (FixedQuery.Compiler.Line (F c))) →\n    ∀ (c : Nat.Partrec.Code),\n      0 ∈ (compile (FixedQuery.Compiler.reject (compile c))).eval 0 ↔ FixedQuery.Compiler.INF c"
+    },
+    {
+      "axioms": [],
+      "module": "FixedQuery.Diagonal",
+      "name": "FixedQuery.First.Trace.cofinal",
+      "statement": "∀ {α : Type} {S : FixedQuery.First.System α} (e : FixedQuery.First.Trace S), S.Cofinal"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Diagonal",
+      "name": "FixedQuery.First.Trace.counterstage",
+      "statement": "∀ {α : Type} {S : FixedQuery.First.System α} (e : FixedQuery.First.Trace S)\n  (sim : FixedQuery.First.Simulator) (f schedule : ℕ → ℕ),\n  (∀ (k n : ℕ), ∃ i, n ≤ i ∧ schedule i = k) →\n    (∀ (i : ℕ),\n        S.tag (e.row i) =\n          FixedQuery.First.flipOutput\n            (sim (schedule i) (e.input i) (FixedQuery.First.allowance f (e.input i)))) →\n      ∀ (k c n : ℕ),\n        ∃ b,\n          n ≤ b ∧\n            c * (1 + f (FixedQuery.First.bits b)) ≤ FixedQuery.First.allowance f b ∧\n              ∀ (bit : Bool),\n                sim k b (FixedQuery.First.allowance f b) = some bit →\n                  ((∃ x, S.Guards true b x) ↔ bit = false)"
+    },
+    {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Diagonal",
+      "name": "FixedQuery.First.Trace.earlier",
+      "statement": "∀ {α : Type} {S : FixedQuery.First.System α} (e : FixedQuery.First.Trace S) {i j : ℕ},\n  i < j → S.anchor (e.row i) < e.input j"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Diagonal",
+      "name": "FixedQuery.First.Trace.every_next_is_large",
+      "statement": "∀ {α : Type} {S : FixedQuery.First.System α} (e : FixedQuery.First.Trace S) (f : ℕ → ℕ),\n  (∀ (i : ℕ), e.input (i + 1) = FixedQuery.First.advance f (S.anchor (e.row i))) →\n    ∀ {b : ℕ} {x y : α},\n      S.Least b x → S.Least (S.anchor x + 1) y → f (FixedQuery.First.bits b) < (S.anchor y).size"
+    },
+    {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Diagonal",
+      "name": "FixedQuery.First.Trace.increasing",
+      "statement": "∀ {α : Type} {S : FixedQuery.First.System α} (e : FixedQuery.First.Trace S) {i j : ℕ},\n  i < j → S.anchor (e.row i) < S.anchor (e.row j)"
+    },
+    {
+      "axioms": [],
+      "module": "FixedQuery.Diagonal",
+      "name": "FixedQuery.First.Trace.input_floor",
+      "statement": "∀ {α : Type} {S : FixedQuery.First.System α} (e : FixedQuery.First.Trace S) (i : ℕ), i ≤ e.input i"
+    },
+    {
+      "axioms": [],
+      "module": "FixedQuery.Diagonal",
+      "name": "FixedQuery.First.Trace.input_strict",
+      "statement": "∀ {α : Type} {S : FixedQuery.First.System α} (e : FixedQuery.First.Trace S) (i : ℕ),\n  e.input i < e.input (i + 1)"
+    },
+    {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Diagonal",
+      "name": "FixedQuery.First.Trace.separated",
+      "statement": "∀ {α : Type} {S : FixedQuery.First.System α} (e : FixedQuery.First.Trace S), S.Separated"
+    },
+    {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Diagonal",
+      "name": "FixedQuery.First.Trace.stage_answer",
+      "statement": "∀ {α : Type} {S : FixedQuery.First.System α} (e : FixedQuery.First.Trace S) (i : ℕ) (j : Bool),\n  (∃ x, S.Guards j (e.input i) x) ↔ S.tag (e.row i) = j"
+    },
+    {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Diagonal",
+      "name": "FixedQuery.First.Trace.stage_first",
+      "statement": "∀ {α : Type} {S : FixedQuery.First.System α} (e : FixedQuery.First.Trace S) (i : ℕ),\n  S.Least (e.input i) (e.row i)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Diagonal",
+      "name": "FixedQuery.First.Trace.unique_decision",
+      "statement": "∀ {α : Type} {S : FixedQuery.First.System α} (e : FixedQuery.First.Trace S) (b : ℕ),\n  ∃! p, S.Guards p.1 b p.2"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Diagonal",
+      "name": "FixedQuery.First.Trace.unique_next",
+      "statement": "∀ {α : Type} {S : FixedQuery.First.System α} (e : FixedQuery.First.Trace S) (b : ℕ),\n  ∃! p, S.Least b p.1 ∧ S.Least (S.anchor p.1 + 1) p.2"
+    },
+    {
+      "axioms": [],
+      "module": "FixedQuery.Diagonal",
+      "name": "FixedQuery.First.Trace.valid",
+      "statement": "∀ {α : Type} {S : FixedQuery.First.System α} (e : FixedQuery.First.Trace S) (i : ℕ),\n  S.valid (e.row i)"
+    },
+    {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Diagonal",
+      "name": "FixedQuery.First.advance_gt",
+      "statement": "∀ (f : ℕ → ℕ) (a : ℕ), a < FixedQuery.First.advance f a"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Diagonal",
+      "name": "FixedQuery.First.large_after",
+      "statement": "∀ (f : ℕ → ℕ) {b a y : ℕ},\n  b ≤ a → FixedQuery.First.advance f a ≤ y → f (FixedQuery.First.bits b) < y.size"
+    },
+    {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Diagonal",
+      "name": "FixedQuery.First.peak_bound",
+      "statement": "∀ {b a : ℕ} (f : ℕ → ℕ), b ≤ a → f (FixedQuery.First.bits b) ≤ FixedQuery.First.peak f a"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Differences",
+      "name": "FixedQuery.GeneralDrift.span_recovery",
+      "statement": "∀ {B : ℕ},\n  2 ≤ B →\n    ∀ (P Q : Polynomial ℚ),\n      0 < P.natDegree →\n        0 < Q.natDegree →\n          (FixedQuery.GeneralDrift.Span\n              (fun n => Polynomial.eval (↑n) P * ↑B ^ n + Polynomial.eval (↑n) Q) fun n => ↑n) ∧\n            FixedQuery.GeneralDrift.Span\n              (fun n => Polynomial.eval (↑n) P * ↑B ^ n + Polynomial.eval (↑n) Q) fun n =>\n              ↑n * ↑B ^ n"
+    },
+    {
+      "axioms": [],
+      "module": "FixedQuery.Drift",
+      "name": "FixedQuery.Drift.Linear.const",
+      "statement": "∀ {Γ : Type} (c : ℕ), FixedQuery.Drift.Linear fun x => c"
+    },
+    {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Drift",
+      "name": "FixedQuery.Drift.Linear.scale",
+      "statement": "∀ {Γ : Type} {i : Γ → ℕ},\n  FixedQuery.Drift.Linear i → ∀ (c : ℕ), FixedQuery.Drift.Linear fun g => c * i g"
+    },
+    {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Drift",
+      "name": "FixedQuery.Drift.PE.congr",
+      "statement": "∀ {R : ℕ → Prop} {Γ : Type} {P Q : Γ → Prop},\n  FixedQuery.Drift.PE R P → (∀ (g : Γ), P g ↔ Q g) → FixedQuery.Drift.PE R Q"
+    },
+    {
+      "axioms": [],
+      "module": "FixedQuery.Drift",
+      "name": "FixedQuery.Drift.PE.replace",
+      "statement": "∀ {R : ℕ → Prop} {Γ : Type} {S : ℕ → Prop} {P : Γ → Prop},\n  FixedQuery.Drift.PE R P →\n    (∀ {Δ : Type} {s : Δ → ℕ}, FixedQuery.Drift.Linear s → FixedQuery.Drift.PE S fun g => R (s g)) →\n      FixedQuery.Drift.PE S P"
+    },
+    {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Drift",
+      "name": "FixedQuery.Drift.bound_pe",
+      "statement": "∀ {R : ℕ → Prop} {Γ : Type} {i j : Γ → ℕ} (B : ℕ),\n  FixedQuery.Drift.Linear i →\n    FixedQuery.Drift.Linear j →\n      FixedQuery.Drift.PE R fun g => FixedQuery.Drift.Bound B R (i g) (j g)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Drift",
+      "name": "FixedQuery.Drift.gap_iff",
+      "statement": "∀ {B : ℕ},\n  2 ≤ B →\n    ∀ (i j : ℕ),\n      FixedQuery.Drift.Gap B (FixedQuery.Drift.value B i) (FixedQuery.Drift.value B j) ↔ j = i + 1"
+    },
+    {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Drift",
+      "name": "FixedQuery.Drift.gap_pe",
+      "statement": "∀ {R : ℕ → Prop} {Γ : Type} {i j : Γ → ℕ} (B : ℕ),\n  FixedQuery.Drift.Linear i →\n    FixedQuery.Drift.Linear j → FixedQuery.Drift.PE R fun g => FixedQuery.Drift.Gap B (i g) (j g)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Drift",
+      "name": "FixedQuery.Drift.gap_skip",
+      "statement": "∀ {B : ℕ},\n  2 ≤ B → ∀ (i : ℕ), 2 * B * (FixedQuery.Drift.value B i + 1) ≤ FixedQuery.Drift.value B (i + 2)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Drift",
+      "name": "FixedQuery.Drift.gap_succ",
+      "statement": "∀ {B : ℕ},\n  2 ≤ B →\n    ∀ (i : ℕ),\n      FixedQuery.Drift.Gap B (FixedQuery.Drift.value B i) (FixedQuery.Drift.value B (i + 1))"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Drift",
+      "name": "FixedQuery.Drift.multiplication_definable",
+      "statement": "∀ {B : ℕ}, 2 ≤ B → FixedQuery.Drift.PE (FixedQuery.Drift.InRange B) fun g => g.2 = g.1.1.2 * g.1.2"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Drift",
+      "name": "FixedQuery.Drift.multiplication_of_weighted",
+      "statement": "∀ {B : ℕ} {R : ℕ → Prop} {Γ : Type} {i j k : Γ → ℕ},\n  2 ≤ B →\n    (∀ {Δ : Type} {s t : Δ → ℕ},\n        FixedQuery.Drift.Linear s →\n          FixedQuery.Drift.Linear t → FixedQuery.Drift.PE R fun g => t g = s g * B ^ s g) →\n      FixedQuery.Drift.Linear i →\n        FixedQuery.Drift.Linear j →\n          FixedQuery.Drift.Linear k → FixedQuery.Drift.PE R fun g => k g = i g * j g"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Drift",
+      "name": "FixedQuery.Drift.multiplication_pe",
+      "statement": "∀ {B : ℕ} {Γ : Type} {i j k : Γ → ℕ},\n  2 ≤ B →\n    FixedQuery.Drift.Linear i →\n      FixedQuery.Drift.Linear j →\n        FixedQuery.Drift.Linear k →\n          FixedQuery.Drift.PE (FixedQuery.Drift.InRange B) fun g => k g = i g * j g"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Drift",
+      "name": "FixedQuery.Drift.power_iff",
+      "statement": "∀ {B n t : ℕ}, 2 ≤ B → (FixedQuery.Drift.Power B (FixedQuery.Drift.InRange B) n t ↔ t = B ^ n)"
+    },
+    {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Drift",
+      "name": "FixedQuery.Drift.power_pe",
+      "statement": "∀ {R : ℕ → Prop} {Γ : Type} {i j : Γ → ℕ} (B : ℕ),\n  FixedQuery.Drift.Linear i →\n    FixedQuery.Drift.Linear j →\n      FixedQuery.Drift.PE R fun g => FixedQuery.Drift.Power B R (i g) (j g)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Drift",
+      "name": "FixedQuery.Drift.product_iff",
+      "statement": "∀ {B x y z : ℕ}, 2 ≤ B → (FixedQuery.Drift.Product B (FixedQuery.Drift.InRange B) x y z ↔ z = x * y)"
+    },
+    {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Drift",
+      "name": "FixedQuery.Drift.product_pe",
+      "statement": "∀ {R : ℕ → Prop} {Γ : Type} {i j k : Γ → ℕ} (B : ℕ),\n  FixedQuery.Drift.Linear i →\n    FixedQuery.Drift.Linear j →\n      FixedQuery.Drift.Linear k →\n        FixedQuery.Drift.PE R fun g => FixedQuery.Drift.Product B R (i g) (j g) (k g)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Drift",
+      "name": "FixedQuery.Drift.read_iff",
+      "statement": "∀ {B n t u : ℕ},\n  2 ≤ B → (FixedQuery.Drift.Read B (FixedQuery.Drift.InRange B) n t u ↔ t = B ^ n ∧ u = n * B ^ n)"
+    },
+    {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Drift",
+      "name": "FixedQuery.Drift.read_pe",
+      "statement": "∀ {R : ℕ → Prop} {Γ : Type} {i j k : Γ → ℕ} (B : ℕ),\n  FixedQuery.Drift.Linear i →\n    FixedQuery.Drift.Linear j →\n      FixedQuery.Drift.Linear k →\n        FixedQuery.Drift.PE R fun g => FixedQuery.Drift.Read B R (i g) (j g) (k g)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Drift",
+      "name": "FixedQuery.Drift.readings_iff",
+      "statement": "∀ {B n t u x y z : ℕ},\n  2 ≤ B →\n    (FixedQuery.Drift.Readings B (FixedQuery.Drift.InRange B) n t u x y z ↔\n      t = B ^ n ∧\n        u = n * B ^ n ∧\n          x = FixedQuery.Drift.value B n ∧\n            y = FixedQuery.Drift.value B (n + 1) ∧ z = FixedQuery.Drift.value B (n + 2))"
+    },
+    {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Drift",
+      "name": "FixedQuery.Drift.readings_pe",
+      "statement": "∀ {R : ℕ → Prop} {Γ : Type} {i j k l m o : Γ → ℕ} (B : ℕ),\n  FixedQuery.Drift.Linear i →\n    FixedQuery.Drift.Linear j →\n      FixedQuery.Drift.Linear k →\n        FixedQuery.Drift.Linear l →\n          FixedQuery.Drift.Linear m →\n            FixedQuery.Drift.Linear o →\n              FixedQuery.Drift.PE R fun g =>\n                FixedQuery.Drift.Readings B R (i g) (j g) (k g) (l g) (m g) (o g)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Drift",
+      "name": "FixedQuery.Drift.recover_unique",
+      "statement": "∀ {B : ℕ},\n  2 ≤ B →\n    ∀ (x : ℕ),\n      (∃! d,\n          FixedQuery.Drift.Readings B (FixedQuery.Drift.InRange B) d.1 d.2.1 d.2.2.1 x d.2.2.2.1\n            d.2.2.2.2) ↔\n        FixedQuery.Drift.InRange B x"
+    },
+    {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Drift",
+      "name": "FixedQuery.Drift.shiftEq_pe",
+      "statement": "∀ {R : ℕ → Prop} {Γ : Type} {i j k : Γ → ℕ} (B : ℕ),\n  FixedQuery.Drift.Linear i →\n    FixedQuery.Drift.Linear j →\n      FixedQuery.Drift.Linear k →\n        FixedQuery.Drift.PE R fun g => FixedQuery.Drift.ShiftEq B R (i g) (j g) (k g)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Drift",
+      "name": "FixedQuery.Drift.test_iff",
+      "statement": "∀ {B a b r : ℕ},\n  2 ≤ B →\n    (FixedQuery.Drift.Test B (FixedQuery.Drift.InRange B) a b r ↔ FixedQuery.Square.Guard B a b r)"
+    },
+    {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Drift",
+      "name": "FixedQuery.Drift.test_pe",
+      "statement": "∀ {R : ℕ → Prop} {Γ : Type} {i j k : Γ → ℕ} (B : ℕ),\n  FixedQuery.Drift.Linear i →\n    FixedQuery.Drift.Linear j →\n      FixedQuery.Drift.Linear k →\n        FixedQuery.Drift.PE R fun g => FixedQuery.Drift.Test B R (i g) (j g) (k g)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Drift",
+      "name": "FixedQuery.Drift.twiceSquare_iff",
+      "statement": "∀ {B a b : ℕ},\n  2 ≤ B → (FixedQuery.Drift.TwiceSquare B (FixedQuery.Drift.InRange B) a b ↔ b = 2 * a ^ 2)"
+    },
+    {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Drift",
+      "name": "FixedQuery.Drift.twiceSquare_pe",
+      "statement": "∀ {R : ℕ → Prop} {Γ : Type} {i j : Γ → ℕ} (B : ℕ),\n  FixedQuery.Drift.Linear i →\n    FixedQuery.Drift.Linear j →\n      FixedQuery.Drift.PE R fun g => FixedQuery.Drift.TwiceSquare B R (i g) (j g)"
+    },
+    {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Drift",
+      "name": "FixedQuery.Drift.value_strictMono",
+      "statement": "∀ {B : ℕ}, 2 ≤ B → StrictMono (FixedQuery.Drift.value B)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Drift",
+      "name": "FixedQuery.Drift.weighted_iff",
+      "statement": "∀ {B n u : ℕ},\n  2 ≤ B → (FixedQuery.Drift.Weighted B (FixedQuery.Drift.InRange B) n u ↔ u = n * B ^ n)"
+    },
+    {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Drift",
+      "name": "FixedQuery.Drift.weighted_pe",
+      "statement": "∀ {R : ℕ → Prop} {Γ : Type} {i j : Γ → ℕ} (B : ℕ),\n  FixedQuery.Drift.Linear i →\n    FixedQuery.Drift.Linear j →\n      FixedQuery.Drift.PE R fun g => FixedQuery.Drift.Weighted B R (i g) (j g)"
+    },
+    {
+      "axioms": [],
+      "module": "FixedQuery.DriftSyntax",
+      "name": "FixedQuery.DriftSyntax.Formula.brecOn.eq",
+      "statement": "∀ {motive : (a : Type) → FixedQuery.DriftSyntax.Formula a → Sort u} {a : Type}\n  (t : FixedQuery.DriftSyntax.Formula a)\n  (F_1 :\n    (a : Type) →\n      (t : FixedQuery.DriftSyntax.Formula a) → FixedQuery.DriftSyntax.Formula.below t → motive a t),\n  FixedQuery.DriftSyntax.Formula.brecOn t F_1 =\n    F_1 a t (FixedQuery.DriftSyntax.Formula.brecOn.go t F_1).2"
+    },
+    {
+      "axioms": [],
+      "module": "FixedQuery.DriftSyntax",
+      "name": "FixedQuery.DriftSyntax.Formula.pe",
+      "statement": "∀ {Γ : Type} (φ : FixedQuery.DriftSyntax.Formula Γ) (R : ℕ → Prop),\n  FixedQuery.Drift.PE R (φ.holds R)"
+    },
+    {
+      "axioms": [],
+      "module": "FixedQuery.DriftSyntax",
+      "name": "FixedQuery.DriftSyntax.Term.brecOn.eq",
+      "statement": "∀ {Γ : Type} {motive : FixedQuery.DriftSyntax.Term Γ → Sort u} (t : FixedQuery.DriftSyntax.Term Γ)\n  (F_1 : (t : FixedQuery.DriftSyntax.Term Γ) → FixedQuery.DriftSyntax.Term.below t → motive t),\n  FixedQuery.DriftSyntax.Term.brecOn t F_1 = F_1 t (FixedQuery.DriftSyntax.Term.brecOn.go t F_1).2"
+    },
+    {
+      "axioms": [],
+      "module": "FixedQuery.DriftSyntax",
+      "name": "FixedQuery.DriftSyntax.Term.eval_weaken",
+      "statement": "∀ {Γ : Type} (s : FixedQuery.DriftSyntax.Term Γ) (d : Γ × ℕ), s.weaken.eval d = s.eval d.1"
+    },
+    {
+      "axioms": [],
+      "module": "FixedQuery.DriftSyntax",
+      "name": "FixedQuery.DriftSyntax.Term.linear",
+      "statement": "∀ {Γ : Type} (s : FixedQuery.DriftSyntax.Term Γ), FixedQuery.Drift.Linear s.eval"
+    },
+    {
+      "axioms": [],
+      "module": "FixedQuery.DriftSyntax",
+      "name": "FixedQuery.DriftSyntax.Var.brecOn.eq",
+      "statement": "∀ {motive : (a : Type) → FixedQuery.DriftSyntax.Var a → Sort u} {a : Type}\n  (t : FixedQuery.DriftSyntax.Var a)\n  (F_1 :\n    (a : Type) →\n      (t : FixedQuery.DriftSyntax.Var a) → FixedQuery.DriftSyntax.Var.below t → motive a t),\n  FixedQuery.DriftSyntax.Var.brecOn t F_1 = F_1 a t (FixedQuery.DriftSyntax.Var.brecOn.go t F_1).2"
+    },
+    {
+      "axioms": [],
+      "module": "FixedQuery.DriftSyntax",
+      "name": "FixedQuery.DriftSyntax.Var.linear",
+      "statement": "∀ {Γ : Type} (i : FixedQuery.DriftSyntax.Var Γ), FixedQuery.Drift.Linear i.get"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.DriftSyntax",
+      "name": "FixedQuery.DriftSyntax.concrete_multiplication",
+      "statement": "∀ {B : ℕ},\n  2 ≤ B → ∃ φ, ∀ (x y z : ℕ), φ.holds (FixedQuery.Drift.InRange B) ((((), x), y), z) ↔ z = x * y"
+    },
+    {
+      "axioms": [
+        "Quot.sound"
+      ],
+      "module": "FixedQuery.DriftSyntax",
+      "name": "FixedQuery.DriftSyntax.linear_iff",
+      "statement": "∀ {Γ : Type} {t : Γ → ℕ}, FixedQuery.Drift.Linear t ↔ ∃ s, s.eval = t"
+    },
+    {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.DriftSyntax",
+      "name": "FixedQuery.DriftSyntax.pe_iff",
+      "statement": "∀ {Γ : Type} {R : ℕ → Prop} {P : Γ → Prop}, FixedQuery.Drift.PE R P ↔ ∃ φ, φ.holds R = P"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.DriftSyntax",
+      "name": "FixedQuery.DriftSyntax.polynomial_multiplication",
+      "statement": "∀ {B : ℕ},\n  2 ≤ B →\n    ∀ (P Q : Polynomial ℚ),\n      0 < P.natDegree →\n        0 < Q.natDegree →\n          0 < P.leadingCoeff →\n            (∀ (n : ℕ), ∃ z, ↑z = Polynomial.eval (↑n) P * ↑B ^ n + Polynomial.eval (↑n) Q) →\n              ∃ φ,\n                ∀ (x y z : ℕ),\n                  φ.holds (FixedQuery.GeneralDrift.PolynomialRange B P Q) ((((), x), y), z) ↔\n                    z = x * y"
+    },
+    {
+      "axioms": [],
+      "module": "FixedQuery.Events",
+      "name": "FixedQuery.Comparison.Tests.brecOn.eq",
+      "statement": "∀ {motive : (a : ℕ) → FixedQuery.Comparison.Tests a → Sort u} {a : ℕ}\n  (t : FixedQuery.Comparison.Tests a)\n  (F_1 :\n    (a : ℕ) →\n      (t : FixedQuery.Comparison.Tests a) → FixedQuery.Comparison.Tests.below t → motive a t),\n  FixedQuery.Comparison.Tests.brecOn t F_1 = F_1 a t (FixedQuery.Comparison.Tests.brecOn.go t F_1).2"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Events",
+      "name": "FixedQuery.Comparison.divides_complete",
+      "statement": "∀ {B n d : ℕ},\n  2 ≤ B → 1 ≤ d → d ∣ n → ∃ a, FixedQuery.Comparison.Holds B (FixedQuery.Comparison.divides B d n a)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Events",
+      "name": "FixedQuery.Comparison.divides_sound",
+      "statement": "∀ {B n d : ℕ} {a : FixedQuery.Comparison.DivAux},\n  2 ≤ B → FixedQuery.Comparison.Holds B (FixedQuery.Comparison.divides B d n a) → 1 ≤ d ∧ d ∣ n"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Events",
+      "name": "FixedQuery.Comparison.divides_unique",
+      "statement": "∀ {B n d : ℕ} {a b : FixedQuery.Comparison.DivAux},\n  2 ≤ B →\n    FixedQuery.Comparison.Holds B (FixedQuery.Comparison.divides B d n a) →\n      FixedQuery.Comparison.Holds B (FixedQuery.Comparison.divides B d n b) → a = b"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Events",
+      "name": "FixedQuery.Comparison.power_read",
+      "statement": "∀ {B D m : ℕ},\n  2 ≤ B →\n    4 ≤ D →\n      B ∣ D → (FixedQuery.Comparison.Holds B (FixedQuery.Comparison.read D D m) ↔ m + D + 1 = B ^ D)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Events",
+      "name": "FixedQuery.Comparison.read_exists",
+      "statement": "∀ {B d : ℕ},\n  2 ≤ B →\n    1 ≤ d →\n      ∃ m,\n        FixedQuery.Comparison.Holds B\n          (FixedQuery.Comparison.read (FixedQuery.Comparison.period B d)\n            (FixedQuery.Comparison.period B d) m)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Events",
+      "name": "FixedQuery.Comparison.read_period",
+      "statement": "∀ {B m d : ℕ},\n  2 ≤ B →\n    1 ≤ d →\n      (FixedQuery.Comparison.Holds B\n          (FixedQuery.Comparison.read (FixedQuery.Comparison.period B d)\n            (FixedQuery.Comparison.period B d) m) ↔\n        m + FixedQuery.Comparison.period B d + 1 = B ^ FixedQuery.Comparison.period B d)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Family",
+      "name": "FixedQuery.First.System.dual",
+      "statement": "∀ {α : Type} (S : FixedQuery.First.System α) [Nonempty α],\n  S.PerTag →\n    ∀ (b : ℕ),\n      S.answer true b ↔ ∀ (p : FixedQuery.First.System.Records α), ∃ w, ¬S.matrix false b p w"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Family",
+      "name": "FixedQuery.First.System.eligible_key",
+      "statement": "∀ {α : Type} (S : FixedQuery.First.System α) {b : ℕ} {x : α},\n  S.keyed.Eligible (2 * b) x ↔ S.Eligible b x"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Family",
+      "name": "FixedQuery.First.System.keyed_sep",
+      "statement": "∀ {α : Type} (S : FixedQuery.First.System α), S.PerTag → S.keyed.Separated"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Family",
+      "name": "FixedQuery.First.System.keys_first",
+      "statement": "∀ {α : Type} (S : FixedQuery.First.System α),\n  S.Separated → ∀ {b : ℕ} {x : α}, S.Least b x → S.keyed.Least (2 * b) x"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Family",
+      "name": "FixedQuery.First.System.keys_second",
+      "statement": "∀ {α : Type} (S : FixedQuery.First.System α),\n  S.Separated →\n    ∀ {x y : α}, S.valid x → S.Least (S.anchor x + 1) y → S.keyed.Least (S.keyed.anchor x + 1) y"
+    },
+    {
+      "axioms": [],
+      "module": "FixedQuery.Family",
+      "name": "FixedQuery.First.System.matrix_iff",
+      "statement": "∀ {α : Type} (S : FixedQuery.First.System α) [Nonempty α] (j : Bool) (b : ℕ)\n  (p : FixedQuery.First.System.Records α),\n  (∀ (w : α), S.matrix j b p w) ↔ S.result p = j ∧ S.keyed.Pair (2 * b) p"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Family",
+      "name": "FixedQuery.First.System.only_positive",
+      "statement": "∀ {α : Type} (S : FixedQuery.First.System α) [Nonempty α],\n  S.PerTag →\n    (∀ (x : α), S.valid x → S.tag x = true) →\n      ∀ (b : ℕ), S.answer true b ↔ FixedQuery.Compiler.Line S b"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Family",
+      "name": "FixedQuery.First.System.order_key",
+      "statement": "∀ {α : Type} (S : FixedQuery.First.System α) {x y : α},\n  S.anchor x < S.anchor y → S.keyed.anchor x < S.keyed.anchor y"
+    },
+    {
+      "axioms": [],
+      "module": "FixedQuery.Family",
+      "name": "FixedQuery.First.System.pick_test",
+      "statement": "∀ {α : Type} (S : FixedQuery.First.System α) [Nonempty α] (u : ℕ) (x : Option α),\n  S.Pick u x ↔ ∀ (w : α), S.test u x w"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Family",
+      "name": "FixedQuery.First.System.total",
+      "statement": "∀ {α : Type} (S : FixedQuery.First.System α) [Nonempty α],\n  S.PerTag → ∀ (b : ℕ), ∃! q, ∀ (w : α), S.matrix q.1 b q.2 w"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Family",
+      "name": "FixedQuery.First.Trace.actual",
+      "statement": "∀ {α : Type} [Nonempty α] {S : FixedQuery.First.System α} (e : FixedQuery.First.Trace S) (b : ℕ),\n  ∃ x y,\n    S.Least b x ∧ S.Least (S.anchor x + 1) y ∧ ∀ (w : α), S.matrix (S.tag x) b (some x, some y) w"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Family",
+      "name": "FixedQuery.First.Trace.no_bound",
+      "statement": "∀ {α : Type} [Nonempty α] {S : FixedQuery.First.System α} (e : FixedQuery.First.Trace S)\n  (sim : FixedQuery.First.Simulator) (f : ℕ → ℕ),\n  (∀ (i : ℕ),\n      S.tag (e.row i) =\n        FixedQuery.First.flipOutput\n          (sim (Nat.unpair i).1 (e.input i) (FixedQuery.First.allowance f (e.input i)))) →\n    ∀ (k c n : ℕ),\n      ¬∀ (b : ℕ),\n          n ≤ b →\n            c * (1 + f (FixedQuery.First.bits b)) ≤ FixedQuery.First.allowance f b →\n              ∃ bit,\n                sim k b (FixedQuery.First.allowance f b) = some bit ∧ (S.answer true b ↔ bit = true)"
+    },
+    {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Family",
+      "name": "FixedQuery.First.Trace.per_tag",
+      "statement": "∀ {α : Type} {S : FixedQuery.First.System α} (e : FixedQuery.First.Trace S), S.PerTag"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Family",
+      "name": "FixedQuery.First.Trace.preserves",
+      "statement": "∀ {α : Type} [Nonempty α] {S : FixedQuery.First.System α} (e : FixedQuery.First.Trace S) (j : Bool)\n  (b : ℕ), S.answer j b ↔ ∃ x, S.Guards j b x"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Family",
+      "name": "FixedQuery.First.Trace.schedule_often",
+      "statement": "∀ (k n : ℕ), ∃ i, n ≤ i ∧ (Nat.unpair i).1 = k"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Family",
+      "name": "FixedQuery.First.Trace.winning_large",
+      "statement": "∀ {α : Type} [Nonempty α] {S : FixedQuery.First.System α} (e : FixedQuery.First.Trace S)\n  (f : ℕ → ℕ),\n  (∀ (i : ℕ), e.input (i + 1) = FixedQuery.First.advance f (S.anchor (e.row i))) →\n    ∀ (j : Bool) (b : ℕ) (p : FixedQuery.First.System.Records α),\n      (∀ (w : α), S.matrix j b p w) →\n        ∃ x y, p = (some x, some y) ∧ f (FixedQuery.First.bits b) < (S.anchor y).size"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Family",
+      "name": "FixedQuery.First.family_reduction",
+      "statement": "∀ {α X : Type} [Nonempty α] [inst : Primcodable X] (F : ℕ → FixedQuery.First.System α)\n  (key : Nat.Partrec.Code → ℕ),\n  Computable key →\n    (∀ (z : ℕ), (F z).PerTag) →\n      ∀ (marks : (c : Nat.Partrec.Code) → FixedQuery.Compiler.Marked c (F (key c))),\n        (∀ (c : Nat.Partrec.Code) (x : α), (F (key c)).valid x → (F (key c)).tag x = true) →\n          ∀ (compile : ℕ → Nat.Partrec.Code),\n            (∀ (z : ℕ), FixedQuery.Compiler.Decides (compile z) ((F z).answer true)) →\n              ∀ {R : X × ℕ → ℕ → Bool},\n                Computable₂ R →\n                  ∃ g,\n                    Computable g ∧\n                      ∀ (x : X),\n                        (∀ (i : ℕ), ∃ t, R (x, i) t = true) ↔\n                          0 ∈ (compile (key (FixedQuery.Compiler.reject (compile (g x))))).eval 0"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.First",
+      "name": "FixedQuery.First.System.both_answers",
+      "statement": "∀ {α : Type} (S : FixedQuery.First.System α),\n  S.Separated → S.Cofinal → ∀ (b : ℕ), ∃! p, S.Guards p.1 b p.2"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.First",
+      "name": "FixedQuery.First.System.complement",
+      "statement": "∀ {α : Type} (S : FixedQuery.First.System α),\n  S.Separated → S.Cofinal → ∀ (b : ℕ), (∃ x, S.Guards true b x) ↔ ¬∃ x, S.Guards false b x"
+    },
+    {
+      "axioms": [],
+      "module": "FixedQuery.First",
+      "name": "FixedQuery.First.System.guards_iff",
+      "statement": "∀ {α : Type} (S : FixedQuery.First.System α),\n  S.Separated → ∀ (j : Bool) (b : ℕ) (x : α), S.Guards j b x ↔ S.tag x = j ∧ S.Least b x"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.First",
+      "name": "FixedQuery.First.System.least_of_exists",
+      "statement": "∀ {α : Type} (S : FixedQuery.First.System α) {b : ℕ}, (∃ x, S.Eligible b x) → ∃ x, S.Least b x"
+    },
+    {
+      "axioms": [],
+      "module": "FixedQuery.First",
+      "name": "FixedQuery.First.System.least_unique",
+      "statement": "∀ {α : Type} (S : FixedQuery.First.System α),\n  S.Separated → ∀ {b : ℕ} {x y : α}, S.Least b x → S.Least b y → x = y"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.First",
+      "name": "FixedQuery.First.System.pair_unique",
+      "statement": "∀ {α : Type} (S : FixedQuery.First.System α), S.Separated → ∀ (b : ℕ), ∃! p, S.Pair b p"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.First",
+      "name": "FixedQuery.First.System.pick_unique",
+      "statement": "∀ {α : Type} (S : FixedQuery.First.System α), S.Separated → ∀ (b : ℕ), ∃! x, S.Pick b x"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.First",
+      "name": "FixedQuery.First.System.same_answer",
+      "statement": "∀ {α : Type} (S : FixedQuery.First.System α),\n  S.Separated → ∀ (j : Bool) (b : ℕ), (∃ x, S.Guards j b x) ↔ ∃ x, S.Old j b x"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.GeneralDrift",
+      "name": "FixedQuery.GeneralDrift.Tail.eval_iff",
+      "statement": "∀ {f : ℕ → ℤ} {g : ℕ → ℕ} {i x y : ℕ} (D : FixedQuery.GeneralDrift.Tail f)\n  (E : FixedQuery.GeneralDrift.Extraction f D.N g), D.N ≤ i → ↑x = f i → (D.Eval E x y ↔ y = g i)"
+    },
+    {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.GeneralDrift",
+      "name": "FixedQuery.GeneralDrift.Tail.eval_pe",
+      "statement": "∀ {f : ℕ → ℤ} {g : ℕ → ℕ} {Γ : Type} {s t : Γ → ℕ} (D : FixedQuery.GeneralDrift.Tail f)\n  (E : FixedQuery.GeneralDrift.Extraction f D.N g),\n  FixedQuery.Drift.Linear s →\n    FixedQuery.Drift.Linear t →\n      FixedQuery.Drift.PE (FixedQuery.GeneralDrift.Range f) fun d => D.Eval E (s d) (t d)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.GeneralDrift",
+      "name": "FixedQuery.GeneralDrift.Tail.follow_iff",
+      "statement": "∀ {f : ℕ → ℤ} {i x u v : ℕ} (D : FixedQuery.GeneralDrift.Tail f) (cs : List ℤ),\n  D.N ≤ i → ↑x = f i → (D.Follow cs x u v ↔ ↑u + FixedQuery.GeneralDrift.window f cs i = ↑v)"
+    },
+    {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.GeneralDrift",
+      "name": "FixedQuery.GeneralDrift.Tail.follow_pe",
+      "statement": "∀ {f : ℕ → ℤ} {Γ : Type} {s a b : Γ → ℕ} (D : FixedQuery.GeneralDrift.Tail f) (cs : List ℤ),\n  FixedQuery.Drift.Linear s →\n    FixedQuery.Drift.Linear a →\n      FixedQuery.Drift.Linear b →\n        FixedQuery.Drift.PE (FixedQuery.GeneralDrift.Range f) fun d => D.Follow cs (s d) (a d) (b d)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.GeneralDrift",
+      "name": "FixedQuery.GeneralDrift.Tail.graph_pe",
+      "statement": "∀ {f : ℕ → ℤ} {g : ℕ → ℕ} {Γ : Type} {s t : Γ → ℕ} (D : FixedQuery.GeneralDrift.Tail f)\n  (I : FixedQuery.GeneralDrift.Extraction f D.N id)\n  (E : FixedQuery.GeneralDrift.Extraction f D.N g),\n  FixedQuery.Drift.Linear s →\n    FixedQuery.Drift.Linear t →\n      FixedQuery.Drift.PE (FixedQuery.GeneralDrift.Range f) fun d => t d = g (s d)"
+    },
+    {
+      "axioms": [
+        "propext"
+      ],
+      "module": "FixedQuery.GeneralDrift",
+      "name": "FixedQuery.GeneralDrift.Tail.mono",
+      "statement": "∀ {f : ℕ → ℤ} {i j : ℕ} (D : FixedQuery.GeneralDrift.Tail f), D.N ≤ i → i ≤ j → f i ≤ f j"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.GeneralDrift",
+      "name": "FixedQuery.GeneralDrift.Tail.multiplication_pe",
+      "statement": "∀ {f : ℕ → ℤ} {Γ : Type} {s t a : Γ → ℕ} (D : FixedQuery.GeneralDrift.Tail f) {B : ℕ},\n  2 ≤ B →\n    ∀ (I : FixedQuery.GeneralDrift.Extraction f D.N id)\n      (A : FixedQuery.GeneralDrift.Extraction f D.N fun i => i * B ^ i),\n      FixedQuery.Drift.Linear s →\n        FixedQuery.Drift.Linear t →\n          FixedQuery.Drift.Linear a →\n            FixedQuery.Drift.PE (FixedQuery.GeneralDrift.Range f) fun d => a d = s d * t d"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.GeneralDrift",
+      "name": "FixedQuery.GeneralDrift.Tail.onTail_iff",
+      "statement": "∀ {f : ℕ → ℤ} {g : ℕ → ℕ} {x y : ℕ} (D : FixedQuery.GeneralDrift.Tail f)\n  (I : FixedQuery.GeneralDrift.Extraction f D.N id)\n  (E : FixedQuery.GeneralDrift.Extraction f D.N g), D.OnTail I E x y ↔ D.N ≤ x ∧ y = g x"
+    },
+    {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.GeneralDrift",
+      "name": "FixedQuery.GeneralDrift.Tail.onTail_pe",
+      "statement": "∀ {f : ℕ → ℤ} {g : ℕ → ℕ} {Γ : Type} {s t : Γ → ℕ} (D : FixedQuery.GeneralDrift.Tail f)\n  (I : FixedQuery.GeneralDrift.Extraction f D.N id)\n  (E : FixedQuery.GeneralDrift.Extraction f D.N g),\n  FixedQuery.Drift.Linear s →\n    FixedQuery.Drift.Linear t →\n      FixedQuery.Drift.PE (FixedQuery.GeneralDrift.Range f) fun d => D.OnTail I E (s d) (t d)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.GeneralDrift",
+      "name": "FixedQuery.GeneralDrift.Tail.readings_pe",
+      "statement": "∀ {f : ℕ → ℤ} {Γ : Type} {s t a : Γ → ℕ} (D : FixedQuery.GeneralDrift.Tail f) (B : ℕ)\n  (I : FixedQuery.GeneralDrift.Extraction f D.N id)\n  (T : FixedQuery.GeneralDrift.Extraction f D.N fun i => B ^ i)\n  (A : FixedQuery.GeneralDrift.Extraction f D.N fun i => i * B ^ i),\n  FixedQuery.Drift.Linear s →\n    FixedQuery.Drift.Linear t →\n      FixedQuery.Drift.Linear a →\n        FixedQuery.Drift.PE (FixedQuery.GeneralDrift.Range f) fun d =>\n          t d = B ^ s d ∧ a d = s d * B ^ s d"
+    },
+    {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.GeneralDrift",
+      "name": "FixedQuery.GeneralDrift.Tail.sample",
+      "statement": "∀ {f : ℕ → ℤ} {i : ℕ} (D : FixedQuery.GeneralDrift.Tail f), D.N ≤ i → ∃ x, ↑x = f i"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.GeneralDrift",
+      "name": "FixedQuery.GeneralDrift.Tail.step_iff",
+      "statement": "∀ {f : ℕ → ℤ} {i x y : ℕ} (D : FixedQuery.GeneralDrift.Tail f),\n  D.N ≤ i → ↑x = f i → (D.Step x y ↔ ↑y = f (i + 1))"
+    },
+    {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.GeneralDrift",
+      "name": "FixedQuery.GeneralDrift.Tail.step_pe",
+      "statement": "∀ {f : ℕ → ℤ} {Γ : Type} {s t : Γ → ℕ} (D : FixedQuery.GeneralDrift.Tail f),\n  FixedQuery.Drift.Linear s →\n    FixedQuery.Drift.Linear t →\n      FixedQuery.Drift.PE (FixedQuery.GeneralDrift.Range f) fun d => D.Step (s d) (t d)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.GeneralDrift",
+      "name": "FixedQuery.GeneralDrift.multiplication_definable",
+      "statement": "∀ {f : ℕ → ℤ} {B : ℕ},\n  2 ≤ B →\n    ∀ (H : FixedQuery.GeneralDrift.Recovery B f),\n      FixedQuery.Drift.PE (FixedQuery.GeneralDrift.Range f) fun d => d.2 = d.1.1.2 * d.1.2"
+    },
+    {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.GeneralDrift",
+      "name": "FixedQuery.GeneralDrift.prefix_pe",
+      "statement": "∀ {Γ : Type} {s t : Γ → ℕ} {R : ℕ → Prop} (g : ℕ → ℕ) (N : ℕ),\n  FixedQuery.Drift.Linear s →\n    FixedQuery.Drift.Linear t → FixedQuery.Drift.PE R fun d => s d < N ∧ t d = g (s d)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Half",
+      "name": "FixedQuery.Half.few",
+      "statement": "∀ {R P : ℕ → Prop} {L n : ℕ},\n  2 * FixedQuery.Half.count R L < L →\n    (∀ (b : ℕ), P b → b < n) → L ≤ 2 * FixedQuery.Half.errors R P L + 2 * n"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Half",
+      "name": "FixedQuery.Half.many",
+      "statement": "∀ {R P : ℕ → Prop} {L : ℕ},\n  L ≤ 2 * FixedQuery.Half.count R L → (∀ (b : ℕ), P b) → L ≤ 2 * FixedQuery.Half.errors R P L"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Half",
+      "name": "FixedQuery.Half.parity",
+      "statement": "∀ {P : ℕ → Prop},\n  (∀ (i j : ℕ), i ≤ j → P j → P i) →\n    ∀ (L : ℕ), 2 * FixedQuery.Half.errors (fun b => b % 2 = 1) P L ≤ L + 1"
+    },
+    {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Learning",
+      "name": "FixedQuery.Learning.eventually_all",
+      "statement": "∀ (L : List Nat.Partrec.Code) (P : Nat.Partrec.Code → ℕ → Prop),\n  (∀ c ∈ L, FixedQuery.Learning.Eventually (P c)) →\n    FixedQuery.Learning.Eventually fun s => ∀ c ∈ L, P c s"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Learning",
+      "name": "FixedQuery.Learning.eventually_inf",
+      "statement": "∀ {α : Type} (F : Nat.Partrec.Code → FixedQuery.First.System α)\n  (marks : (e : Nat.Partrec.Code) → FixedQuery.Compiler.Marked e (F e))\n  {a : Nat.Partrec.Code → ℕ → Nat.Partrec.Code},\n  FixedQuery.Learning.Learns (fun c => FixedQuery.Compiler.Line (F c)) a →\n    ∀ (e : Nat.Partrec.Code),\n      FixedQuery.Learning.Eventually fun s =>\n        FixedQuery.Learning.guess a e s = true ↔ FixedQuery.Runs.InfDomain e"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Learning",
+      "name": "FixedQuery.Learning.eventually_reject",
+      "statement": "∀ (c : Nat.Partrec.Code),\n  FixedQuery.Learning.Eventually fun s => Nat.Partrec.Code.evaln s c 0 = some 0 ↔ 0 ∈ c.eval 0"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Learning",
+      "name": "FixedQuery.Learning.family_impossible",
+      "statement": "∀ {α : Type} [Nonempty α] (F : ℕ → FixedQuery.First.System α) (key : Nat.Partrec.Code → ℕ),\n  Computable key →\n    (∀ (z : ℕ), (F z).PerTag) →\n      ∀ (marks : (c : Nat.Partrec.Code) → FixedQuery.Compiler.Marked c (F (key c))),\n        (∀ (c : Nat.Partrec.Code) (x : α), (F (key c)).valid x → (F (key c)).tag x = true) →\n          ∀ {a : ℕ → ℕ → Nat.Partrec.Code},\n            Computable₂ a → ¬FixedQuery.Learning.Learns (fun z => (F z).answer true) a"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Learning",
+      "name": "FixedQuery.Learning.guess_computable",
+      "statement": "∀ {a : Nat.Partrec.Code → ℕ → Nat.Partrec.Code},\n  Computable₂ a → Computable₂ (FixedQuery.Learning.guess a)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Learning",
+      "name": "FixedQuery.Learning.impossible",
+      "statement": "∀ {α : Type} (F : Nat.Partrec.Code → FixedQuery.First.System α)\n  (marks : (e : Nat.Partrec.Code) → FixedQuery.Compiler.Marked e (F e))\n  {a : Nat.Partrec.Code → ℕ → Nat.Partrec.Code},\n  Computable₂ a → ¬FixedQuery.Learning.Learns (fun c => FixedQuery.Compiler.Line (F c)) a"
+    },
+    {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Learning",
+      "name": "FixedQuery.Learning.singleton",
+      "statement": "∀ {X : Type} {P : X → ℕ → Prop} {a : X → ℕ → Nat.Partrec.Code},\n  (∀ (x : X),\n      ∃ c,\n        FixedQuery.Compiler.Decides c (P x) ∧ FixedQuery.Learning.Eventually fun s => a x s = c) →\n    FixedQuery.Learning.Learns P a"
+    },
+    {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Learning",
+      "name": "FixedQuery.Learning.transfer",
+      "statement": "∀ {X : Type} {P : X → ℕ → Prop} {a : X → ℕ → Nat.Partrec.Code},\n  FixedQuery.Learning.Learns P a →\n    ∀ (x : X) (F : Nat.Partrec.Code → ℕ → Prop),\n      (∀ (c : Nat.Partrec.Code),\n          FixedQuery.Compiler.Decides c (P x) → FixedQuery.Learning.Eventually (F c)) →\n        FixedQuery.Learning.Eventually fun s => F (a x s) s"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Limit",
+      "name": "FixedQuery.Limit.Approximable.congr",
+      "statement": "∀ {X : Type} [inst : Primcodable X] {P R : X → Prop},\n  FixedQuery.Limit.Approximable P → (∀ (x : X), P x ↔ R x) → FixedQuery.Limit.Approximable R"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Limit",
+      "name": "FixedQuery.Limit.Approximable.precomp",
+      "statement": "∀ {X Y : Type} [inst : Primcodable X] [inst_1 : Primcodable Y] {P : Y → Prop},\n  FixedQuery.Limit.Approximable P →\n    ∀ {f : X → Y}, Computable f → FixedQuery.Limit.Approximable fun x => P (f x)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Limit",
+      "name": "FixedQuery.Limit.inf_no_limit",
+      "statement": "¬FixedQuery.Limit.Approximable FixedQuery.Runs.InfDomain"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Limit",
+      "name": "FixedQuery.Limit.matrix_computable",
+      "statement": "Computable₂ FixedQuery.Limit.matrix"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Limit",
+      "name": "FixedQuery.Limit.matrix_iff",
+      "statement": "∀ (x : ℕ),\n  (∀ (i : ℕ), ∃ t, FixedQuery.Limit.matrix (x, i) t = true) ↔\n    ∀ (i : ℕ), ∃ s ≥ i, 0 ∈ (Denumerable.ofNat Nat.Partrec.Code x).eval (Nat.pair x s)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Limit",
+      "name": "FixedQuery.Limit.no_limit",
+      "statement": "¬FixedQuery.Limit.Approximable fun x => ∀ (i : ℕ), ∃ t, FixedQuery.Limit.matrix (x, i) t = true"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Limit",
+      "name": "FixedQuery.Limit.self_index",
+      "statement": "∀ {a : ℕ → ℕ → Bool},\n  Computable₂ a →\n    ∃ x,\n      ∀ (s : ℕ),\n        (Denumerable.ofNat Nat.Partrec.Code x).eval (Nat.pair x s) = Part.some (a x s).toNat"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Local",
+      "name": "FixedQuery.Local.Branch.sat_anchored",
+      "statement": "∀ {I V : Type} {B : FixedQuery.Local.Blocks I} (d : FixedQuery.Local.Branch B V) (r : ℕ) (a : V)\n  (ha : a ∈ FixedQuery.Local.support d.inside) (i : I) (ρ : V → FixedQuery.Local.Point),\n  (∃ o, (d.anchored r a ha o).sat i ρ) ↔ FixedQuery.Local.ExistsPoint B i fun x => d.sat r i x ρ"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Local",
+      "name": "FixedQuery.Local.Branch.sat_extend",
+      "statement": "∀ {I V : Type} {B : FixedQuery.Local.Blocks I} (d : FixedQuery.Local.Branch B V)\n  (a : FixedQuery.Local.Lit B (Option V)) (r : ℕ),\n  a.atom.rad ≤ r →\n    ∀ (i : I) (x : FixedQuery.Local.Point) (ρ : V → FixedQuery.Local.Point),\n      (∃ e ∈ d.extend r a, e.sat r i x ρ) ↔ a.ok i (FixedQuery.Local.push x ρ) ∧ d.sat r i x ρ"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Local",
+      "name": "FixedQuery.Local.Branch.sat_isolated",
+      "statement": "∀ {I V : Type} {B : FixedQuery.Local.Blocks I} (d : FixedQuery.Local.Branch B V) (r : ℕ)\n  (h : FixedQuery.Local.support d.inside = []) (i : I) (ρ : V → FixedQuery.Local.Point),\n  (d.isolated r h).sat i ρ ↔ FixedQuery.Local.ExistsPoint B i fun x => d.sat r i x ρ"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Local",
+      "name": "FixedQuery.Local.Branch.sat_project",
+      "statement": "∀ {I V : Type} {B : FixedQuery.Local.Blocks I} (d : FixedQuery.Local.Branch B V) (r : ℕ) (i : I)\n  (ρ : V → FixedQuery.Local.Point),\n  (d.project r).sat i ρ ↔ FixedQuery.Local.ExistsPoint B i fun x => d.sat r i x ρ"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Local",
+      "name": "FixedQuery.Local.Branch.sat_splitAll",
+      "statement": "∀ {I V : Type} {B : FixedQuery.Local.Blocks I} (w : FixedQuery.Local.Test B (Option V)) (r : ℕ)\n  (L : FixedQuery.Local.Inner B V),\n  (∀ a ∈ L, a.atom.rad ≤ r) →\n    ∀ (i : I) (x : FixedQuery.Local.Point) (ρ : V → FixedQuery.Local.Point),\n      (∃ d ∈ FixedQuery.Local.Branch.splitAll w r L, d.sat r i x ρ) ↔\n        FixedQuery.Local.Word.sat (FixedQuery.Local.letters B i) w\n            (FixedQuery.Local.push x.block (FixedQuery.Local.pos ρ)) ∧\n          FixedQuery.Local.All L i (FixedQuery.Local.push x ρ)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Local",
+      "name": "FixedQuery.Local.Clause.sat_project",
+      "statement": "∀ {I V : Type} {B : FixedQuery.Local.Blocks I} (c : FixedQuery.Local.Clause B (Option V)) (i : I)\n  (ρ : V → FixedQuery.Local.Point),\n  c.project.sat i ρ ↔ FixedQuery.Local.ExistsPoint B i fun x => c.sat i (FixedQuery.Local.push x ρ)"
+    },
+    {
+      "axioms": [
+        "propext"
+      ],
+      "module": "FixedQuery.Local",
+      "name": "FixedQuery.Local.Code.one_le_height",
+      "statement": "∀ {I V : Type} {B : FixedQuery.Local.Blocks I} (c : FixedQuery.Local.Code B V), 1 ≤ c.height"
+    },
+    {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Local",
+      "name": "FixedQuery.Local.Code.sat_combine",
+      "statement": "∀ {I V : Type} {B : FixedQuery.Local.Blocks I} (c d : FixedQuery.Local.Code B V) (i : I)\n  (ρ : V → ℕ),\n  FixedQuery.Local.Word.sat ((c.combine d).word i) (c.combine d).formula ρ ↔\n    FixedQuery.Local.Word.sat (c.word i) c.formula ρ ∧\n      FixedQuery.Local.Word.sat (d.word i) d.formula ρ"
+    },
+    {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Local",
+      "name": "FixedQuery.Local.Code.sat_number",
+      "statement": "∀ {I V : Type} {B : FixedQuery.Local.Blocks I} (p : FixedQuery.Local.Test B V) (i : I) (ρ : V → ℕ),\n  FixedQuery.Local.Word.sat ((FixedQuery.Local.Code.number p).word i)\n      (FixedQuery.Local.Code.number p).formula ρ ↔\n    FixedQuery.Local.Word.sat (FixedQuery.Local.letters B i) p ρ"
+    },
+    {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Local",
+      "name": "FixedQuery.Local.Code.tail",
+      "statement": "∀ {I V : Type} {B : FixedQuery.Local.Blocks I} (c : FixedQuery.Local.Code B V) (i : I) (k : ℕ),\n  c.word i (c.height + k) = c.common (c.offset i + k)"
+    },
+    {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Local",
+      "name": "FixedQuery.Local.DNF.sat_conj",
+      "statement": "∀ {I V : Type} {B : FixedQuery.Local.Blocks I} (d e : FixedQuery.Local.DNF B V) (i : I)\n  (ρ : V → FixedQuery.Local.Point), (d.conj e).sat i ρ ↔ d.sat i ρ ∧ e.sat i ρ"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Local",
+      "name": "FixedQuery.Local.DNF.sat_neg",
+      "statement": "∀ {I V : Type} {B : FixedQuery.Local.Blocks I} (d : FixedQuery.Local.DNF B V) (i : I)\n  (ρ : V → FixedQuery.Local.Point), d.neg.sat i ρ ↔ ¬d.sat i ρ"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Local",
+      "name": "FixedQuery.Local.DNF.sat_project",
+      "statement": "∀ {I V : Type} {B : FixedQuery.Local.Blocks I} (d : FixedQuery.Local.DNF B (Option V)) (i : I)\n  (ρ : V → FixedQuery.Local.Point),\n  d.project.sat i ρ ↔ FixedQuery.Local.ExistsPoint B i fun x => d.sat i (FixedQuery.Local.push x ρ)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Local",
+      "name": "FixedQuery.Local.DNF.sat_reject",
+      "statement": "∀ {I V : Type} {B : FixedQuery.Local.Blocks I} (c : FixedQuery.Local.Clause B V) (i : I)\n  (ρ : V → FixedQuery.Local.Point), (FixedQuery.Local.DNF.reject c).sat i ρ ↔ ¬c.sat i ρ"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Local",
+      "name": "FixedQuery.Local.DNF.sat_sentence",
+      "statement": "∀ {I : Type} {B : FixedQuery.Local.Blocks I} (d : FixedQuery.Local.DNF B Empty) (i : I)\n  (ρ : Empty → FixedQuery.Local.Point),\n  FixedQuery.Local.Word.sat (FixedQuery.Local.letters B i) d.sentence (FixedQuery.Local.pos ρ) ↔\n    d.sat i ρ"
+    },
+    {
+      "axioms": [],
+      "module": "FixedQuery.Local",
+      "name": "FixedQuery.Local.Formula.brecOn.eq",
+      "statement": "∀ {I : Type} {B : FixedQuery.Local.Blocks I}\n  {motive : (a : Type) → FixedQuery.Local.Formula B a → Sort u} {a : Type}\n  (t : FixedQuery.Local.Formula B a)\n  (F_1 :\n    (a : Type) →\n      (t : FixedQuery.Local.Formula B a) → FixedQuery.Local.Formula.below t → motive a t),\n  FixedQuery.Local.Formula.brecOn t F_1 = F_1 a t (FixedQuery.Local.Formula.brecOn.go t F_1).2"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Local",
+      "name": "FixedQuery.Local.Formula.sat_disj",
+      "statement": "∀ {I V : Type} {B : FixedQuery.Local.Blocks I} (p q : FixedQuery.Local.Formula B V) (i : I)\n  (ρ : V → FixedQuery.Local.Point),\n  FixedQuery.Local.Formula.sat i (p.disj q) ρ ↔\n    FixedQuery.Local.Formula.sat i p ρ ∨ FixedQuery.Local.Formula.sat i q ρ"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Local",
+      "name": "FixedQuery.Local.Formula.sat_normalize",
+      "statement": "∀ {I V : Type} {B : FixedQuery.Local.Blocks I} (p : FixedQuery.Local.Formula B V) (i : I)\n  (ρ : V → FixedQuery.Local.Point), p.normalize.sat i ρ ↔ FixedQuery.Local.Formula.sat i p ρ"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Local",
+      "name": "FixedQuery.Local.Formula.sat_univ",
+      "statement": "∀ {I V : Type} {B : FixedQuery.Local.Blocks I} (p : FixedQuery.Local.Formula B (Option V)) (i : I)\n  (ρ : V → FixedQuery.Local.Point),\n  FixedQuery.Local.Formula.sat i p.univ ρ ↔\n    ∀ (k n : ℕ),\n      n ∈ B.cells i k →\n        FixedQuery.Local.Formula.sat i p (FixedQuery.Local.push { block := k, index := n } ρ)"
+    },
+    {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Local",
+      "name": "FixedQuery.Local.Inner.active",
+      "statement": "∀ {I V : Type} {B : FixedQuery.Local.Blocks I} (L : FixedQuery.Local.Inner B V),\n  ∀ a ∈ L, ∀ (v : V), some v ∈ a.atom.vars → v ∈ FixedQuery.Local.support L"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Local",
+      "name": "FixedQuery.Local.Inner.color_eq",
+      "statement": "∀ {I V : Type} {B : FixedQuery.Local.Blocks I} (L : FixedQuery.Local.Inner B V) (r : ℕ)\n  (h : FixedQuery.Local.support L = []) (i : I) (k : ℕ) (ρ : V → FixedQuery.Local.Point),\n  (L.color r h).bit i k = L.search r i k ρ"
+    },
+    {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Local",
+      "name": "FixedQuery.Local.Inner.search_congr",
+      "statement": "∀ {I V : Type} {B : FixedQuery.Local.Blocks I} (L : FixedQuery.Local.Inner B V) (r : ℕ) (i j : I)\n  (k l : ℕ) (ρ σ : V → FixedQuery.Local.Point),\n  B.cells i k = B.cells j l →\n    (∀ a ∈ FixedQuery.Local.support L,\n        FixedQuery.Local.Near r k (FixedQuery.Local.pos ρ a) ↔\n          FixedQuery.Local.Near r l (FixedQuery.Local.pos σ a)) →\n      (∀ (n : ℕ),\n          ∀ a ∈ L,\n            a.atom.test i (FixedQuery.Local.push { block := k, index := n } ρ) =\n              a.atom.test j (FixedQuery.Local.push { block := l, index := n } σ)) →\n        L.search r i k ρ = L.search r j l σ"
+    },
+    {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Local",
+      "name": "FixedQuery.Local.Inner.search_depends",
+      "statement": "∀ {I V : Type} {B : FixedQuery.Local.Blocks I} (L : FixedQuery.Local.Inner B V) (r : ℕ) (i : I)\n  (k : ℕ) (ρ σ : V → FixedQuery.Local.Point),\n  (∀ a ∈ FixedQuery.Local.support L, ρ a = σ a) → L.search r i k ρ = L.search r i k σ"
+    },
+    {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Local",
+      "name": "FixedQuery.Local.Inner.search_iff",
+      "statement": "∀ {I V : Type} {B : FixedQuery.Local.Blocks I} (L : FixedQuery.Local.Inner B V) (r : ℕ) (i : I)\n  (k : ℕ) (ρ : V → FixedQuery.Local.Point),\n  L.search r i k ρ = true ↔\n    FixedQuery.Local.Close r (FixedQuery.Local.support L) k ρ ∧\n      ∃ n ∈ B.cells i k,\n        FixedQuery.Local.All L i (FixedQuery.Local.push { block := k, index := n } ρ)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Local",
+      "name": "FixedQuery.Local.Inner.search_stable",
+      "statement": "∀ {I V : Type} {B : FixedQuery.Local.Blocks I} (L : FixedQuery.Local.Inner B V) (r : ℕ) (i j : I)\n  (k l : ℕ) (ρ σ : V → FixedQuery.Local.Point),\n  L.height ≤ k →\n    L.height ≤ l →\n      B.start i + k = B.start j + l →\n        (∀ a ∈ FixedQuery.Local.support L, FixedQuery.Local.Aligned B L.height i j (ρ a) (σ a)) →\n          L.search r i k ρ = L.search r j l σ"
+    },
+    {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Local",
+      "name": "FixedQuery.Local.Lit.lower_ok",
+      "statement": "∀ {I V : Type} {B : FixedQuery.Local.Blocks I} (a : FixedQuery.Local.Lit B (Option V))\n  (h : none ∉ a.atom.vars) (i : I) (x : FixedQuery.Local.Point) (ρ : V → FixedQuery.Local.Point),\n  (a.lower h).ok i ρ ↔ a.ok i (FixedQuery.Local.push x ρ)"
+    },
+    {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Local",
+      "name": "FixedQuery.Local.Lit.mem_free",
+      "statement": "∀ {I V : Type} {B : FixedQuery.Local.Blocks I} (a : FixedQuery.Local.Lit B (Option V)) (b : V),\n  b ∈ a.free ↔ some b ∈ a.atom.vars"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Local",
+      "name": "FixedQuery.Local.Lit.near_or_false",
+      "statement": "∀ {I V : Type} {B : FixedQuery.Local.Blocks I} (a : FixedQuery.Local.Lit B (Option V)),\n  none ∈ a.atom.vars →\n    ∀ (i : I) (x : FixedQuery.Local.Point) (ρ : V → FixedQuery.Local.Point) (r : ℕ),\n      a.atom.rad ≤ r →\n        (¬∀ b ∈ a.free, FixedQuery.Local.Near r x.block (FixedQuery.Local.pos ρ b)) →\n          (a.ok i (FixedQuery.Local.push x ρ) ↔ a.want = false)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Local",
+      "name": "FixedQuery.Local.Offset.aligned",
+      "statement": "∀ {r : ℕ} (o : FixedQuery.Local.Offset r) {s t k l h : ℕ},\n  h + r ≤ k →\n    h + r ≤ l → s + k = t + l → h ≤ o.target k ∧ h ≤ o.target l ∧ s + o.target k = t + o.target l"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Local",
+      "name": "FixedQuery.Local.Offset.cover",
+      "statement": "∀ {V C : Type} {r : ℕ} (a : V) (w : ℕ → C → Bool) (ρ : V → ℕ) (k : ℕ),\n  FixedQuery.Local.Near r k (ρ a) →\n    ∃ o, FixedQuery.Local.Word.sat w (o.guard a) (FixedQuery.Local.push k ρ)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Local",
+      "name": "FixedQuery.Local.Offset.forced",
+      "statement": "∀ {V C : Type} {r : ℕ} (o : FixedQuery.Local.Offset r) (a : V) (w : ℕ → C → Bool) (ρ : V → ℕ)\n  (k : ℕ), FixedQuery.Local.Word.sat w (o.guard a) (FixedQuery.Local.push k ρ) → o.target (ρ a) = k"
+    },
+    {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Local",
+      "name": "FixedQuery.Local.Offset.mem_choices",
+      "statement": "∀ {r : ℕ} (o : FixedQuery.Local.Offset r), o ∈ FixedQuery.Local.Offset.choices r"
+    },
+    {
+      "axioms": [],
+      "module": "FixedQuery.Local",
+      "name": "FixedQuery.Local.Word.brecOn.eq",
+      "statement": "∀ {C : Type} {motive : (a : Type) → FixedQuery.Local.Word C a → Sort u} {a : Type}\n  (t : FixedQuery.Local.Word C a)\n  (F_1 : (a : Type) → (t : FixedQuery.Local.Word C a) → FixedQuery.Local.Word.below t → motive a t),\n  FixedQuery.Local.Word.brecOn t F_1 = F_1 a t (FixedQuery.Local.Word.brecOn.go t F_1).2"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Local",
+      "name": "FixedQuery.Local.Word.sat_close",
+      "statement": "∀ {V C : Type} (w : ℕ → C → Bool) (k : ℕ) (ρ : V → ℕ) (r : ℕ) (l : List V),\n  FixedQuery.Local.Word.sat w (FixedQuery.Local.Word.close r l) (FixedQuery.Local.push k ρ) ↔\n    ∀ a ∈ l, FixedQuery.Local.Near r k (ρ a)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Local",
+      "name": "FixedQuery.Local.Word.sat_exactAdd",
+      "statement": "∀ {V C : Type} (w : ℕ → C → Bool) (ρ : V → ℕ) (a b : V) (r : ℕ),\n  FixedQuery.Local.Word.sat w (FixedQuery.Local.Word.exactAdd a b r) ρ ↔ ρ a = ρ b + r"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Local",
+      "name": "FixedQuery.Local.Word.sat_leAdd",
+      "statement": "∀ {V C : Type} (w : ℕ → C → Bool) (ρ : V → ℕ) (a b : V) (r : ℕ),\n  FixedQuery.Local.Word.sat w (FixedQuery.Local.Word.leAdd a b r) ρ ↔ ρ a ≤ ρ b + r"
+    },
+    {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Local",
+      "name": "FixedQuery.Local.Word.sat_relabel",
+      "statement": "∀ {V C D : Type} (f : C → D) (p : FixedQuery.Local.Word C V) (w : ℕ → D → Bool) (u : ℕ → C → Bool)\n  (ρ : V → ℕ),\n  (∀ (k : ℕ) (c : C), w k (f c) = u k c) →\n    (FixedQuery.Local.Word.sat w (FixedQuery.Local.Word.relabel f p) ρ ↔\n      FixedQuery.Local.Word.sat u p ρ)"
+    },
+    {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Local",
+      "name": "FixedQuery.Local.all_append",
+      "statement": "∀ {I V : Type} {B : FixedQuery.Local.Blocks I} (L M : List (FixedQuery.Local.Lit B V)) (i : I)\n  (ρ : V → FixedQuery.Local.Point),\n  FixedQuery.Local.All (L ++ M) i ρ ↔ FixedQuery.Local.All L i ρ ∧ FixedQuery.Local.All M i ρ"
+    },
+    {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Local",
+      "name": "FixedQuery.Local.all_cons",
+      "statement": "∀ {I V : Type} {B : FixedQuery.Local.Blocks I} (a : FixedQuery.Local.Lit B V)\n  (L : List (FixedQuery.Local.Lit B V)) (i : I) (ρ : V → FixedQuery.Local.Point),\n  FixedQuery.Local.All (a :: L) i ρ ↔ a.ok i ρ ∧ FixedQuery.Local.All L i ρ"
+    },
+    {
+      "axioms": [],
+      "module": "FixedQuery.Local",
+      "name": "FixedQuery.Local.all_empty",
+      "statement": "∀ {I : Type} {B : FixedQuery.Local.Blocks I} (L : List (FixedQuery.Local.Lit B Empty)) (i : I)\n  (ρ : Empty → FixedQuery.Local.Point), FixedQuery.Local.All L i ρ"
+    },
+    {
+      "axioms": [
+        "propext"
+      ],
+      "module": "FixedQuery.Local",
+      "name": "FixedQuery.Local.bound_ge",
+      "statement": "∀ {X : Type} (f : X → ℕ) (s : List X), ∀ x ∈ s, f x ≤ FixedQuery.Local.bound f s"
+    },
+    {
+      "axioms": [
+        "propext"
+      ],
+      "module": "FixedQuery.Local",
+      "name": "FixedQuery.Local.bound_pos",
+      "statement": "∀ {X : Type} (f : X → ℕ) (s : List X), 1 ≤ FixedQuery.Local.bound f s"
+    },
+    {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Local",
+      "name": "FixedQuery.Local.close_cons",
+      "statement": "∀ {I V : Type} {B : FixedQuery.Local.Blocks I} (r : ℕ) (a : FixedQuery.Local.Lit B (Option V))\n  (L : FixedQuery.Local.Inner B V) (k : ℕ) (ρ : V → FixedQuery.Local.Point),\n  FixedQuery.Local.Close r (FixedQuery.Local.support (a :: L)) k ρ ↔\n    FixedQuery.Local.Close r a.free k ρ ∧ FixedQuery.Local.Close r (FixedQuery.Local.support L) k ρ"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Local",
+      "name": "FixedQuery.Local.compile_correct",
+      "statement": "∀ {I : Type} {B : FixedQuery.Local.Blocks I} (p : FixedQuery.Local.Formula B Empty) (i : I),\n  FixedQuery.Local.Formula.sat i p Empty.elim ↔\n    FixedQuery.Local.Word.sat ((FixedQuery.Local.compile p).word i)\n      (FixedQuery.Local.compile p).formula Empty.elim"
+    },
+    {
+      "axioms": [
+        "Quot.sound"
+      ],
+      "module": "FixedQuery.Local",
+      "name": "FixedQuery.Local.pos_push",
+      "statement": "∀ {V : Type} (x : FixedQuery.Local.Point) (ρ : V → FixedQuery.Local.Point),\n  FixedQuery.Local.pos (FixedQuery.Local.push x ρ) =\n    FixedQuery.Local.push x.block (FixedQuery.Local.pos ρ)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Local",
+      "name": "FixedQuery.Local.projection",
+      "statement": "∀ {I : Type} {B : FixedQuery.Local.Blocks I} (p : FixedQuery.Local.Formula B Empty),\n  ∃ n H q w u,\n    1 ≤ H ∧\n      (∀ (i : I),\n          FixedQuery.Local.Formula.sat i p Empty.elim ↔\n            FixedQuery.Local.Word.sat (w i) q Empty.elim) ∧\n        ∀ (i : I) (k : ℕ), w i (H + k) = u (B.start i + (H - 1) + k)"
+    },
+    {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.LocalComputable",
+      "name": "FixedQuery.Local.Assignment.comp",
+      "statement": "∀ {V X : Type} [inst : Primcodable X] {Y : Type} [inst_1 : Primcodable Y]\n  {ρ : X → V → FixedQuery.Local.Point},\n  FixedQuery.Local.Assignment ρ →\n    ∀ {g : Y → X}, Computable g → FixedQuery.Local.Assignment fun y => ρ (g y)"
+    },
+    {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.LocalComputable",
+      "name": "FixedQuery.Local.Assignment.push",
+      "statement": "∀ {V X : Type} [inst : Primcodable X] {ρ : X → V → FixedQuery.Local.Point},\n  FixedQuery.Local.Assignment ρ →\n    ∀ {k n : X → ℕ},\n      Computable k →\n        Computable n →\n          FixedQuery.Local.Assignment fun x =>\n            FixedQuery.Local.push { block := k x, index := n x } (ρ x)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.LocalComputable",
+      "name": "FixedQuery.Local.Branch.effective_extend",
+      "statement": "∀ {I V : Type} [inst : Primcodable I] {B : FixedQuery.Local.Blocks I}\n  {d : FixedQuery.Local.Branch B V},\n  d.Effective →\n    ∀ (r : ℕ) {a : FixedQuery.Local.Lit B (Option V)},\n      a.atom.Effective → ∀ e ∈ d.extend r a, e.Effective"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.LocalComputable",
+      "name": "FixedQuery.Local.Branch.effective_project",
+      "statement": "∀ {I V : Type} [inst : Primcodable I] {B : FixedQuery.Local.Blocks I}\n  {d : FixedQuery.Local.Branch B V},\n  d.Effective → Computable₂ B.cells → ∀ (r : ℕ), (d.project r).Effective"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.LocalComputable",
+      "name": "FixedQuery.Local.Branch.effective_splitAll",
+      "statement": "∀ {I V : Type} [inst : Primcodable I] {B : FixedQuery.Local.Blocks I}\n  {w : FixedQuery.Local.Test B (Option V)},\n  FixedQuery.Local.Word.Effective w →\n    ∀ (r : ℕ) {L : FixedQuery.Local.Inner B V},\n      FixedQuery.Local.GoodLits L → ∀ d ∈ FixedQuery.Local.Branch.splitAll w r L, d.Effective"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.LocalComputable",
+      "name": "FixedQuery.Local.Code.colors_computable",
+      "statement": "∀ {I V : Type} [inst : Primcodable I] {B : FixedQuery.Local.Blocks I}\n  {p : FixedQuery.Local.Test B V},\n  FixedQuery.Local.Word.Effective p →\n    ∀ (a : Fin (FixedQuery.Local.Code.number p).size),\n      Computable₂ ((FixedQuery.Local.Code.number p).colors a).bit"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.LocalComputable",
+      "name": "FixedQuery.Local.Code.offset_computable",
+      "statement": "∀ {I V : Type} [inst : Primcodable I] {B : FixedQuery.Local.Blocks I}\n  (d : FixedQuery.Local.Code B V), Computable B.start → Computable d.offset"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.LocalComputable",
+      "name": "FixedQuery.Local.DNF.effective_conj",
+      "statement": "∀ {I V : Type} [inst : Primcodable I] {B : FixedQuery.Local.Blocks I}\n  {d e : FixedQuery.Local.DNF B V}, d.Effective → e.Effective → (d.conj e).Effective"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.LocalComputable",
+      "name": "FixedQuery.Local.DNF.effective_neg",
+      "statement": "∀ {I V : Type} [inst : Primcodable I] {B : FixedQuery.Local.Blocks I}\n  {d : FixedQuery.Local.DNF B V}, d.Effective → d.neg.Effective"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.LocalComputable",
+      "name": "FixedQuery.Local.DNF.effective_project",
+      "statement": "∀ {I V : Type} [inst : Primcodable I] {B : FixedQuery.Local.Blocks I}\n  {d : FixedQuery.Local.DNF B (Option V)}, d.Effective → Computable₂ B.cells → d.project.Effective"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.LocalComputable",
+      "name": "FixedQuery.Local.DNF.effective_reject",
+      "statement": "∀ {I V : Type} [inst : Primcodable I] {B : FixedQuery.Local.Blocks I}\n  {c : FixedQuery.Local.Clause B V}, c.Effective → (FixedQuery.Local.DNF.reject c).Effective"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.LocalComputable",
+      "name": "FixedQuery.Local.DNF.effective_sentence",
+      "statement": "∀ {I : Type} [inst : Primcodable I] {B : FixedQuery.Local.Blocks I}\n  {d : FixedQuery.Local.DNF B Empty}, d.Effective → FixedQuery.Local.Word.Effective d.sentence"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.LocalComputable",
+      "name": "FixedQuery.Local.Formula.effective_normalize",
+      "statement": "∀ {I V : Type} [inst : Primcodable I] {B : FixedQuery.Local.Blocks I}\n  {p : FixedQuery.Local.Formula B V}, p.Effective → Computable₂ B.cells → p.normalize.Effective"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.LocalComputable",
+      "name": "FixedQuery.Local.Inner.color_computable",
+      "statement": "∀ {I V : Type} [inst : Primcodable I] {B : FixedQuery.Local.Blocks I}\n  {L : FixedQuery.Local.Inner B V},\n  FixedQuery.Local.GoodLits L →\n    Computable₂ B.cells →\n      ∀ (r : ℕ) (h : FixedQuery.Local.support L = []), Computable₂ (L.color r h).bit"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.LocalComputable",
+      "name": "FixedQuery.Local.Inner.project_effective",
+      "statement": "∀ {I V : Type} [inst : Primcodable I] {B : FixedQuery.Local.Blocks I}\n  {L : FixedQuery.Local.Inner B V},\n  FixedQuery.Local.GoodLits L →\n    Computable₂ B.cells →\n      ∀ (r : ℕ) (a : V) (ha : a ∈ FixedQuery.Local.support L) (o : FixedQuery.Local.Offset r),\n        (L.project r a ha o).Effective"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.LocalComputable",
+      "name": "FixedQuery.Local.Inner.search_computable",
+      "statement": "∀ {I V X : Type} [inst : Primcodable I] [inst_1 : Primcodable X] {B : FixedQuery.Local.Blocks I}\n  {L : FixedQuery.Local.Inner B V},\n  FixedQuery.Local.GoodLits L →\n    Computable₂ B.cells →\n      ∀ (r : ℕ) {i : X → I} {k : X → ℕ} {ρ : X → V → FixedQuery.Local.Point},\n        Computable i →\n          Computable k →\n            FixedQuery.Local.Assignment ρ → Computable fun x => L.search r (i x) (k x) (ρ x)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.LocalComputable",
+      "name": "FixedQuery.Local.Lit.lower_effective",
+      "statement": "∀ {I V : Type} [inst : Primcodable I] {B : FixedQuery.Local.Blocks I}\n  (a : FixedQuery.Local.Lit B (Option V)) (h : none ∉ a.atom.vars),\n  a.atom.Effective → (a.lower h).atom.Effective"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.LocalComputable",
+      "name": "FixedQuery.Local.Offset.effective_guard",
+      "statement": "∀ {I V : Type} [inst : Primcodable I] {B : FixedQuery.Local.Blocks I} {r : ℕ}\n  (o : FixedQuery.Local.Offset r) (a : V), (o.guard a).Effective"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.LocalComputable",
+      "name": "FixedQuery.Local.Offset.target_computable",
+      "statement": "∀ {X : Type} [inst : Primcodable X] {r : ℕ} (o : FixedQuery.Local.Offset r) {k : X → ℕ},\n  Computable k → Computable fun x => o.target (k x)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.LocalComputable",
+      "name": "FixedQuery.Local.Word.effective_close",
+      "statement": "∀ {I V : Type} [inst : Primcodable I] {B : FixedQuery.Local.Blocks I} (r : ℕ) (s : List V),\n  (FixedQuery.Local.Word.close r s).Effective"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.LocalComputable",
+      "name": "FixedQuery.Local.Word.effective_exactAdd",
+      "statement": "∀ {I V : Type} [inst : Primcodable I] {B : FixedQuery.Local.Blocks I} (a b : V) (r : ℕ),\n  (FixedQuery.Local.Word.exactAdd a b r).Effective"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.LocalComputable",
+      "name": "FixedQuery.Local.Word.effective_leAdd",
+      "statement": "∀ {I V : Type} [inst : Primcodable I] {B : FixedQuery.Local.Blocks I} (a b : V) (r : ℕ),\n  (FixedQuery.Local.Word.leAdd a b r).Effective"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.LocalComputable",
+      "name": "FixedQuery.Local.common_computable",
+      "statement": "∀ {I : Type} [inst : Primcodable I] {B : FixedQuery.Local.Blocks I}\n  {p : FixedQuery.Local.Formula B Empty},\n  p.Effective → Computable₂ B.cells → Computable (FixedQuery.Local.compile p).common"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.LocalComputable",
+      "name": "FixedQuery.Local.effective_projection",
+      "statement": "∀ {I : Type} [inst : Primcodable I] {B : FixedQuery.Local.Blocks I}\n  (p : FixedQuery.Local.Formula B Empty),\n  p.Effective →\n    Computable₂ B.cells →\n      Computable B.start →\n        ∃ n H q w u offset,\n          1 ≤ H ∧\n            Computable₂ w ∧\n              Computable u ∧\n                Computable offset ∧\n                  (∀ (i : I),\n                      FixedQuery.Local.Formula.sat i p Empty.elim ↔\n                        FixedQuery.Local.Word.sat (w i) q Empty.elim) ∧\n                    (∀ (i : I), offset i = B.start i + (H - 1)) ∧\n                      ∀ (i : I) (k : ℕ), w i (H + k) = u (offset i + k)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.LocalComputable",
+      "name": "FixedQuery.Local.fixed_query_computable",
+      "statement": "∀ {I X : Type} [inst : Primcodable I] [inst_1 : Primcodable X] {B : FixedQuery.Local.Blocks I}\n  (p : FixedQuery.Local.Formula B Empty),\n  p.Effective →\n    Computable₂ B.cells →\n      Computable B.start →\n        FixedQuery.Local.Recognized (FixedQuery.Local.compile p).formula →\n          ∀ {choose : X → I},\n            Computable choose →\n              ∀ {P : X → Prop},\n                (∀ (x : X), P x ↔ FixedQuery.Local.Formula.sat (choose x) p Empty.elim) →\n                  ComputablePred P"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.LocalComputable",
+      "name": "FixedQuery.Local.good_cons",
+      "statement": "∀ {I V : Type} [inst : Primcodable I] {B : FixedQuery.Local.Blocks I} {a : FixedQuery.Local.Lit B V}\n  {s : List (FixedQuery.Local.Lit B V)},\n  a.atom.Effective → FixedQuery.Local.GoodLits s → FixedQuery.Local.GoodLits (a :: s)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.LocalComputable",
+      "name": "FixedQuery.Local.word_computable",
+      "statement": "∀ {I : Type} [inst : Primcodable I] {B : FixedQuery.Local.Blocks I}\n  {p : FixedQuery.Local.Formula B Empty},\n  p.Effective → Computable₂ B.cells → Computable₂ (FixedQuery.Local.compile p).word"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Majority",
+      "name": "FixedQuery.Majority.count_exact",
+      "statement": "∀ (c : Nat.Partrec.Code) (n : ℕ),\n  ∃ t, {b ∈ Finset.range n | 0 ∈ c.eval b}.card = FixedQuery.Majority.count (t, c) n"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Majority",
+      "name": "FixedQuery.Majority.count_le",
+      "statement": "∀ (c : Nat.Partrec.Code) (n t : ℕ),\n  FixedQuery.Majority.count (t, c) n ≤ {b ∈ Finset.range n | 0 ∈ c.eval b}.card"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Majority",
+      "name": "FixedQuery.Majority.count_primrec",
+      "statement": "Primrec₂ FixedQuery.Majority.count"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Majority",
+      "name": "FixedQuery.Majority.count_succ",
+      "statement": "∀ (p : ℕ × Nat.Partrec.Code) (n : ℕ),\n  FixedQuery.Majority.count p (n + 1) =\n    if Nat.Partrec.Code.evaln p.1 p.2 n = some 0 then FixedQuery.Majority.count p n + 1\n    else FixedQuery.Majority.count p n"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Majority",
+      "name": "FixedQuery.Majority.matrix_computable",
+      "statement": "∀ {a : Nat.Partrec.Code → ℕ → Nat.Partrec.Code} {L : Nat.Partrec.Code → ℕ → ℕ},\n  Computable₂ a → Computable₂ L → Computable₂ (FixedQuery.Majority.matrix a L)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Majority",
+      "name": "FixedQuery.Majority.matrix_iff",
+      "statement": "∀ (a : Nat.Partrec.Code → ℕ → Nat.Partrec.Code) (L : Nat.Partrec.Code → ℕ → ℕ)\n  (e : Nat.Partrec.Code) (s : ℕ),\n  (∃ t, FixedQuery.Majority.matrix a L (e, s) t = true) ↔\n    L e s ≤ 2 * {b ∈ Finset.range (L e s) | 0 ∈ (a e s).eval b}.card"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Minimax",
+      "name": "FixedQuery.Minimax.cofinal_diagonal",
+      "statement": "∀ {M : Nat.Partrec.Code × ℕ → ℕ → Bool},\n  Computable₂ M → ∃ e, FixedQuery.Runs.InfDomain e ↔ ∀ (n : ℕ), ∃ s ≥ n, ∃ k, M (e, s) k = true"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Minimax",
+      "name": "FixedQuery.Minimax.family_lower",
+      "statement": "∀ {α : Type} [Nonempty α] (F : ℕ → FixedQuery.First.System α) (key : Nat.Partrec.Code → ℕ),\n  Computable key →\n    (∀ (z : ℕ), (F z).PerTag) →\n      ∀ (marks : (c : Nat.Partrec.Code) → FixedQuery.Compiler.Marked c (F (key c))),\n        (∀ (c : Nat.Partrec.Code) (x : α), (F (key c)).valid x → (F (key c)).tag x = true) →\n          ∀ {propose : ℕ → ℕ → Nat.Partrec.Code},\n            Computable₂ propose →\n              ∀ {length : ℕ → ℕ → ℕ},\n                Computable₂ length →\n                  ∃ z C,\n                    (∀ (i j : ℕ), i ≤ j → (F z).answer true j → (F z).answer true i) ∧\n                      ∀ (N : ℕ),\n                        ∃ s ≥ N,\n                          length z s ≤\n                            2 *\n                                FixedQuery.Half.errors (FixedQuery.Minimax.rejection (propose z s))\n                                  ((F z).answer true) (length z s) +\n                              C"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Minimax",
+      "name": "FixedQuery.Minimax.lower",
+      "statement": "∀ {α : Type} (F : Nat.Partrec.Code → FixedQuery.First.System α)\n  (marks : (e : Nat.Partrec.Code) → FixedQuery.Compiler.Marked e (F e))\n  {a : Nat.Partrec.Code → ℕ → Nat.Partrec.Code} {L : Nat.Partrec.Code → ℕ → ℕ},\n  Computable₂ a →\n    Computable₂ L →\n      ∃ e C,\n        ∀ (N : ℕ),\n          ∃ s ≥ N,\n            L e s ≤\n              2 *\n                  FixedQuery.Half.errors (FixedQuery.Minimax.rejection (a e s))\n                    (FixedQuery.Compiler.Line (F e)) (L e s) +\n                C"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Minimax",
+      "name": "FixedQuery.Minimax.upper",
+      "statement": "∀ {α : Type} (S : FixedQuery.First.System α) (L : ℕ),\n  2 * FixedQuery.Half.errors (fun b => b % 2 = 1) (FixedQuery.Compiler.Line S) L ≤ L + 1"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.PolynomialDrift",
+      "name": "FixedQuery.GeneralDrift.polynomial_multiplication_definable",
+      "statement": "∀ {B : ℕ},\n  2 ≤ B →\n    ∀ (P Q : Polynomial ℚ),\n      0 < P.natDegree →\n        0 < Q.natDegree →\n          0 < P.leadingCoeff →\n            (∀ (n : ℕ), ∃ z, ↑z = Polynomial.eval (↑n) P * ↑B ^ n + Polynomial.eval (↑n) Q) →\n              FixedQuery.Drift.PE (FixedQuery.GeneralDrift.PolynomialRange B P Q) fun d =>\n                d.2 = d.1.1.2 * d.1.2"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.PolynomialDrift",
+      "name": "FixedQuery.GeneralDrift.polynomial_multiplication_pe",
+      "statement": "∀ {B : ℕ},\n  2 ≤ B →\n    ∀ (P Q : Polynomial ℚ),\n      0 < P.natDegree →\n        0 < Q.natDegree →\n          0 < P.leadingCoeff →\n            (∀ (n : ℕ), ∃ z, ↑z = Polynomial.eval (↑n) P * ↑B ^ n + Polynomial.eval (↑n) Q) →\n              ∀ {Γ : Type} {s t a : Γ → ℕ},\n                FixedQuery.Drift.Linear s →\n                  FixedQuery.Drift.Linear t →\n                    FixedQuery.Drift.Linear a →\n                      FixedQuery.Drift.PE (FixedQuery.GeneralDrift.PolynomialRange B P Q) fun d =>\n                        a d = s d * t d"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.PolynomialDrift",
+      "name": "FixedQuery.GeneralDrift.polynomial_recovery",
+      "statement": "∀ {B : ℕ},\n  2 ≤ B →\n    ∀ (P Q : Polynomial ℚ),\n      0 < P.natDegree →\n        0 < Q.natDegree →\n          0 < P.leadingCoeff →\n            ∀ {f : ℕ → ℤ},\n              (∀ (n : ℕ), ↑(f n) = Polynomial.eval (↑n) P * ↑B ^ n + Polynomial.eval (↑n) Q) →\n                Nonempty (FixedQuery.GeneralDrift.Recovery B f)"
+    },
+    {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Revision",
+      "name": "FixedQuery.Revision.Failure.late",
+      "statement": "∀ {P : ℕ → Prop} {codes : ℕ → Nat.Partrec.Code} {width : ℕ → ℕ},\n  FixedQuery.Revision.Failure P codes width →\n    (∀ (n : ℕ), ∃ s, n ≤ width s) →\n      ∀ (N : ℕ), ∃ s ≥ N, ∃ b ≤ width s, ¬(FixedQuery.Revision.refutes (codes s) b ↔ ¬P b)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Revision",
+      "name": "FixedQuery.Revision.diagonal",
+      "statement": "∀ {a : Nat.Partrec.Code → ℕ → Nat.Partrec.Code} {w : Nat.Partrec.Code → ℕ → ℕ},\n  Computable₂ a →\n    Computable₂ w →\n      ∃ e, ∀ (b : ℕ), (e.eval b).Dom ↔ ∃ s, b ≤ w e s ∧ FixedQuery.Revision.refutes (a e s) b"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Revision",
+      "name": "FixedQuery.Revision.dichotomy",
+      "statement": "∀ {a : Nat.Partrec.Code → ℕ → Nat.Partrec.Code} {w : Nat.Partrec.Code → ℕ → ℕ} {α : Type}\n  (F : Nat.Partrec.Code → FixedQuery.First.System α)\n  (marks : (e : Nat.Partrec.Code) → FixedQuery.Compiler.Marked e (F e)),\n  Computable₂ a →\n    Computable₂ w → ∃ e, FixedQuery.Revision.Failure (FixedQuery.Compiler.Line (F e)) (a e) (w e)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Revision",
+      "name": "FixedQuery.Revision.family_late_errors",
+      "statement": "∀ {α : Type} [Nonempty α] (F : ℕ → FixedQuery.First.System α) (key : Nat.Partrec.Code → ℕ),\n  Computable key →\n    (∀ (z : ℕ), (F z).PerTag) →\n      ∀ (marks : (c : Nat.Partrec.Code) → FixedQuery.Compiler.Marked c (F (key c))),\n        (∀ (c : Nat.Partrec.Code) (x : α), (F (key c)).valid x → (F (key c)).tag x = true) →\n          ∀ {propose : ℕ → ℕ → Nat.Partrec.Code},\n            Computable₂ propose →\n              ∀ {width : ℕ → ℕ → ℕ},\n                Computable₂ width →\n                  (∀ (z n : ℕ), ∃ s, n ≤ width z s) →\n                    ∃ z,\n                      ∀ (N : ℕ),\n                        ∃ s ≥ N,\n                          ∃ b ≤ width z s,\n                            ¬(FixedQuery.Revision.refutes (propose z s) b ↔ ¬(F z).answer true b)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Revision",
+      "name": "FixedQuery.Revision.test_computable",
+      "statement": "∀ {a : Nat.Partrec.Code → ℕ → Nat.Partrec.Code} {w : Nat.Partrec.Code → ℕ → ℕ},\n  Computable₂ a → Computable₂ w → Computable₂ (FixedQuery.Revision.test a w)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Runs",
+      "name": "FixedQuery.Runs.InfTable.to_piTwo",
+      "statement": "∀ {X : Type} [inst : Primcodable X] {P : X → Prop},\n  FixedQuery.Runs.InfTable P → FixedQuery.Runs.PiTwoTable P"
+    },
+    {
+      "axioms": [
+        "propext"
+      ],
+      "module": "FixedQuery.Runs",
+      "name": "FixedQuery.Runs.Meet.later",
+      "statement": "∀ {Q : Type} {δ : ℕ → Q → Q} {p r : FixedQuery.Runs.Start Q} {t : ℕ},\n  FixedQuery.Runs.Meet δ p r t → ∀ (u : ℕ), t ≤ u → FixedQuery.Runs.Meet δ p r u"
+    },
+    {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Runs",
+      "name": "FixedQuery.Runs.Merge.recurrent_eq",
+      "statement": "∀ {Q : Type} {δ : ℕ → Q → Q} {p r : FixedQuery.Runs.Start Q},\n  FixedQuery.Runs.Merge δ p r →\n    FixedQuery.Runs.recurrent (FixedQuery.Runs.run δ p) =\n      FixedQuery.Runs.recurrent (FixedQuery.Runs.run δ r)"
+    },
+    {
+      "axioms": [],
+      "module": "FixedQuery.Runs",
+      "name": "FixedQuery.Runs.Merge.symm",
+      "statement": "∀ {Q : Type} {δ : ℕ → Q → Q} {p r : FixedQuery.Runs.Start Q},\n  FixedQuery.Runs.Merge δ p r → FixedQuery.Runs.Merge δ r p"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Runs",
+      "name": "FixedQuery.Runs.Oracle.all_iff",
+      "statement": "∀ (O : FixedQuery.Runs.Oracle) {f : ℕ → Bool},\n  Computable f → (O.all f = true ↔ ∀ (n : ℕ), f n = true)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Runs",
+      "name": "FixedQuery.Runs.Oracle.all_indices",
+      "statement": "∀ {X : Type} [inst : Primcodable X] (O : FixedQuery.Runs.Oracle) {T : X → ℕ → Bool},\n  Computable₂ T → FixedQuery.Runs.HasIndices fun x => O.all (T x)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Runs",
+      "name": "FixedQuery.Runs.Oracle.existsAll_iff",
+      "statement": "∀ (O : FixedQuery.Runs.Oracle) {M : ℕ → ℕ → Bool},\n  Computable₂ M → (O.existsAll M = true ↔ ∃ n, ∀ (t : ℕ), M n t = true)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Runs",
+      "name": "FixedQuery.Runs.Oracle.existsAll_indices",
+      "statement": "∀ {X : Type} [inst : Primcodable X] (O : FixedQuery.Runs.Oracle) {M : X → ℕ → ℕ → Bool},\n  (Computable₂ fun p => M p.1 p.2) → FixedQuery.Runs.HasIndices fun x => !O.existsAll (M x)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Runs",
+      "name": "FixedQuery.Runs.Oracle.indices",
+      "statement": "∀ {X : Type} [inst : Primcodable X] (O : FixedQuery.Runs.Oracle) {M : X → ℕ → ℕ → Bool},\n  (Computable₂ fun p => M p.1 p.2) → FixedQuery.Runs.HasIndices fun x => O.ask (M x)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Runs",
+      "name": "FixedQuery.Runs.PiTwoTable.to_inf",
+      "statement": "∀ {X : Type} [inst : Primcodable X] {P : X → Prop},\n  FixedQuery.Runs.PiTwoTable P → FixedQuery.Runs.InfTable P"
+    },
+    {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Runs",
+      "name": "FixedQuery.Runs.Valid.correct",
+      "statement": "∀ {Q : Type} {δ : ℕ → Q → Q} {F : (Q → Prop) → Bool} [inst : DecidableEq Q]\n  {D : FixedQuery.Runs.Table Q},\n  FixedQuery.Runs.Valid δ F D →\n    ∀ (p : FixedQuery.Runs.Start Q),\n      ∀ b ∈ FixedQuery.Runs.search δ D p, b = FixedQuery.Runs.answer δ F p"
+    },
+    {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Runs",
+      "name": "FixedQuery.Runs.Valid.terminates",
+      "statement": "∀ {Q : Type} {δ : ℕ → Q → Q} {F : (Q → Prop) → Bool} [inst : DecidableEq Q]\n  {D : FixedQuery.Runs.Table Q},\n  FixedQuery.Runs.Valid δ F D → ∀ (p : FixedQuery.Runs.Start Q), (FixedQuery.Runs.search δ D p).Dom"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Runs",
+      "name": "FixedQuery.Runs.answer_computable",
+      "statement": "∀ {Q : Type} (F : (Q → Prop) → Bool) [Finite Q] [inst : Primcodable Q] {δ : ℕ → Q → Q},\n  Computable₂ δ → Computable (FixedQuery.Runs.answer δ F)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Runs",
+      "name": "FixedQuery.Runs.candidate_computable",
+      "statement": "∀ {Q : Type} [inst : Primcodable Q], Computable (FixedQuery.Runs.candidate Q)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Runs",
+      "name": "FixedQuery.Runs.checkList_computable",
+      "statement": "∀ {Q : Type} (δ : ℕ → Q → Q) [inst : DecidableEq Q] (q₀ : Q) [inst_1 : Primcodable Q],\n  Computable₂ δ → ∀ (k : ℕ), Computable₂ (FixedQuery.Runs.checkList δ q₀ k)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Runs",
+      "name": "FixedQuery.Runs.checkList_family",
+      "statement": "∀ {Q X : Type} [inst : DecidableEq Q] (q₀ : Q) [inst_1 : Primcodable Q] [inst_2 : Primcodable X]\n  {D : X × ℕ → Q → Q},\n  Computable₂ D →\n    ∀ {Y : Type} [inst_3 : Primcodable Y] {x : Y → X} {k n c : Y → ℕ},\n      Computable x →\n        Computable k →\n          Computable n →\n            Computable c →\n              Computable fun y =>\n                FixedQuery.Runs.checkList (fun i => D (x y, i)) q₀ (k y) (n y) (c y)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Runs",
+      "name": "FixedQuery.Runs.checkList_iff",
+      "statement": "∀ {Q : Type} (δ : ℕ → Q → Q) [inst : DecidableEq Q] (q₀ : Q) [inst_1 : Primcodable Q] (k n : ℕ),\n  (∀ (c : ℕ), FixedQuery.Runs.checkList δ q₀ k n c = true) ↔\n    FixedQuery.Runs.Separate δ (FixedQuery.Runs.candidate Q n) ∧\n      (FixedQuery.Runs.candidate Q n).length = k"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Runs",
+      "name": "FixedQuery.Runs.collision_family",
+      "statement": "∀ {Q X : Type} [inst : DecidableEq Q] (q₀ : Q) [inst_1 : Primcodable Q] [inst_2 : Primcodable X]\n  {D : X × ℕ → Q → Q},\n  Computable₂ D →\n    ∀ {Y : Type} [inst_3 : Primcodable Y] {x : Y → X} {L : Y → List (FixedQuery.Runs.Start Q)}\n      {u : Y → ℕ},\n      Computable x →\n        Computable L →\n          Computable u →\n            Computable fun y => FixedQuery.Runs.collision (fun i => D (x y, i)) q₀ (L y) (u y)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Runs",
+      "name": "FixedQuery.Runs.collision_iff",
+      "statement": "∀ {Q : Type} (δ : ℕ → Q → Q) [inst : DecidableEq Q] (q₀ : Q) (L : List (FixedQuery.Runs.Start Q)),\n  FixedQuery.Runs.Separate δ L ↔ ∀ (c : ℕ), FixedQuery.Runs.collision δ q₀ L c = false"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Runs",
+      "name": "FixedQuery.Runs.decider_programs",
+      "statement": "∀ {Q X : Type} [DecidableEq Q] [inst : Primcodable Q] [inst_1 : Primcodable X] {D : X × ℕ → Q → Q}\n  {start : X × ℕ → FixedQuery.Runs.Start Q},\n  Computable₂ D →\n    Computable start →\n      ∃ g,\n        Computable g ∧\n          ∀ (x : X) (L : FixedQuery.Runs.Table Q) (G : (Q → Prop) → Bool),\n            FixedQuery.Runs.Valid (fun i => D (x, i)) G L →\n              ∀ (n : ℕ),\n                (g (x, L)).eval n =\n                  Part.some (FixedQuery.Runs.answer (fun i => D (x, i)) G (start (x, n))).toNat"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Runs",
+      "name": "FixedQuery.Runs.diagonalState_computable",
+      "statement": "∀ {Q X : Type} [inst : Primcodable X] [inst_1 : Primcodable Q] {b : X → ℕ} {T : X × ℕ → ℕ → Bool}\n  {S : X × ℕ → ℕ → Q},\n  Computable b → Computable₂ T → Computable₂ S → Computable₂ (FixedQuery.Runs.diagonalState b T S)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Runs",
+      "name": "FixedQuery.Runs.estimate_computable",
+      "statement": "∀ {X : Type} [inst : Primcodable X] {T : X × ℕ → ℕ → Bool} {b : X → ℕ},\n  Computable₂ T →\n    Computable b → Computable₂ fun x r => FixedQuery.Runs.estimate (b x) (fun i => T (x, i)) r"
+    },
+    {
+      "axioms": [
+        "propext"
+      ],
+      "module": "FixedQuery.Runs",
+      "name": "FixedQuery.Runs.estimate_mono",
+      "statement": "∀ (base : ℕ) (test : ℕ → ℕ → Bool), Monotone (FixedQuery.Runs.estimate base test)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Runs",
+      "name": "FixedQuery.Runs.estimate_stabilizes",
+      "statement": "∀ (base : ℕ) (test : ℕ → ℕ → Bool) {bad : ℕ → Prop},\n  (∀ (i : ℕ), bad i ↔ ∃ k, test i k = true) →\n    (∃ B, ∀ i ≥ B, ¬bad i) →\n      ∃ s ≥ base, (∀ i ≥ s, ¬bad i) ∧ ∃ N, ∀ r ≥ N, FixedQuery.Runs.estimate base test r = s"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Runs",
+      "name": "FixedQuery.Runs.fixed_query_computable",
+      "statement": "∀ {Q A X : Type} (F : (Q → Prop) → Bool) (step : A → Q → Q) (q₀ : Q) [inst : Primcodable A]\n  [Primcodable Q] [inst_2 : Primcodable X] [Finite A] [Finite Q] {W : X → ℕ → A} {u : ℕ → A}\n  {H offset : X → ℕ} {P : X → Prop},\n  Computable₂ W →\n    Computable u →\n      Computable H →\n        Computable offset →\n          (∀ (x : X) (k : ℕ), W x (H x + k) = u (offset x + k)) →\n            (∀ (x : X),\n                P x ↔ F (FixedQuery.Runs.recurrent (FixedQuery.Runs.state step q₀ (W x))) = true) →\n              ComputablePred P"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Runs",
+      "name": "FixedQuery.Runs.fixed_word_computable",
+      "statement": "∀ {Q A X : Type} (F : (Q → Prop) → Bool) (step : A → Q → Q) (q₀ : Q) [inst : Primcodable A]\n  [Primcodable Q] [inst_2 : Primcodable X] [Finite A] [Finite Q] {W : X → ℕ → A} {u : ℕ → A}\n  {H offset : X → ℕ},\n  Computable₂ W →\n    Computable u →\n      Computable H →\n        Computable offset →\n          (∀ (x : X) (k : ℕ), W x (H x + k) = u (offset x + k)) →\n            Computable fun x => F (FixedQuery.Runs.recurrent (FixedQuery.Runs.state step q₀ (W x)))"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Runs",
+      "name": "FixedQuery.Runs.haltTest_computable",
+      "statement": "Computable₂ FixedQuery.Runs.haltTest"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Runs",
+      "name": "FixedQuery.Runs.infDomain_iff_infinite",
+      "statement": "∀ (c : Nat.Partrec.Code), FixedQuery.Runs.InfDomain c ↔ {n | (c.eval n).Dom}.Infinite"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Runs",
+      "name": "FixedQuery.Runs.inf_iff_piTwo",
+      "statement": "∀ (c : Nat.Partrec.Code),\n  FixedQuery.Runs.InfDomain c ↔ ∀ (b : ℕ), ∃ u, FixedQuery.Runs.haltTest (c, b) u = true"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Runs",
+      "name": "FixedQuery.Runs.list_indices",
+      "statement": "∀ {Q X : Type} [inst : Primcodable X] (O : FixedQuery.Runs.Oracle) [inst_1 : DecidableEq Q]\n  [inst_2 : Primcodable Q] (q₀ : Q) {D : X × ℕ → Q → Q},\n  Computable₂ D →\n    FixedQuery.Runs.HasIndices fun p =>\n      O.all (FixedQuery.Runs.checkList (fun i => D (p.1.1, i)) q₀ p.1.2 p.2)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Runs",
+      "name": "FixedQuery.Runs.lookup_computable",
+      "statement": "∀ {Q : Type} {δ : ℕ → Q → Q} (F : (Q → Prop) → Bool) [inst : Primcodable Q]\n  [inst_1 : DecidableEq Q],\n  Computable₂ δ →\n    ∀ {D : FixedQuery.Runs.Table Q} (h : FixedQuery.Runs.Valid δ F D),\n      Computable (FixedQuery.Runs.lookup h)"
+    },
+    {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Runs",
+      "name": "FixedQuery.Runs.lookup_eq",
+      "statement": "∀ {Q : Type} {δ : ℕ → Q → Q} {F : (Q → Prop) → Bool} [inst : DecidableEq Q]\n  {D : FixedQuery.Runs.Table Q} (h : FixedQuery.Runs.Valid δ F D) (p : FixedQuery.Runs.Start Q),\n  FixedQuery.Runs.lookup h p = FixedQuery.Runs.answer δ F p"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Runs",
+      "name": "FixedQuery.Runs.maximal_covers",
+      "statement": "∀ {Q : Type} (δ : ℕ → Q → Q) (L : List (FixedQuery.Runs.Start Q)),\n  FixedQuery.Runs.Separate δ L →\n    (∀ (K : List (FixedQuery.Runs.Start Q)), FixedQuery.Runs.Separate δ K → K.length ≤ L.length) →\n      FixedQuery.Runs.Covers δ L"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Runs",
+      "name": "FixedQuery.Runs.meet_computable",
+      "statement": "∀ {Q : Type} {δ : ℕ → Q → Q} [inst : Primcodable Q] [inst_1 : DecidableEq Q],\n  Computable₂ δ →\n    ∀ {Y : Type} [inst_2 : Primcodable Y] {p r : Y → FixedQuery.Runs.Start Q} {t : Y → ℕ},\n      Computable p →\n        Computable r →\n          Computable t → Computable fun y => decide (FixedQuery.Runs.Meet δ (p y) (r y) (t y))"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Runs",
+      "name": "FixedQuery.Runs.meet_family",
+      "statement": "∀ {Q X : Type} [inst : Primcodable Q] [inst_1 : DecidableEq Q] [inst_2 : Primcodable X]\n  {D : X × ℕ → Q → Q},\n  Computable₂ D →\n    ∀ {Y : Type} [inst_3 : Primcodable Y] {x : Y → X} {p r : Y → FixedQuery.Runs.Start Q}\n      {t : Y → ℕ},\n      Computable x →\n        Computable p →\n          Computable r →\n            Computable t →\n              Computable fun y =>\n                decide (FixedQuery.Runs.Meet (fun i => D (x y, i)) (p y) (r y) (t y))"
+    },
+    {
+      "axioms": [
+        "propext"
+      ],
+      "module": "FixedQuery.Runs",
+      "name": "FixedQuery.Runs.merge_equivalence",
+      "statement": "∀ {Q : Type} (δ : ℕ → Q → Q), Equivalence (FixedQuery.Runs.Merge δ)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Runs",
+      "name": "FixedQuery.Runs.piTwo_to_inf",
+      "statement": "∀ {X : Type} {M : X × ℕ → ℕ → Bool} [inst : Primcodable X],\n  Computable₂ M →\n    ∃ g,\n      Computable g ∧\n        ∀ (x : X), (∀ (i : ℕ), ∃ t, M (x, i) t = true) ↔ FixedQuery.Runs.InfDomain (g x)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Runs",
+      "name": "FixedQuery.Runs.rank_indices",
+      "statement": "∀ {Q X : Type} [inst : Primcodable X] (O : FixedQuery.Runs.Oracle) [inst_1 : DecidableEq Q]\n  [inst_2 : Primcodable Q] (q₀ : Q) {D : X × ℕ → Q → Q},\n  Computable₂ D →\n    FixedQuery.Runs.HasIndices fun p =>\n      !O.existsAll (FixedQuery.Runs.checkList (fun i => D (p.1, i)) q₀ p.2)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Runs",
+      "name": "FixedQuery.Runs.rank_question",
+      "statement": "∀ {Q : Type} (δ : ℕ → Q → Q) (O : FixedQuery.Runs.Oracle) [inst : DecidableEq Q] (q₀ : Q)\n  [inst_1 : Primcodable Q],\n  Computable₂ δ →\n    ∀ (k : ℕ),\n      O.existsAll (FixedQuery.Runs.checkList δ q₀ k) = true ↔\n        ∃ L, FixedQuery.Runs.Separate δ L ∧ L.length = k"
+    },
+    {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Runs",
+      "name": "FixedQuery.Runs.recurrent_eq",
+      "statement": "∀ {Q : Type} {v w : ℕ → Q} {N : ℕ},\n  (∀ t ≥ N, v t = w t) → FixedQuery.Runs.recurrent v = FixedQuery.Runs.recurrent w"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Runs",
+      "name": "FixedQuery.Runs.recurrent_indices",
+      "statement": "∀ {Q X : Type} [inst : Primcodable X] (O : FixedQuery.Runs.Oracle) [inst_1 : DecidableEq Q]\n  [inst_2 : Primcodable Q] {D : X × ℕ → Q → Q},\n  Computable₂ D →\n    FixedQuery.Runs.HasIndices fun p =>\n      O.ask (FixedQuery.Runs.recurringTest (fun i => D (p.1.1, i)) p.1.2 p.2)"
+    },
+    {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Runs",
+      "name": "FixedQuery.Runs.recurrent_shift",
+      "statement": "∀ {Q : Type} (v : ℕ → Q) (i : ℕ),\n  (FixedQuery.Runs.recurrent fun t => v (i + t)) = FixedQuery.Runs.recurrent v"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Runs",
+      "name": "FixedQuery.Runs.recurringTest_computable",
+      "statement": "∀ {Q : Type} (δ : ℕ → Q → Q) [inst : DecidableEq Q] [inst_1 : Primcodable Q],\n  Computable₂ δ →\n    ∀ (p : FixedQuery.Runs.Start Q) (q : Q), Computable₂ (FixedQuery.Runs.recurringTest δ p q)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Runs",
+      "name": "FixedQuery.Runs.recurringTest_correct",
+      "statement": "∀ {Q : Type} (δ : ℕ → Q → Q) (O : FixedQuery.Runs.Oracle) [inst : DecidableEq Q]\n  [inst_1 : Primcodable Q],\n  Computable₂ δ →\n    ∀ (p : FixedQuery.Runs.Start Q) (q : Q),\n      O.ask (FixedQuery.Runs.recurringTest δ p q) = true ↔\n        FixedQuery.Runs.recurrent (FixedQuery.Runs.run δ p) q"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Runs",
+      "name": "FixedQuery.Runs.replies_length",
+      "statement": "∀ (n : ℕ) (p : ℕ → Prop), (FixedQuery.Runs.replies n p).length = n"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Runs",
+      "name": "FixedQuery.Runs.report_computable",
+      "statement": "∀ {X : Type} [inst : Primcodable X] {T : X × ℕ → ℕ → Bool},\n  Computable₂ T → Computable₂ fun x r => FixedQuery.Runs.report (fun i => T (x, i)) r"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Runs",
+      "name": "FixedQuery.Runs.representatives",
+      "statement": "∀ {Q : Type} (δ : ℕ → Q → Q) [inst : Fintype Q],\n  ∃ L, FixedQuery.Runs.Separate δ L ∧ L.length ≤ Fintype.card Q ∧ FixedQuery.Runs.Covers δ L"
+    },
+    {
+      "axioms": [
+        "propext"
+      ],
+      "module": "FixedQuery.Runs",
+      "name": "FixedQuery.Runs.run_before",
+      "statement": "∀ {Q : Type} (δ : ℕ → Q → Q) (p : FixedQuery.Runs.Start Q),\n  ∀ t ≤ p.1, FixedQuery.Runs.run δ p t = p.2"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Runs",
+      "name": "FixedQuery.Runs.run_computable",
+      "statement": "∀ {Q : Type} {δ : ℕ → Q → Q} [inst : Primcodable Q],\n  Computable₂ δ → Computable₂ (FixedQuery.Runs.run δ)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Runs",
+      "name": "FixedQuery.Runs.run_family",
+      "statement": "∀ {Q X : Type} [inst : Primcodable Q] [inst_1 : Primcodable X] {D : X × ℕ → Q → Q},\n  Computable₂ D →\n    ∀ {Y : Type} [inst_2 : Primcodable Y] {x : Y → X} {p : Y → FixedQuery.Runs.Start Q} {t : Y → ℕ},\n      Computable x →\n        Computable p →\n          Computable t → Computable fun y => FixedQuery.Runs.run (fun i => D (x y, i)) (p y) (t y)"
+    },
+    {
+      "axioms": [
+        "propext"
+      ],
+      "module": "FixedQuery.Runs",
+      "name": "FixedQuery.Runs.run_next",
+      "statement": "∀ {Q : Type} (δ : ℕ → Q → Q) (p : FixedQuery.Runs.Start Q) (t : ℕ),\n  p.1 ≤ t → FixedQuery.Runs.run δ p (t + 1) = δ t (FixedQuery.Runs.run δ p t)"
+    },
+    {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Runs",
+      "name": "FixedQuery.Runs.scan_complete",
+      "statement": "∀ {Q : Type} (δ : ℕ → Q → Q) [inst : DecidableEq Q] (p : FixedQuery.Runs.Start Q) (t : ℕ)\n  (D : FixedQuery.Runs.Table Q),\n  (∃ d ∈ D, FixedQuery.Runs.Meet δ p d.1 t) → ∃ b, b ∈ FixedQuery.Runs.scan δ p t D"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Runs",
+      "name": "FixedQuery.Runs.scan_computable",
+      "statement": "∀ {Q : Type} {δ : ℕ → Q → Q} [inst : Primcodable Q] [inst_1 : DecidableEq Q],\n  Computable₂ δ →\n    ∀ (D : FixedQuery.Runs.Table Q), Computable₂ fun p t => FixedQuery.Runs.scan δ p t D"
+    },
+    {
+      "axioms": [
+        "propext"
+      ],
+      "module": "FixedQuery.Runs",
+      "name": "FixedQuery.Runs.scan_sound",
+      "statement": "∀ {Q : Type} (δ : ℕ → Q → Q) [inst : DecidableEq Q] (p : FixedQuery.Runs.Start Q) (t : ℕ)\n  (D : FixedQuery.Runs.Table Q),\n  ∀ b ∈ FixedQuery.Runs.scan δ p t D, ∃ d ∈ D, FixedQuery.Runs.Meet δ p d.1 t ∧ b = d.2"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Runs",
+      "name": "FixedQuery.Runs.search_partrec",
+      "statement": "∀ {Q : Type} {δ : ℕ → Q → Q} [inst : Primcodable Q] [inst_1 : DecidableEq Q],\n  Computable₂ δ → ∀ (D : FixedQuery.Runs.Table Q), Partrec (FixedQuery.Runs.search δ D)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Runs",
+      "name": "FixedQuery.Runs.sentence_truth_table",
+      "statement": "∀ {X : Type} [inst : Primcodable X] {P : X → Prop} {bad : X → ℕ → Prop} {b count : X → ℕ}\n  {T : X × ℕ → ℕ → Bool} {V : X × ℕ → ℕ → ℕ} {rule : X → List Bool → Bool},\n  Computable b →\n    Computable₂ T →\n      Computable₂ V →\n        Computable count →\n          Computable₂ rule →\n            (∀ (x : X) (i : ℕ), bad x i ↔ ∃ k, T (x, i) k = true) →\n              (∀ (x : X), ∃ B, ∀ i ≥ B, ¬bad x i) →\n                (∀ (x : X) (s : ℕ),\n                    b x ≤ s →\n                      (∀ i ≥ s, ¬bad x i) →\n                        (P x ↔\n                          rule x\n                              (FixedQuery.Runs.replies (count x)\n                                (FixedQuery.Runs.recurrent (V (x, s)))) =\n                            true)) →\n                  FixedQuery.Runs.PiTwoTable P"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Runs",
+      "name": "FixedQuery.Runs.separate_bound",
+      "statement": "∀ {Q : Type} (δ : ℕ → Q → Q) [inst : Fintype Q] (L : List (FixedQuery.Runs.Start Q)),\n  FixedQuery.Runs.Separate δ L → L.length ≤ Fintype.card Q"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Runs",
+      "name": "FixedQuery.Runs.specialize_domain",
+      "statement": "∀ {X : Type} [inst : Primcodable X] {f : X → ℕ → Part ℕ},\n  Partrec₂ f → ∃ g, Computable g ∧ ∀ (x : X) (n : ℕ), ((g x).eval n).Dom ↔ (f x n).Dom"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Runs",
+      "name": "FixedQuery.Runs.specialize_program",
+      "statement": "∀ {X : Type} [inst : Primcodable X] {f : X → ℕ → Part ℕ},\n  Partrec₂ f → ∃ g, Computable g ∧ ∀ (x : X) (n : ℕ), (g x).eval n = f x n"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Runs",
+      "name": "FixedQuery.Runs.state_computable",
+      "statement": "∀ {Q A X : Type} (step : A → Q → Q) (q₀ : Q) [inst : Primcodable A] [inst_1 : Primcodable Q]\n  [inst_2 : Primcodable X] [Finite A] [Finite Q] {W : X → ℕ → A},\n  Computable₂ W → Computable₂ fun x t => FixedQuery.Runs.state step q₀ (W x) t"
+    },
+    {
+      "axioms": [
+        "propext"
+      ],
+      "module": "FixedQuery.Runs",
+      "name": "FixedQuery.Runs.state_next",
+      "statement": "∀ {Q A : Type} (step : A → Q → Q) (q₀ : Q) (w : ℕ → A) (t : ℕ),\n  FixedQuery.Runs.state step q₀ w (t + 1) = step (w t) (FixedQuery.Runs.state step q₀ w t)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Runs",
+      "name": "FixedQuery.Runs.tableEval_eq",
+      "statement": "∀ {Q : Type} (δ : ℕ → Q → Q) (F : (Q → Prop) → Bool) [inst : DecidableEq Q]\n  {L : FixedQuery.Runs.Table Q},\n  FixedQuery.Runs.Valid δ F L →\n    ∀ (p : FixedQuery.Runs.Start Q),\n      FixedQuery.Runs.tableEval δ L p = Part.some (FixedQuery.Runs.answer δ F p).toNat"
+    },
+    {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Runs",
+      "name": "FixedQuery.Runs.tail_answer",
+      "statement": "∀ {Q A : Type} (F : (Q → Prop) → Bool) (step : A → Q → Q) (q₀ : Q) {w u : ℕ → A} {H i : ℕ},\n  (∀ (k : ℕ), w (H + k) = u (i + k)) →\n    F (FixedQuery.Runs.recurrent (FixedQuery.Runs.state step q₀ w)) =\n      FixedQuery.Runs.answer (fun j => step (u j)) F (i, FixedQuery.Runs.state step q₀ w H)"
+    },
+    {
+      "axioms": [
+        "propext"
+      ],
+      "module": "FixedQuery.Runs",
+      "name": "FixedQuery.Runs.tail_run",
+      "statement": "∀ {Q A : Type} (step : A → Q → Q) (q₀ : Q) {w u : ℕ → A} {H i : ℕ},\n  (∀ (k : ℕ), w (H + k) = u (i + k)) →\n    ∀ (k : ℕ),\n      FixedQuery.Runs.state step q₀ w (H + k) =\n        FixedQuery.Runs.run (fun j => step (u j)) (i, FixedQuery.Runs.state step q₀ w H) (i + k)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Runs",
+      "name": "FixedQuery.Runs.threshold_indices",
+      "statement": "∀ {X : Type} [inst : Primcodable X] (O : FixedQuery.Runs.Oracle) {T : X × ℕ → ℕ → Bool},\n  Computable₂ T →\n    FixedQuery.Runs.HasIndices fun p => O.all (FixedQuery.Runs.cutTest (fun i => T (p.1, i)) p.2)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Runs",
+      "name": "FixedQuery.Runs.transition_computable",
+      "statement": "∀ {Q A : Type} (step : A → Q → Q) [inst : Primcodable A] [inst_1 : Primcodable Q] [Finite A]\n  [Finite Q], Computable₂ step"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Runs",
+      "name": "FixedQuery.Runs.tryEntry_family",
+      "statement": "∀ {Q X : Type} [inst : DecidableEq Q] [inst_1 : Primcodable Q] [inst_2 : Primcodable X]\n  {D : X × ℕ → Q → Q},\n  Computable₂ D →\n    ∀ {Y : Type} [inst_3 : Primcodable Y] {x : Y → X} {L : Y → FixedQuery.Runs.Table Q}\n      {p : Y → FixedQuery.Runs.Start Q} {c : Y → ℕ},\n      Computable x →\n        Computable L →\n          Computable p →\n            Computable c →\n              Computable fun y => FixedQuery.Runs.tryEntry (fun i => D (x y, i)) (L y) (p y) (c y)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Runs",
+      "name": "FixedQuery.Runs.uniform_state_computable",
+      "statement": "∀ {Q A X : Type} [inst : Primcodable A] [inst_1 : Primcodable Q] [inst_2 : Primcodable X]\n  {W : X → ℕ → A} {init : X → Q} {trans : X × A → Q → Q},\n  Computable₂ W →\n    Computable init →\n      Computable₂ trans →\n        Computable₂ fun x t => FixedQuery.Runs.state (fun a => trans (x, a)) (init x) (W x) t"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Runs",
+      "name": "FixedQuery.Runs.valid_table",
+      "statement": "∀ {Q : Type} (δ : ℕ → Q → Q) (F : (Q → Prop) → Bool) [inst : Fintype Q],\n  ∃ D, FixedQuery.Runs.Valid δ F D ∧ List.length D ≤ Fintype.card Q"
+    },
+    {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Runs",
+      "name": "FixedQuery.Runs.verifyRows_dom",
+      "statement": "∀ {X : Type} (M : X × ℕ → ℕ → Bool) (x : X) (n : ℕ),\n  (FixedQuery.Runs.verifyRows M x n).Dom ↔ ∀ i < n, ∃ t, M (x, i) t = true"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Runs",
+      "name": "FixedQuery.Runs.verifyRows_partrec",
+      "statement": "∀ {X : Type} {M : X × ℕ → ℕ → Bool} [inst : Primcodable X],\n  Computable₂ M → Partrec₂ (FixedQuery.Runs.verifyRows M)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Runs",
+      "name": "FixedQuery.Runs.visit_computable",
+      "statement": "∀ {X : Type} [inst : Primcodable X] {V : X → ℕ → ℕ},\n  Computable₂ V → Computable₂ (FixedQuery.Runs.visit V)"
+    },
+    {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Runs",
+      "name": "FixedQuery.Runs.visit_iff",
+      "statement": "∀ {X : Type} (V : X → ℕ → ℕ) (x : X),\n  (fun q => ∀ (n : ℕ), ∃ t, FixedQuery.Runs.visit V ((x, q), n) t = true) =\n    FixedQuery.Runs.recurrent (V x)"
+    },
+    {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Runs",
+      "name": "FixedQuery.Runs.witness_dom",
+      "statement": "∀ {X : Type} (M : X × ℕ → ℕ → Bool) (p : X × ℕ),\n  (FixedQuery.Runs.witness M p).Dom ↔ ∃ t, M p t = true"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Runs",
+      "name": "FixedQuery.Runs.witness_partrec",
+      "statement": "∀ {X : Type} {M : X × ℕ → ℕ → Bool} [inst : Primcodable X],\n  Computable₂ M → Partrec (FixedQuery.Runs.witness M)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Square",
+      "name": "FixedQuery.Square.guard_bounds",
+      "statement": "∀ {B a b r : ℕ}, 2 ≤ B → 3 ≤ a → FixedQuery.Square.Guard B a b r → 0 < r ∧ r < B ^ b"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Square",
+      "name": "FixedQuery.Square.guard_iff",
+      "statement": "∀ {B a b : ℕ}, 2 ≤ B → 3 ≤ a → ((∃ r, FixedQuery.Square.Guard B a b r) ↔ b = 2 * a ^ 2)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Square",
+      "name": "FixedQuery.Square.guard_unique",
+      "statement": "∀ {B a b r s : ℕ},\n  2 ≤ B → 3 ≤ a → FixedQuery.Square.Guard B a b r → FixedQuery.Square.Guard B a b s → r = s"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Table",
+      "name": "FixedQuery.Table.band_split",
+      "statement": "∀ {k : ℕ} {v : ℕ → ℕ},\n  Monotone v →\n    ∀ (x : FixedQuery.Table.Point k),\n      ∃ j I,\n        (∀ (i : Fin k), FixedQuery.Table.low I x i ≤ v ↑j) ∧\n          FixedQuery.Table.Above I (v (↑j + 1) + 1) x"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Table",
+      "name": "FixedQuery.Table.candidate_count",
+      "statement": "∀ {k : ℕ} (H : ℕ) (j : Fin (k + 1)),\n  Fintype.card (Fin k → Fin (↑j * FixedQuery.Table.width H k + 1)) ≤\n    (k * (2 * (1 + H.size + (k + 2).size)) + 1) ^ k"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Table",
+      "name": "FixedQuery.Table.certificate_bits",
+      "statement": "∀ {k r B H : ℕ},\n  2 ≤ B →\n    ∀ {A : Fin r → FixedQuery.Table.Row k} {c : FixedQuery.Table.Row r},\n      (∀ (l : Fin r), FixedQuery.Table.rowNorm (A l) (c l) ≤ H) →\n        ∀ (x : FixedQuery.Table.Point k),\n          (∀ (l : Fin r), c l + FixedQuery.Table.linear B (A l) x = 0) →\n            ∃ y,\n              (∀ (l : Fin r), c l + FixedQuery.Table.linear B (A l) y = 0) ∧\n                ∑ i, (y i).size ≤ k * (k * FixedQuery.Table.width H k).size ∧\n                  ∑ i, (FixedQuery.Table.term B (y i)).natAbs.size ≤\n                    k * (k * FixedQuery.Table.width H k + B.size * (k * FixedQuery.Table.width H k))"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Table",
+      "name": "FixedQuery.Table.common_cut",
+      "statement": "∀ {k r B H : ℕ},\n  2 ≤ B →\n    ∀ {A : Fin r → FixedQuery.Table.Row k} {c : FixedQuery.Table.Row r},\n      (∀ (l : Fin r), FixedQuery.Table.rowNorm (A l) (c l) ≤ H) →\n        ∀ (x : FixedQuery.Table.Point k),\n          ∃ j I,\n            (∀ (i : Fin k), FixedQuery.Table.low I x i ≤ ↑j * FixedQuery.Table.width H k) ∧\n              FixedQuery.Table.Above I ((↑j + 1) * FixedQuery.Table.width H k + 1) x ∧\n                ∀ (l : Fin r),\n                  (c l + FixedQuery.Table.linear B (A l) (FixedQuery.Table.low I x)).natAbs <\n                      B ^ ((↑j + 1) * FixedQuery.Table.width H k) ∧\n                    ↑B ^ ((↑j + 1) * FixedQuery.Table.width H k) ∣\n                      FixedQuery.Table.linear B (A l) (FixedQuery.Table.high I x)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Table",
+      "name": "FixedQuery.Table.decideEquations_correct",
+      "statement": "∀ {k r B : ℕ},\n  2 ≤ B →\n    ∀ (A : Fin r → FixedQuery.Table.Row k) (c : FixedQuery.Table.Row r),\n      FixedQuery.Table.decideEquations B A c = true ↔\n        ∃ x, ∀ (l : Fin r), c l + FixedQuery.Table.linear B (A l) x = 0"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Table",
+      "name": "FixedQuery.Table.dyadic_rows",
+      "statement": "∀ {k r B i : ℕ},\n  2 ≤ B →\n    ∀ (A : Fin r → FixedQuery.Table.Row k),\n      FixedQuery.Table.width (FixedQuery.Table.height A fun x => 0) 1 ≤ i →\n        ∀ (l : Fin r) (L G : Finset (Fin k)) (x : FixedQuery.Table.Point k),\n          (∀ j ∈ L, x j < 2 ^ (i + 1)) →\n            (∀ j ∈ G, 2 ^ (i + 2) ≤ x j) →\n              ∑ j ∈ G, A l j * FixedQuery.Table.term B (x j) ≠ 0 →\n                2 ^ i + ∑ j ∈ L, (A l j * FixedQuery.Table.term B (x j)).natAbs <\n                  (∑ j ∈ G, A l j * FixedQuery.Table.term B (x j)).natAbs"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Table",
+      "name": "FixedQuery.Table.dyadic_separation",
+      "statement": "∀ {ι : Type u_1} {B H i : ℕ},\n  2 ≤ B →\n    1 ≤ H →\n      FixedQuery.Table.width H 1 ≤ i →\n        ∀ (L G : Finset ι) (a : ι → ℤ) (x : ι → ℕ),\n          ∑ j ∈ L, (a j).natAbs ≤ H →\n            (∀ j ∈ L, x j < 2 ^ (i + 1)) →\n              (∀ j ∈ G, 2 ^ (i + 2) ≤ x j) →\n                ∑ j ∈ G, a j * FixedQuery.Table.term B (x j) ≠ 0 →\n                  2 ^ i + ∑ j ∈ L, (a j * FixedQuery.Table.term B (x j)).natAbs <\n                    (∑ j ∈ G, a j * FixedQuery.Table.term B (x j)).natAbs"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Table",
+      "name": "FixedQuery.Table.empty_band",
+      "statement": "∀ {k : ℕ} (v : ℕ → ℕ),\n  Monotone v → ∀ (x : Fin k → ℕ), ∃ j, ∀ (i : Fin k), x i ≤ v ↑j ∨ v (↑j + 1) < x i"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Table",
+      "name": "FixedQuery.Table.entry_count",
+      "statement": "∀ (k r q : ℕ) (γ : Type) [inst : Fintype γ],\n  Fintype.card (FixedQuery.Table.Mask k × FixedQuery.Table.Pattern k r q γ) =\n    2 ^ k * ((3 * q) ^ r * Fintype.card γ ^ k)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Table",
+      "name": "FixedQuery.Table.exactCover_iff",
+      "statement": "∀ {k r B : ℕ},\n  2 ≤ B →\n    ∀ (S : Fin r → FixedQuery.Table.Mask k),\n      FixedQuery.Table.ExactCover S ↔\n        (FixedQuery.Table.decideEquations B (FixedQuery.Table.incidence S) fun x => -↑B) = true"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Table",
+      "name": "FixedQuery.Table.exists_table",
+      "statement": "∀ {k : ℕ} {σ : Type} (summarize : FixedQuery.Table.Mask k → FixedQuery.Table.Point k → σ),\n  ∃ T, FixedQuery.Table.Valid summarize T"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Table",
+      "name": "FixedQuery.Table.finite_witness",
+      "statement": "∀ {k r B H : ℕ},\n  2 ≤ B →\n    ∀ {A : Fin r → FixedQuery.Table.Row k} {c : FixedQuery.Table.Row r},\n      (∀ (l : Fin r), FixedQuery.Table.rowNorm (A l) (c l) ≤ H) →\n        ∀ (x : FixedQuery.Table.Point k),\n          (∀ (l : Fin r), c l + FixedQuery.Table.linear B (A l) x = 0) →\n            ∃ I,\n              (∀ (i : Fin k), FixedQuery.Table.low I x i ≤ k * FixedQuery.Table.width H k) ∧\n                ∀ (l : Fin r),\n                  FixedQuery.Table.linear B (A l) (FixedQuery.Table.high I x) = 0 ∧\n                    c l + FixedQuery.Table.linear B (A l) (FixedQuery.Table.low I x) = 0"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Table",
+      "name": "FixedQuery.Table.fixed_table",
+      "statement": "∀ {k r q : ℕ} {γ : Type} [inst : Fintype γ] {B : ℕ},\n  2 ≤ B →\n    ∀ (A : Fin r → FixedQuery.Table.Row k) (hq : 0 < q) (tag : Fin k → ℕ → γ),\n      ∃ T,\n        FixedQuery.Table.Valid (FixedQuery.Table.summarize B A hq tag) T ∧\n          ∀ (c : FixedQuery.Table.Row r) (accept : FixedQuery.Table.Pattern k r q γ → Bool),\n            FixedQuery.Table.search T\n                  (fun j => j * FixedQuery.Table.width (FixedQuery.Table.height A c) k)\n                  (FixedQuery.Table.merge B A c hq tag) accept =\n                true ↔\n              ∃ x, accept (FixedQuery.Table.test B A c hq tag x) = true"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Table",
+      "name": "FixedQuery.Table.high_dvd",
+      "statement": "∀ {k : ℕ} (B : ℕ) (a : FixedQuery.Table.Row k) {I : FixedQuery.Table.Mask k} {t : ℕ}\n  {y : FixedQuery.Table.Point k},\n  FixedQuery.Table.Above I (t + 1) y →\n    ↑B ^ t ∣ FixedQuery.Table.linear B a (FixedQuery.Table.high I y)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Table",
+      "name": "FixedQuery.Table.incidence_forces",
+      "statement": "∀ {k r B : ℕ},\n  2 ≤ B →\n    ∀ {S : Fin r → FixedQuery.Table.Mask k} {x : FixedQuery.Table.Point k},\n      (∀ (l : Fin r), -↑B + FixedQuery.Table.linear B (FixedQuery.Table.incidence S l) x = 0) →\n        ∀ {l : Fin r} {i : Fin k},\n          S l i = true → FixedQuery.Table.term B (x i) = 0 ∨ FixedQuery.Table.term B (x i) = ↑B"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Table",
+      "name": "FixedQuery.Table.linear_splice",
+      "statement": "∀ {k : ℕ} (B : ℕ) (a : FixedQuery.Table.Row k) (I : FixedQuery.Table.Mask k)\n  (x y : FixedQuery.Table.Point k),\n  FixedQuery.Table.linear B a (FixedQuery.Table.splice I x y) =\n    FixedQuery.Table.linear B a (FixedQuery.Table.low I x) +\n      FixedQuery.Table.linear B a (FixedQuery.Table.high I y)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Table",
+      "name": "FixedQuery.Table.linear_split",
+      "statement": "∀ {k : ℕ} (B : ℕ) (a : FixedQuery.Table.Row k) (I : FixedQuery.Table.Mask k)\n  (x : FixedQuery.Table.Point k),\n  FixedQuery.Table.linear B a x =\n    FixedQuery.Table.linear B a (FixedQuery.Table.low I x) +\n      FixedQuery.Table.linear B a (FixedQuery.Table.high I x)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Table",
+      "name": "FixedQuery.Table.low_bits",
+      "statement": "∀ {k B H : ℕ},\n  2 ≤ B →\n    ∀ {a : FixedQuery.Table.Row k} {c : ℤ},\n      FixedQuery.Table.rowNorm a c ≤ H →\n        ∀ (j : Fin (k + 1)) {x : FixedQuery.Table.Point k},\n          (∀ (i : Fin k), x i ≤ ↑j * FixedQuery.Table.width H k) →\n            (c + FixedQuery.Table.linear B a x).natAbs.size ≤\n              B.size * ((k + 1) * FixedQuery.Table.width H k)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Table",
+      "name": "FixedQuery.Table.low_bound",
+      "statement": "∀ {k B H : ℕ},\n  2 ≤ B →\n    ∀ {a : FixedQuery.Table.Row k} {c : ℤ},\n      FixedQuery.Table.rowNorm a c ≤ H →\n        ∀ (j : Fin (k + 1)) {x : FixedQuery.Table.Point k},\n          (∀ (i : Fin k), x i ≤ ↑j * FixedQuery.Table.width H k) →\n            (c + FixedQuery.Table.linear B a x).natAbs < B ^ ((↑j + 1) * FixedQuery.Table.width H k)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Table",
+      "name": "FixedQuery.Table.merge_correct",
+      "statement": "∀ {k r q : ℕ} {γ : Type} {B H : ℕ},\n  2 ≤ B →\n    ∀ {A : Fin r → FixedQuery.Table.Row k} {c : FixedQuery.Table.Row r},\n      (∀ (l : Fin r), FixedQuery.Table.rowNorm (A l) (c l) ≤ H) →\n        ∀ (hq : 0 < q) (tag : Fin k → ℕ → γ) (j : Fin (k + 1)) (I : FixedQuery.Table.Mask k)\n          (x y : FixedQuery.Table.Point k),\n          (∀ (i : Fin k), x i ≤ ↑j * FixedQuery.Table.width H k) →\n            FixedQuery.Table.Above I ((↑j + 1) * FixedQuery.Table.width H k + 1) y →\n              FixedQuery.Table.test B A c hq tag (FixedQuery.Table.splice I x y) =\n                FixedQuery.Table.merge B A c hq tag I x (FixedQuery.Table.summarize B A hq tag I y)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Table",
+      "name": "FixedQuery.Table.not_mem_iff",
+      "statement": "∀ {B : ℕ},\n  2 ≤ B →\n    ∀ (x : ℕ),\n      (¬∃ n, x = n * B ^ n) ↔\n        0 < x ∧ x < B ∨\n          ∃ i j, 0 < i * B ^ i ∧ i * B ^ i < x ∧ x < j * B ^ j ∧ j * B ^ j ≤ 2 * B * (i * B ^ i)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Table",
+      "name": "FixedQuery.Table.observe_add",
+      "statement": "∀ {q : ℕ} (hq : 0 < q) {lo hi : ℤ},\n  (hi ≠ 0 → lo.natAbs < hi.natAbs) →\n    FixedQuery.Table.observe hq (lo + hi) =\n      FixedQuery.Table.combine hq lo (FixedQuery.Table.observe hq hi)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Table",
+      "name": "FixedQuery.Table.rowNorm_le_height",
+      "statement": "∀ {k r : ℕ} (A : Fin r → FixedQuery.Table.Row k) (c : FixedQuery.Table.Row r) (l : Fin r),\n  FixedQuery.Table.rowNorm (A l) (c l) ≤ FixedQuery.Table.height A c"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Table",
+      "name": "FixedQuery.Table.search_correct",
+      "statement": "∀ {k : ℕ} {σ τ : Type} [inst : Fintype σ]\n  {summarize : FixedQuery.Table.Mask k → FixedQuery.Table.Point k → σ}\n  {T : FixedQuery.Table.Entries k σ},\n  FixedQuery.Table.Valid summarize T →\n    ∀ {v : ℕ → ℕ},\n      Monotone v →\n        ∀ {merge : FixedQuery.Table.Mask k → FixedQuery.Table.Point k → σ → τ}\n          {test : FixedQuery.Table.Point k → τ},\n          (∀ (j : Fin (k + 1)) (I : FixedQuery.Table.Mask k) (x y : FixedQuery.Table.Point k),\n              (∀ (i : Fin k), x i ≤ v ↑j) →\n                FixedQuery.Table.Above I (v (↑j + 1) + 1) y →\n                  test (FixedQuery.Table.splice I x y) = merge I x (summarize I y)) →\n            ∀ (accept : τ → Bool),\n              FixedQuery.Table.search T v merge accept = true ↔ ∃ z, accept (test z) = true"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Table",
+      "name": "FixedQuery.Table.term_bits",
+      "statement": "∀ (B n : ℕ), (FixedQuery.Table.term B n).natAbs.size ≤ n + B.size * n"
+    },
+    {
+      "axioms": [
+        "propext"
+      ],
+      "module": "FixedQuery.Table",
+      "name": "FixedQuery.Table.term_zero",
+      "statement": "∀ (B : ℕ), FixedQuery.Table.term B 0 = 0"
+    },
+    {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Table",
+      "name": "FixedQuery.Table.value_strictMono",
+      "statement": "∀ {B : ℕ}, 2 ≤ B → StrictMono fun n => n * B ^ n"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Table",
+      "name": "FixedQuery.Table.width_bound",
+      "statement": "∀ (H k : ℕ), H * (1 + k * FixedQuery.Table.width H k) < 2 ^ FixedQuery.Table.width H k"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.TailEstimate",
+      "name": "FixedQuery.GeneralDrift.Estimate.compare",
+      "statement": "∀ {B : ℕ},\n  2 ≤ B →\n    ∀ (P Q : Polynomial ℚ),\n      0 < P.leadingCoeff →\n        ∀ {f : ℕ → ℤ},\n          (∀ (n : ℕ), ↑(f n) = Polynomial.eval (↑n) P * ↑B ^ n + Polynomial.eval (↑n) Q) →\n            ∀ (p q i j : ℕ),\n              q * B ^ j < p * B ^ i → ∃ N, ∀ (n : ℕ), N ≤ n → ↑q * f (n + j) < ↑p * f (n + i)"
+    },
+    {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.TailEstimate",
+      "name": "FixedQuery.GeneralDrift.Tail.of_eventual",
+      "statement": "∀ {f : ℕ → ℤ} (N p : ℕ),\n  (∀ (i : ℕ), N ≤ i → f i < f (i + 1)) →\n    (∀ (i : ℕ), N ≤ i → f (i + 1) < ↑p * f i) →\n      (∀ (i : ℕ), N ≤ i → ↑p * f i ≤ f (i + 2)) → Nonempty (FixedQuery.GeneralDrift.Tail f)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.TailEstimate",
+      "name": "FixedQuery.GeneralDrift.polynomial_tail",
+      "statement": "∀ {B : ℕ},\n  2 ≤ B →\n    ∀ (P Q : Polynomial ℚ),\n      0 < P.leadingCoeff →\n        ∀ {f : ℕ → ℤ},\n          (∀ (n : ℕ), ↑(f n) = Polynomial.eval (↑n) P * ↑B ^ n + Polynomial.eval (↑n) Q) →\n            Nonempty (FixedQuery.GeneralDrift.Tail f)"
+    },
+    {
+      "axioms": [],
+      "module": "FixedQuery.Three",
+      "name": "FixedQuery.Three.Code.brecOn.eq",
+      "statement": "∀ {motive : FixedQuery.Three.Code → Sort u} (t : FixedQuery.Three.Code)\n  (F_1 : (t : FixedQuery.Three.Code) → FixedQuery.Three.Code.below t → motive t),\n  FixedQuery.Three.Code.brecOn t F_1 = F_1 t (FixedQuery.Three.Code.brecOn.go t F_1).2"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Three",
+      "name": "FixedQuery.Three.sorted_correct",
+      "statement": "∀ {B d e m : ℕ} {a b c : ℤ},\n  2 ≤ B →\n    (0 ≤ FixedQuery.Three.Code.eval B m d e (FixedQuery.Three.sorted B a b c) ↔\n      0 ≤ FixedQuery.Three.row B a b c (m + d + e) (m + d) m)"
+    },
+    {
+      "axioms": [],
+      "module": "FixedQuery.ThreeFO",
+      "name": "FixedQuery.Three.Formula.brecOn.eq",
+      "statement": "∀ {E : Type} {motive : FixedQuery.Three.Formula E → Sort u} (t : FixedQuery.Three.Formula E)\n  (F_1 : (t : FixedQuery.Three.Formula E) → FixedQuery.Three.Formula.below t → motive t),\n  FixedQuery.Three.Formula.brecOn t F_1 = F_1 t (FixedQuery.Three.Formula.brecOn.go t F_1).2"
+    },
+    {
+      "axioms": [],
+      "module": "FixedQuery.ThreeFO",
+      "name": "FixedQuery.Three.Term.brecOn.eq",
+      "statement": "∀ {motive : FixedQuery.Three.Term → Sort u} (t : FixedQuery.Three.Term)\n  (F_1 : (t : FixedQuery.Three.Term) → FixedQuery.Three.Term.below t → motive t),\n  FixedQuery.Three.Term.brecOn t F_1 = F_1 t (FixedQuery.Three.Term.brecOn.go t F_1).2"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.ThreeFO",
+      "name": "FixedQuery.Three.compile_correct",
+      "statement": "∀ {B : ℕ},\n  2 ≤ B →\n    ∀ (ρ : FixedQuery.Three.Env) (p : FixedQuery.Three.Source),\n      FixedQuery.Three.baseSat B ρ (FixedQuery.Three.compile B p) ↔ FixedQuery.Three.sourceSat B ρ p"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.ThreeFO",
+      "name": "FixedQuery.Three.decision_transfer",
+      "statement": "∀ {B : ℕ},\n  2 ≤ B →\n    ∀ (decideBase : FixedQuery.Three.Base → Bool),\n      (∀ (q : FixedQuery.Three.Base),\n          decideBase q = true ↔ FixedQuery.Three.baseSat B (fun x => 0) q) →\n        ∀ (p : FixedQuery.Three.Source),\n          FixedQuery.Three.decideSource B decideBase p = true ↔\n            FixedQuery.Three.sourceSat B (fun x => 0) p"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.ThreeFO",
+      "name": "FixedQuery.Three.eliminate_correct",
+      "statement": "∀ {B : ℕ},\n  2 ≤ B →\n    ∀ (ρ : FixedQuery.Three.Env) (p : FixedQuery.Three.Triple),\n      FixedQuery.Three.baseSat B ρ (FixedQuery.Three.eliminate B p) ↔\n        FixedQuery.Three.Triple.holds B p ρ"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.ThreeFO",
+      "name": "FixedQuery.Three.sign_correct",
+      "statement": "∀ {B : ℕ},\n  2 ≤ B →\n    ∀ (ρ : FixedQuery.Three.Env) (p : FixedQuery.Three.Triple) (s : FixedQuery.Three.Sign),\n      FixedQuery.Three.baseSat B ρ (FixedQuery.Three.compile B (FixedQuery.Three.signTest p s)) ↔\n        s.matchesValue\n          (FixedQuery.Three.row B p.a p.b p.c (FixedQuery.Three.Term.val B ρ p.x)\n            (FixedQuery.Three.Term.val B ρ p.y) (FixedQuery.Three.Term.val B ρ p.z))"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Windows",
+      "name": "FixedQuery.GeneralDrift.Span.clear_denominators",
+      "statement": "∀ {f g : ℕ → ℚ},\n  FixedQuery.GeneralDrift.Span f g →\n    ∀ (u : ℕ → ℤ),\n      (∀ (n : ℕ), ↑(u n) = f n) →\n        ∃ cs m d, 0 < m ∧ ∀ (n : ℕ), ↑m * g n + ↑d = ↑(FixedQuery.GeneralDrift.window u cs n)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Windows",
+      "name": "FixedQuery.GeneralDrift.Span.congr",
+      "statement": "∀ {f g h : ℕ → ℚ},\n  FixedQuery.GeneralDrift.Span f g → (∀ (n : ℕ), g n = h n) → FixedQuery.GeneralDrift.Span f h"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Windows",
+      "name": "FixedQuery.GeneralDrift.Span.extraction",
+      "statement": "∀ {f : ℕ → ℚ} {G : ℕ → ℕ},\n  (FixedQuery.GeneralDrift.Span f fun n => ↑(G n)) →\n    ∀ (u : ℕ → ℤ),\n      (∀ (n : ℕ), ↑(u n) = f n) → ∀ (N : ℕ), Nonempty (FixedQuery.GeneralDrift.Extraction u N G)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Windows",
+      "name": "FixedQuery.GeneralDrift.Span.sub",
+      "statement": "∀ {f g h : ℕ → ℚ},\n  FixedQuery.GeneralDrift.Span f g →\n    FixedQuery.GeneralDrift.Span f h → FixedQuery.GeneralDrift.Span f fun n => g n - h n"
+    }
+  ]
+}
