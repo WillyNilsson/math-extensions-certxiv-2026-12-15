@@ -27,6 +27,10 @@
     {
       "run": "frontier/orbits/verify.py",
       "timeout_seconds": 45
+    },
+    {
+      "run": "frontier/decision/verify.py",
+      "timeout_seconds": 45
     }
   ]
 }

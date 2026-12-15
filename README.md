@@ -48,3 +48,15 @@ done
 Each folder contains the matching PDF and self-contained LaTeX source. Run pdfLaTeX three times on the corresponding TeX file to resolve references. The BibTeX metadata is provided separately for indexing. The submitted articles are offered under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 The [research repository](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions) holds the original notes and supervision history. See the [integration record](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/pull/39) and [edition dossier](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/main/research/supervision/2026-12-15-december-math).
+
+## Fixed queries and two jumps
+
+[Manuscript](frontier/decision/fixed.pdf) · [LaTeX](frontier/decision/fixed.tex) · [finite replay](frontier/decision/verify.py).
+
+The isolated replay is bundled from the [main project](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/main/research/frontier/decision). The tests cover the three-column solver, digit arithmetic, perturbations, finite block examples and comparisons on named indices. No program solves the general compiler problem or checks the infinite mathematical claims.
+
+```sh
+cd frontier/decision
+sha256sum -c SHA256SUMS
+python3 -I -S -B verify.py | diff -u expected.txt -
+```
