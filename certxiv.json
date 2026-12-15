@@ -1,47 +1,7 @@
 {
   "checks": [
     {
-      "run": "v2/serre/verify.py",
-      "timeout_seconds": 45
-    },
-    {
-      "run": "v2/powers/verify.py",
-      "timeout_seconds": 45
-    },
-    {
-      "run": "v2/clocks/verify.py",
-      "timeout_seconds": 45
-    },
-    {
-      "run": "v2/spectrum/verify.py",
-      "timeout_seconds": 45
-    },
-    {
-      "run": "frontier/universality/verify.py",
-      "timeout_seconds": 45
-    },
-    {
-      "run": "frontier/rudin/verify.py",
-      "timeout_seconds": 45
-    },
-    {
-      "run": "frontier/orbits/verify.py",
-      "timeout_seconds": 45
-    },
-    {
-      "run": "frontier/decision/verify.py",
-      "timeout_seconds": 45
-    },
-    {
-      "run": "frontier/fixed-v2/verify.py",
-      "timeout_seconds": 45
-    },
-    {
-      "run": "frontier/fixed-v3/verify.py",
-      "timeout_seconds": 45
-    },
-    {
-      "run": "frontier/fixed-v4/verify.py",
+      "run": "verify.py",
       "timeout_seconds": 45
     }
   ]

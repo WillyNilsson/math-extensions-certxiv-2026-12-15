@@ -1,0 +1,15 @@
+{"finite_cutoff_tables": 16, "mixed_queries": 560, "moving_root_tables": 8, "narrow_interval_tables": 3, "signed_triples": 263424, "special_queries": 190}
+Sparse arithmetic agrees with 3000 direct integer evaluations.
+Nine altered witnesses rejected at the intended rows.
+20 interlocked arithmetic witnesses and 156 paired inputs checked.
+Finite controls only. No universal system or infinite theorem was verified.
+{"block_comparisons": 5400, "drift_pairs": 63990, "recovered_drift_triples": 790, "simultaneous_projection": 2400, "suffix_starts": 924, "vanishing_leading_runs": 2702}
+{"boundary_pairs": 15840, "divisibility_tests": 3600, "event_tests": 7920, "product_tests": 5000}
+{"covered": 67356, "keyed_thresholds": 1280, "old_multiple": 28216, "padded_thresholds": 44244, "streams": 5460}
+Finite checks of ordered selection, ties, absence and size only.
+{"parity": 8385, "powers": 693, "prefix_errors": 45057, "simultaneous": 93312}
+Finite counts, shared residues and power gates only.
+{"reduced_tables": 720, "threshold_queries": 30096}
+Finite records only. The separate Lean project checks the abstract projection.
+{"dominated_at_origin": 2600, "identically_zero_affine_rows": 575, "transformed_signs": 183750}
+Finite sign comparisons only. No verification of the full scan or compiler.
