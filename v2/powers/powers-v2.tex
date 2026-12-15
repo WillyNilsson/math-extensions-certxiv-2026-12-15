@@ -1,0 +1,731 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[expansion=false]{microtype}
+\usepackage{lmodern,amsmath,amssymb,booktabs,xcolor}
+\usepackage[a4paper,textwidth=153mm,textheight=237mm,centering]{geometry}
+\usepackage{hyperref}
+\definecolor{ink}{RGB}{19,67,103}
+\hypersetup{colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+pdftitle={The eventual maximum of powers in arithmetic progressions},
+pdfauthor={Willy Nilsson}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem*{hypothesis}{Height hypothesis V}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\PP}{\mathbb P}
+
+\DeclareMathOperator{\rad}{rad}
+\newcommand{\steps}{\mathcal A}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\title[The eventual maximum of powers]{The eventual maximum of powers\\ in arithmetic progressions}
+\author{Willy Nilsson}
+\thanks{Willy Nilsson is an independent researcher.}
+\date{December 15, 2026}
+\subjclass[2020]{Primary 11B25, 11N64. Secondary 11G30, 11G50}
+\keywords{Arithmetic progressions, perfect powers, Rudin's conjecture, heights}
+\begin{document}
+\begin{abstract}
+Assuming the rational, empty-boundary case of Vojta's height inequality,
+we determine the largest possible number of integer $k$th powers in
+an $N$-term arithmetic progression for each fixed $k\ge2$ and all
+sufficiently large $N$. The coefficients may depend arbitrarily on $N$.
+This gives the eventual assertions of Hajdu and Tengely, with the
+signed shift interpreted as in their cubic examples. In particular,
+$24i+1$ is eventually extremal for squares and unique up to scaling at
+large jump lengths. Five square values suffice to bound the height of
+the primitive coefficients by a power of $N$. An effective form of
+the height input gives a terminating procedure to determine every
+exception to the strong and super-strong square assertions. We do not
+evaluate that procedure. For $k\ge4$ a single weak $abc$ inequality
+suffices for the eventual result. The same radical bound yields the
+exact maximum for exponents above an explicit logarithmic threshold
+in the length, in terms of its multiplier.
+\end{abstract}
+\maketitle
+\noindent\textit{Version 2} sharpens the bound for varying exponents,
+determines the maximum for large exponents at each length, specifies
+the arithmetic inputs and extends the signed-window checks.
+
+\section{The finite maximum}
+
+For integers $N\ge1$, $k\ge2$, $a>0$ and $b$, write
+\[
+ P_N(a,b)=\#\{0\le i<N:i\in\Z,\ ai+b=z^k\text{ for some }z\in\Z\}.
+\]
+Thus zero counts, and negative values are included
+when the exponent is odd. Call an index counted by $P_N(a,b)$ a hit.
+Denote the maximum by $M_k^+(N)$ when
+$b\ge0$ and by $M_k(N)$ when $b\in\Z$. The exponent is suppressed
+in $P_N$. Define $b_1=0$ and $b_A=1$ for $A>1$. Following
+Hajdu and Tengely \cite[Theorem~1, p.~967]{HT}, put
+\[
+ \steps_2=\{24\},\qquad \steps_4=\{5,80\},\qquad
+ \steps_k=\left\{
+ \prod_{\substack{p\ {\rm prime},\ p-1\mid k\\(p-1)^k>p^{k-1}}}p
+ \right\}\quad(k\ne2,4).
+\]
+The condition $(p-1)^k>p^{k-1}$ rewrites their logarithmic test
+$k<\log p/\log(p/(p-1))$. An empty product is one. In particular
+$\steps_k=\{1\}$ for odd $k$.
+
+\begin{hypothesis}
+For every smooth projective integral variety $Y/\Q$, big line bundle
+$L$ and rational $\epsilon>0$, there exist a proper closed subset
+$Z\subset Y$ and a constant $C$ such that
+\begin{equation}\label{eq:vojta}
+ h_{K_Y}(y)\le\epsilon h_L(y)+C
+ \qquad(y\in Y(\Q)\setminus Z).
+\end{equation}
+Heights are absolute logarithmic Weil heights. In the effective version
+$\mathrm V_{\rm eff}$, equations for $Z$ and an integer upper bound
+for $C$ are computable for given presentations of the heights as
+differences of projective heights of generating systems.
+\end{hypothesis}
+
+For precision, \cite[Theorem~A, p.~2]{OAI} concerns smooth proper
+integral varieties over a number field, a reduced divisor with geometric
+normal crossings (possibly empty), a big auxiliary bundle and points
+of bounded degree. Its upper bound for the log canonical height
+includes the logarithmic root discriminant of the field of the point
+and the truncated finite-place count for the divisor. Take projective
+$Y$, ground field $\Q$, degree bound one, empty divisor and just the
+archimedean place excluded. Both terms vanish. One can give the empty
+contact test by the unit equation $1=0$ on a projective model.
+The cited statement specifies generating systems for the two bundles
+in a difference presenting each height. It supplies both $Z$ and $C$
+for these presentations, with the geometric hypotheses on the input
+assumed. This algorithmic conclusion is what $\mathrm V_{\rm eff}$
+requires. It is needed only for the computability assertions here.
+
+We treat V as a hypothesis. For the qualitative results even the
+ample version suffices. Given big $L$ and ample $A$, choose $m$ with
+a nonzero section of $mL-A$. Off its zero set,
+$h_A\le m h_L+O(1)$, so apply the ample version at $\epsilon/m$.
+
+\begin{theorem}\label{th:main}
+Assume V. For each fixed $k\ge2$, at every sufficiently large $N$,
+\begin{equation}\label{eq:positive}
+ M_k^+(N)=\max_{A\in\steps_k}P_N(A,b_A).
+\end{equation}
+For even $k$, $M_k(N)=M_k^+(N)$. For odd $k$, set
+$m=\lfloor((N-1)/2)^{1/k}\rfloor$. Then
+\begin{equation}\label{eq:signed}
+ M_k(N)=P_N(1,-m^k)
+ =2m+1+\mathbf 1_{\{m^k+(m+1)^k\le N-1\}}.
+\end{equation}
+For either maximum, every maximizing pair has the form
+\begin{equation}\label{eq:winners}
+ (a,b)=u^k(A,b_A+At),\qquad
+ A\in\steps_k,\quad u\in\Z_{>0},\quad t\in\Z.
+\end{equation}
+In \eqref{eq:positive}, if $P_N(A,b_A)$ attains the maximum and
+$A(N-1)+b_A$ is a power, only $t=0$ can attain it for that $A$.
+The same uniqueness holds for the unrestricted maximum when $k$ is even.
+\end{theorem}
+
+For fixed coefficients, Hajdu and Tengely
+\cite[Theorem~1, pp.~967--968]{HT} identify the largest possible
+limit $\lim_{N\to\infty}N^{-1/k}P_N(a,b)$.
+Their Problem~1 \cite[p.~968]{HT} allows both coefficients to vary
+with $N$ and takes the better of the two indicated progressions for
+$k=4$. Problem~2 \cite[pp.~968--969]{HT} permits negative starts
+for odd $k$. Its verbal definition calls for the largest $k$th power
+at most $(N-1)/2$, whereas the displayed formula gives its root $m$.
+In the cubic example \cite[\S3, p.~979, immediately before (14)]{HT},
+the stated start for $17\le N<20$ is $-8$, as in \eqref{eq:signed}.
+It gives five cubes, compared with four for the literal shift $-2$.
+In fact the root interpretation gives a false eventual assertion.
+The interval starting at $-m$ contains at most
+$N^{1/k}+O_k(N^{1/k^2}+1)$ powers, whereas the one starting at
+$-m^k$ contains $2^{1-1/k}N^{1/k}+O_k(1)$.
+
+Hajdu and Papp \cite[Theorem~2.1]{HP} obtain
+$P_N(a,b)\le(1+\epsilon)N^{1/k}$ for $k>k_0(\epsilon)$ once
+$N>N_0(\epsilon,k,a,b)$. The exponent cutoff is independent of
+the progression. Their Theorem~2.2 counts arbitrary powers, allowing
+the exponent to vary from term to term, and gives
+$(\sqrt{8/3}+\epsilon)\sqrt N$ as an upper bound beyond a threshold
+depending on $\epsilon,a,b$. Here the length threshold in
+Theorem~\ref{th:main} depends only on the common exponent.
+
+For squares the jump lengths are
+$N=1+j(3j\pm1)/2$ for positive integers $j$, since the positive
+roots of $24i+1$ are precisely the integers coprime to six.
+Gonz\'alez-Jim\'enez and Xarles \cite{GX} proved the strong equality
+for $6\le N\le52$ and uniqueness at the specified jumps from $8$
+through $52$. Theorem~\ref{th:main} gives both conclusions for all
+sufficiently large lengths in their respective ranges. Reversing a
+progression allows a negative step if desired.
+
+\begin{theorem}\label{th:algorithm}
+Under $\mathrm V_{\rm eff}$ one can compute a sufficient threshold
+in Theorem~\ref{th:main} from $k$. There is an algorithm listing
+exactly the failure lengths for each of the following assertions.
+\begin{enumerate}
+\item $M_2(N)=P_N(24,1)$ for $N\ge6$.
+\item At the stated jumps $N\ge8$, the pair $(24,1)$ is a maximizer
+and all maximizers are its positive square multiples.
+\item For any given odd $k\ge3$, equation \eqref{eq:signed} holds
+for every $N\ge1$.
+\end{enumerate}
+\end{theorem}
+
+We give no numerical threshold and have not determined whether these
+lists are empty. The small number of hits needed by the height
+argument is essential for the decision procedure.
+
+\subsection{Comparison with bounds from the radical}
+Kravatskiy \cite[Theorem~1, p.~1]{K} considers $a+iq$ for
+$0\le i<N$, with arbitrary integral $a$ and nonzero integral $q$.
+Reversing the order if necessary gives exactly our $M_2(N)$ after
+maximizing. A coprime $abc$ bound with any one fixed exponent
+$1+\epsilon$ for $0<\epsilon<1/3$ gives $M_2(N)\ll_\epsilon\sqrt N$
+in that theorem. The conditional equality in \eqref{eq:positive}
+uses the height input for squares.
+
+Croot, Mao and Yip \cite[Theorem~2.5, p.~7, and Conjecture~6.1]{CMY}
+assume $abc$ with arbitrary positive tolerance. They maximize the
+number of $k$th powers in $a+jq$ for $1\le j\le N$, $a\ge0$,
+$q\ge1$. Thus the first term in our notation is $a+q\ge q$.
+For $k\ge4$ and large $N$ their bound is
+$N^{1/k}\exp(C_0 k\log N/\log\log N)$ with $C_0$ absolute.
+Their Lemma~6.7 bounds the primitive step using three hits.
+Section~\ref{sec:abc} combines that three-term relation with the
+primitive reduction and the exact window argument. A single exponent
+$5/4$ suffices for this application. We make no claim of priority.
+
+\section{A height bound from a few power values}
+
+For a rational projective point $x$ write $h(x)$ for the logarithm
+of the largest absolute coordinate in a primitive integral vector.
+The following argument is a specialization of the family method of
+Ascher and Javanpeykar \cite{AJ}. We keep track of the height
+presentations to obtain the effective conclusion.
+
+\begin{lemma}\label{lem:height}
+Write $a=dA$, $b=dB$ with $d=\gcd(a,b)>0$. Set
+\[
+ q=q(k)=
+ \begin{cases}
+ 5& k=2,\\
+ 4& k=3,\\
+ 3& k\ge4 .
+ \end{cases}
+\]
+Assume V. If $P_N(a,b)\ge q$, then
+\begin{equation}\label{eq:size}
+ \max(A,|B|)\le(2N)^{C_k}
+\end{equation}
+for an integer $C_k$ independent of both coefficients. Under
+$\mathrm V_{\rm eff}$ this integer is computable.
+\end{lemma}
+
+\begin{proof}
+Let $T\subset\mathbb A^q$ parametrize ordered pairwise distinct
+$t_1,\ldots,t_q$ and embed it by $[1:t_1:\cdots:t_q]$ in $\PP^q$.
+Over $T$ take the closed family $X\subset T\times\PP^{q-1}$ given by
+\begin{equation}\label{eq:curve}
+ x_i^k=t_i u+v\qquad(1\le i\le q),
+\end{equation}
+where $u,v$ are eliminated by the first two equations. The coordinate
+power map is finite and the evaluation vectors on the right parametrize
+a line. Thus every geometric fiber is a complete intersection of
+$q-2$ hypersurfaces of degree $k$. At most one $x_i$ can vanish.
+In the Jacobian with $u,v$ retained, a row dependence is supported
+on the vanishing coordinates and must annihilate the column of ones.
+The fibers are therefore smooth. Positive-dimensional projective
+complete intersections are connected, so the fibers are geometrically
+integral. By adjunction their canonical line bundle is
+$\mathcal O((q-2)k-q)$, whose exponent is at least one.
+
+We prove uniformly on $X(\Q)$ that
+\begin{equation}\label{eq:family}
+ h(x)\le c_k(1+h(t)).
+\end{equation}
+Induct on closed integral subvarieties $W\subset X$. Let $Y$ be a
+smooth projective resolution of the closure of $W$ in
+$\PP^q\times\PP^{q-1}$. Write $p$ for the morphism to the closure
+of its image in $\PP^q$ and denote by $D,H$ the pullbacks of
+the hyperplane classes of the first and second factors. The bundle
+$D+H$ is big, with generating sections the Segre products. We first
+work on a dense open where the resolution is an isomorphism.
+
+On the generic fiber of $p$, the restriction of $K_Y-H$ has a
+nonzero section. Indeed the fiber is smooth by generic smoothness,
+and $K_Y$ restricts to its canonical bundle up to a constant
+one-dimensional factor. In dimension zero the assertion is immediate.
+In dimension one the generic fiber of $W$ equals the entire curve
+\eqref{eq:curve}, since it is closed in that integral curve. Its smooth
+projective birational model is the curve itself, so adjunction applies.
+It follows by twisting the nonzero direct image by a sufficiently large
+base hyperplane power that for some $j\ge0$ there is a section
+\[
+ 0\ne s\in H^0(Y,K_Y-H+jD).
+\]
+
+Choose a sufficiently positive line bundle $R$ with both $R$ and
+$K_Y+R+jD$ globally generated. Present $K_Y$ as the difference
+$(K_Y+R+jD)-(R+jD)$. In the first generating system include every
+product of $s$, a coordinate section of $H$ and a generator of $R$.
+For the second use the products of the generators of $R$ and the
+degree-$j$ monomials in the coordinates of $D$. Away from $s=0$,
+projection onto the indicated subtuple cannot increase projective
+height. The Segre height identity therefore gives
+\[
+ h_{K_Y}(y)\ge h(x)-j h(t).
+\]
+Using \eqref{eq:vojta} with $L=D+H$ and $\epsilon=1/2$ now gives
+$h(x)\le (2j+1)h(t)+2C$ outside a proper closed subset. The complement
+of this good open in $W$ has components of smaller dimension, so
+induction proves \eqref{eq:family}. Zero-dimensional pieces may also
+be handled directly by computing their rational points.
+
+For clarity, all the auxiliary choices here can be made algorithmically.
+Irreducible decomposition, testing ideal containments and elimination
+are over $\Q$. One may find a resolution by enumerating smooth integral
+projective models with a morphism to the closure and inverse maps on
+nonempty opens. Graphs, the isomorphism identities on these opens,
+smoothness and geometric incidence conditions can be tested by
+polynomial ideal operations and the Jacobian criterion. Resolution in
+characteristic zero ensures termination. On affine charts a canonical
+frame is given by wedges of local parameters on Jacobian opens. One
+can enumerate $j$, positive embedding powers for $R$, sections and
+generators by rational formulas on finite refinements of these charts.
+Regularity there, agreement under the transition functions, coverage,
+nonvanishing of a section as a generic element and generation by a
+tuple are finite polynomial tests. Dovetailing these searches terminates
+by the existence arguments above. The presentation just constructed
+eliminates any unknown height comparison constant. With the effective
+input the exceptional set is given by equations and its image under the
+projective resolution is computed by elimination. The induction is
+finite by dimension.
+
+Finally choose $q$ distinct indices giving powers and let the $x_i$
+be integral roots. They are not all zero. Then $h(t)\le\log N$ and
+\[
+ [A:B]=[x_2^k-x_1^k:t_2x_1^k-t_1x_2^k].
+\]
+In primitive coordinates the right side has height at most
+$k h(x)+\log(2N)$. This proves \eqref{eq:size} with the asserted
+effectivity.
+\end{proof}
+
+\section{Primitive progressions and the density gap}
+
+\subsection{The cost of a common divisor}
+Let $s$ be the least positive integer for which $ds$ is a $k$th
+power. Its exponent at $p$ is the least nonnegative residue of
+$-v_p(d)$ modulo $k$. Comparing valuations shows that $ai+b$ is a
+power precisely when
+\[
+ s\mid Ai+B\quad\text{and}\quad (Ai+B)/s\text{ is an integer }k\text{th power}.
+\]
+This holds also for zero, and multiplication by a positive integer
+preserves the sign condition. A hit forces $\gcd(s,A)=1$ since
+$\gcd(A,B)=1$. All possible indices then have the form $i=r+sj$
+for a single $0\le r<s$. In these indices we test $Aj+C$, where
+$C=(Ar+B)/s$ and $\gcd(A,C)=1$.
+
+Write $\rho(A,C)$ for the number of roots of $z^k\equiv C\bmod A$,
+with $\rho(1,C)=1$, and put $F(A,C)=\rho(A,C)A^{1/k-1}$.
+For $M_k^+$ or even $k$, put $c=1$ and take nonnegative roots.
+For $M_k$ with odd $k$, put $c=2^{1-1/k}$.
+The powers in question lie in an interval of length at most $AN/s$.
+Their roots lie in an interval of length at most $c(AN/s)^{1/k}$,
+by subadditivity of the $k$th root on the positive half-line.
+For endpoints $-u\le0\le v$ use
+$u^{1/k}+v^{1/k}\le 2^{1-1/k}(u+v)^{1/k}$. Each residue class contributes
+at most the interval length divided by $A$, plus one. Thus
+\begin{equation}\label{eq:count}
+ P_N(a,b)\le c\,s^{-1/k} F(A,C) N^{1/k}+\rho(A,C).
+\end{equation}
+For fixed primitive coefficients $A,C$ the limit of
+$N^{-1/k}P_N(A,C)$ is $F(A,C)$, by the same count with a bounded
+error at each endpoint.
+
+\subsection{The primitive maximizers}
+We give a short proof of the part of \cite[Theorem~1, p.~967]{HT} that we
+need. For a unit $C$ modulo $A$, the solutions, if any, form a coset
+of the kernel of the $k$th power map. At odd prime powers the unit
+group is cyclic, and the kernel has size at most $k$. At powers of
+two the decomposition into a sign factor and a cyclic factor bounds
+it by $2k$. In particular for every rational $\delta>0$,
+\begin{equation}\label{eq:error}
+ \rho(A,C)\le R_{k,\delta}A^\delta,\qquad
+ R_{k,\delta}=2\prod_{p^\delta<k}k ,
+\end{equation}
+where the product runs over primes. This is effective.
+
+The Chinese remainder theorem makes $F$ multiplicative in the
+modulus for fixed $C$. At an odd prime power $Q=p^e$, a local factor
+at least one requires $Q^{1-1/k}\le\rho(Q,C)\le k$. For $k=2$
+this leaves only $Q=3$, giving a strict gain for $C=1\bmod 3$.
+For $k\ge3$, we have $Q^{1/k}\le k^{1/(k-1)}<2$, so the kernel
+has size greater than $Q/2$. It must be the full unit group. Hence
+$\varphi(Q)\mid k$ and $C=1\bmod Q$. If $e\ge2$ then
+\[
+ e\log p\ \ge\ k\log\frac{p}{p-1}
+ \ \ge\ p^{e-1}(p-1)\log\frac{p}{p-1}
+ \ >\ e\log p,
+\]
+a contradiction. For the strict inequality,
+$(p-1)\log(p/(p-1))\ge2\log(3/2)$ by monotonicity,
+$p/\log p$ increases for $p\ge3$, and $p^{e-1}/e$ increases
+for $e\ge2$. The minimum comparison is $6\log(3/2)>2\log3$.
+Thus $e=1$, and the criterion becomes $p-1\mid k$ and
+$(p-1)^k>p^{k-1}$, since equality is impossible.
+
+For $Q=2^e$ a local factor at least one forces $e\ge k$ by
+$\rho\le Q/2$, and $2^{k-1}\le2k$, hence $k\le4$. Odd $k$ gives
+a trivial kernel. For $k=2$ the only possibilities are $e=2,3,4$
+with kernel sizes $2,4,4$, respectively. The unique largest factor
+is at $8$, with $C=1\bmod 8$. For $k=4$ the only possibility is
+$16$, yielding factor one with $C=1\bmod16$. Multiplication proves
+\begin{equation}\label{eq:local}
+ F(A,C)\le S_k,\qquad
+ F(A,C)=S_k\ \Longleftrightarrow\
+ A\in\steps_k\text{ and }C\equiv b_A\bmod A ,
+\end{equation}
+where $S_k$ is the maximum over primitive pairs. For $k=2$ it is
+$\sqrt{8/3}$.
+
+\subsection{Uniform separation}
+Take $\delta<1-1/k$ in \eqref{eq:error}. Above a computable modulus,
+$F(A,C)\le1/2$, while $S_k\ge1$. Finitely many smaller moduli and
+their residues remain. Since $s\ge2$ also loses a factor of at least
+$2^{1/k}$ in \eqref{eq:count}, there is a computable $\eta_k>0$ with
+\[
+ s^{-1/k}F(A,C)\le S_k-\eta_k
+\]
+unless $s=1$ and equality holds in \eqref{eq:local}. One can compare
+$k$th powers of the factors as rational numbers.
+
+For progressions with at least $q(k)$ hits, take
+$\delta=1/(2k\max(1,C_k))$ in \eqref{eq:error} and apply
+Lemma~\ref{lem:height}. The error in \eqref{eq:count} is then
+$O_k(N^{1/(2k)})$ uniformly. The right sides of
+\eqref{eq:positive} and \eqref{eq:signed} each give at least
+$cS_k N^{1/k}-O_k(1)$ in the corresponding problem. Indeed each
+root class in the initial interval contributes at least its length
+divided by $A$ minus one, and the signed interval contains the roots
+$-m,\ldots,m$. These estimates have computable constants. For example
+in the first case $S_k+2\rho(A,b_A)+1$ bounds the deficit, and in
+the signed case $4$ suffices. Thus for all sufficiently large $N$,
+any pair outside \eqref{eq:winners} falls short of the optimum by
+at least $\tfrac12 c\eta_k N^{1/k}$, including pairs with fewer
+than $q(k)$ hits. Here $s=1$ means exactly that $d$ is a $k$th power.
+This proves the claimed restriction on all maximizers.
+
+\section{From the density gap to exact finite windows}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+We may divide by the common $k$th power in \eqref{eq:winners}.
+Fix $A\in\steps_k$. List all nonnegative roots with
+$z^k\equiv b_A\bmod A$ as $z_1<z_2<\cdots$. Their indices
+$I_j=(z_j^k-b_A)/A$ start at $I_1=0$. We claim that for every
+sufficiently large $J$,
+\begin{equation}\label{eq:span}
+ I_{J+h}-I_{1+h}>I_J-I_1\qquad\text{for all integers }h\ge1 .
+\end{equation}
+Indeed, writing $\rho=\rho(A,b_A)$, one has
+$z_{j+\rho}=z_j+A$. Hence there is a computable integer $D\ge0$
+with $z_{J+h}\ge z_J+z_{1+h}-D$, by reducing $J,h$ modulo $\rho$.
+Take $z_J>D$ with
+$(z_J+1)^k-z_J^k>(D+1)^k$. If $z=z_{1+h}\le D$, use
+$z_{J+h}\ge z_J+1$. Otherwise
+\[
+ z_{J+h}^k-z^k\ge (z_J+z-D)^k-z^k
+ \ge (z_J+1)^k-(D+1)^k>z_J^k,
+\]
+since the middle expression as a function of $z$ is increasing.
+This gives \eqref{eq:span}.
+
+For $b\ge0$ the translation $t$ in \eqref{eq:winners} is nonnegative.
+For even $k$, negative indices of $Ai+b_A$ give strictly negative
+values and so cannot add hits. In either case a window with $J$ hits
+has span at least $I_J$ for $J$ large enough, by
+\eqref{eq:span}. Consequently $I_J\le N-1$ and the initial window
+has at least $J$ hits. This proves \eqref{eq:positive} and the even
+case of the unrestricted assertion. If $I_J=N-1$, equality of spans
+forces the first hit to be $I_1$, and both endpoints to be hits.
+Thus $t=0$.
+
+For odd $k$ with unrestricted $b$, the remaining step is one.
+Among $L>1$ consecutive roots the power span is
+$(z+L-1)^k-z^k$. Its derivative changes sign from negative to
+positive at $-(L-1)/2$. The minimum over integer $z$ thus comes
+from balancing the two ends. For $2m+1$, $2m+2$ and $2m+3$ roots
+the respective minima are
+\[
+ 2m^k,\qquad m^k+(m+1)^k,\qquad 2(m+1)^k .
+\]
+The first fits within $N-1$ and the third does not. Starting at
+$-m^k$ attains the middle count exactly when its displayed span
+fits. This proves \eqref{eq:signed}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:algorithm}]
+The effective height bound, finite local comparisons and error bounds
+above give a computable threshold for \eqref{eq:winners}. More
+explicitly, increase $N$ until the sum of the fixed candidate deficit,
+$q(k)$ and $R_{k,\delta}(2N)^{1/(2k)}$ is less than
+$\tfrac12 c\eta_k N^{1/k}$. The comparison persists on division by
+$N^{1/k}$. For each of the finitely many steps require the initial
+window to have enough hits that \eqref{eq:span} applies from that
+count on. The inequalities defining this count are monotone and
+computable. This gives a sufficient threshold.
+
+For each smaller length it suffices to enumerate all pairs with at
+least $q(k)$ hits up to multiplication by a positive $k$th power.
+First enumerate the coprime pairs $A,B$ in \eqref{eq:size}.
+For each such pair, two distinct hits force $s$ to divide their
+index difference, hence $s\le N-1$. Enumerate these possible $s$,
+discarding those with a prime exponent at least $k$. Each remaining
+$s$ determines $d$ up to a $k$th power, with representative
+$\prod_{p\mid s}p^{(-v_p(s)\bmod k)}$, using least nonnegative
+residues. Direct integer root tests now suffice.
+
+At $N=6$ the progression $24i+1$ has four squares. A failure of
+its maximality for $N\ge6$ therefore needs at least five hits.
+At $N=8$ it already has five, so the same enumeration also detects
+any competing maximizer at the indicated jumps. For signed odd
+powers at $N=1,2$ the proposed interval attains $N$ hits. For
+$N\ge3$ it contains at least three, and a failure needs at least
+four. This proves termination and completeness in all three cases.
+\end{proof}
+
+\section{A weak radical bound and varying exponents}\label{sec:abc}
+
+Here we use the following separate hypothesis, denoted by R.
+There exists $C\ge1$ such that all coprime positive integers $u,v$
+satisfy
+\begin{equation}\label{eq:abc}
+ u+v\le C\,\rad(uv(u+v))^{5/4},
+\end{equation}
+where $\rad$ is the product of the distinct prime divisors.
+We retain R as an independent assumption. Two source statements
+give the specialization used here.
+
+In the published Lean statement file \cite{AAC}, lines 15--18 define
+the radical as a product over distinct primes and the positive
+coprime inequality with exponent $1+\epsilon$. Lines 28--30 define
+$T_0(x)=x$, $T_{j+1}(x)=2^{T_j(x)}$. Lines 40 and 46--47 specify
+the inequality for every natural $n$ with
+$\epsilon=1/(n+1)$ and multiplier $T_3(12n+90)$.
+Thus $n=3$ gives precisely \eqref{eq:abc} with $C=T_3(126)$.
+The published file specifies the target. The separate project index
+in \cite{AAC} identifies the proof target as
+\texttt{AbcInequalityRationals.Statement}.
+
+Alternatively, \cite[Corollary~1.1, p.~3]{OAI} uses a nonempty
+boundary on the projective line, with marks $0,1,\infty$.
+Take degree bound one, field $\Q$, parameter $\eta=1/4$ and
+$x=u/(u+v)$. Its height is $\log(u+v)$, the discriminant term
+vanishes, and the truncated count with no excluded primes is
+$\log\rad(uv(u+v))$. Exponentiation gives \eqref{eq:abc}.
+Only the existence of the multiplier is used below. This deduction
+uses a different specialization of the cited work from the
+empty-boundary hypothesis V.
+
+\begin{proposition}\label{prop:abc}
+Assume R. For each fixed $k\ge4$, Theorem~\ref{th:main} holds
+at that exponent. Moreover, for every $k\ge4$ and $N\ge1$ put
+\[
+ U_k(N)=(C^4 N^{27})^{1/(4k-15)} .
+\]
+Then simultaneously
+\begin{equation}\label{eq:uniform}
+ M_k^+(N)\le 1+\lfloor U_k(N)\rfloor,\qquad
+ M_k(N)\le 1+2\lfloor U_k(N)\rfloor .
+\end{equation}
+For even $k$ the first bound also holds for $M_k(N)$. Whenever
+$2^{4k-15}>C^4 N^{27}$ the exact maxima are
+\begin{equation}\label{eq:large}
+ M_k^+(N)=\min(N,2),\qquad
+ M_k(N)=
+ \begin{cases}
+  \min(N,2)& k\text{ even},\\
+  \min(N,3)& k\text{ odd}.
+ \end{cases}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Apply the common-divisor reduction of Section~3 to any progression
+with a hit. For this proof write the resulting primitive progression
+as $Aj+B'$ to distinguish its intercept from the multiplier $C$.
+The new indices have span at most $N-1$. Suppose first there are
+three nonzero hits, at $i<j<l$, with integer roots $x,y,z$ and
+$H=\max(|x|,|y|,|z|)$. Then
+\[
+ (l-j)x^k+(j-i)z^k=(l-i)y^k.
+\]
+We keep the roots unscaled. Primitivity gives
+$\gcd(x^k,z^k)\mid l-i$, since their gcd divides $A(l-i)$ and
+is coprime to $A$. If $g$ denotes the gcd of the three terms, then
+\[
+ g\mid (l-j)(j-i)\gcd(x^k,z^k)\mid (l-j)(j-i)(l-i).
+\]
+Indeed $g$ divides $(l-j)(j-i)$ times each of $x^k,z^k$.
+Thus $g\le N^3$.
+After dividing by this gcd and arranging signs, the resulting
+positive sum is coprime. Its largest term is at least $H^k/N^3$,
+and its radical is at most $N^3H^3$. By \eqref{eq:abc},
+\[
+ H^k\le C N^3(N^3H^3)^{5/4},\qquad
+ H^{4k-15}\le C^4 N^{27}.
+\]
+Each nonzero hit belongs to such a triple. Thus the absolute value
+of every root is at most $U_k(N)$. For fixed $k\ge4$ this also
+bounds $A$ by a power of $2N$ with a constant depending on $k,C$,
+by subtracting two powers and dividing by the index difference.
+Only the step bound in \eqref{eq:size} is used for
+\eqref{eq:count}. Progressions with fewer than three nonzero hits
+have at most three hits, so cannot compete for large $N$. The
+density gap and window proofs now give Theorem~\ref{th:main}.
+
+For the simultaneous bound we must also control short lists of
+hits. If zero occurs then $A=1$ by primitivity. Every value under
+consideration has absolute value at most $N-1$. Hence the roots
+have size at most $N^{1/k}\le U_k(N)$ even if there are just two
+nonzero hits. With no zero and fewer than three hits the bounds
+are automatic since $U_k(N)\ge1$. Counting distinct integer roots,
+taking nonnegative ones whenever possible, proves
+\eqref{eq:uniform}. In the range of \eqref{eq:large} the bound
+$U_k(N)<2$ applies. The progression $i$ realizes $\min(N,2)$
+hits there. For signed odd powers, $i-1$ realizes $\min(N,3)$
+using $-1,0,1$ as available. These upper and lower bounds agree.
+\end{proof}
+
+\begin{corollary}\label{cor:vary}
+Assume R. For each fixed $r\ge3$ and all sufficiently large $N$,
+there is a bound with $C_r$ independent of $N$ and the exponent,
+\[
+ \sup_{k>r}M_k(N)\le C_r N^{1/(r+1)}< M_r^+(N).
+\]
+Thus maximizing over one common exponent $k\ge r$ requires $k=r$
+under either sign convention. For $r=2$ the same conclusion
+holds assuming V as well.
+\end{corollary}
+
+\begin{proof}
+For $4k-15\ge27(r+1)$ the estimate follows uniformly from
+\eqref{eq:uniform}. The finitely many remaining $k>r$ satisfy
+$M_k(N)\ll_k N^{1/k}$ by Proposition~\ref{prop:abc} for $k\ge4$
+and by Theorem~\ref{th:main} under V for $k=3$ if needed.
+At $r$ itself we only need the elementary lower bound
+$M_r^+(N)\ge\lfloor(N-1)^{1/r}\rfloor+1$ from the progression $i$.
+This explains why the comparison at $r=3$ does not require the
+fixed-exponent theorem for cubes.
+\end{proof}
+
+One common exponent is essential. Assign distinct primes
+$q_1,\ldots,q_N\ge r$ to $1,\ldots,N$. For each prime $p\le N$
+choose by the Chinese remainder theorem a nonnegative $e_p$
+congruent to $-v_p(i)$ modulo $q_i$ for every $i$. With
+$U=\prod p^{e_p}$, all terms $Ui$ are powers with the assigned
+exponents.
+
+\section{Finite checks and scope}
+
+The accompanying \texttt{verify.py} uses only the Python standard
+library. Run \texttt{python3 -I -S -B verify.py} with Python 3.8
+or later and compare the output with \texttt{expected.txt}. The interval bound is checked
+after clearing denominators and raising to the $k$th power. Local
+densities are compared by integer cross multiplication.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lp{77mm}r@{}}
+\toprule
+Check & Ranges, inclusive & Total\\
+\midrule
+Compression & $N=48$, $2\le k\le8$, $1\le a\le80$, $|b|\le32$
+ & $36\,400$\\
+Local maxima & $2\le k\le16$, $1\le a\le512$, all residue classes
+ & $15$ exponents\\
+Strict spans & $2\le k\le16$, all $A\in\steps_k$, $64\le J\le160$,
+ $1\le h\le256$ & $397\,312$\\
+Signed thresholds & $k=3,5,7,9$, $1\le m\le32$, six spans per $m$
+ & $768$ cases\\
+Short signed windows & $k=3,5,7,9$, $1\le N\le256$ & $1\,024$ cases\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The first test found $14\,641$ hits, with $3\,015$ progressions
+having a hit and $s>1$. The density test includes nonprimitive pairs
+and checks all predicted power scalings within the search range.
+
+The signed test samples $N-1$ at $2m^k$ and $m^k+(m+1)^k$,
+one integer to either side of both thresholds, and every short length
+in the table. The $1\,792$ comparisons include repetitions.
+For every case, the indicator formula in \eqref{eq:signed}, the
+direct count from $-m^k$ with $m$ recomputed from $N$, and the
+largest count found by scanning intervals on roots from $-100$
+to $100$ agree. The counts at lengths $1,2,3$ are $1,2,3$ for all
+four exponents. A separate direct check compares the two cubic shifts
+at lengths $17,18,19$.
+
+As a check on the uniqueness condition,
+$P_{35}(24,1)=P_{35}(24,25)=9$ for squares, and $35$ is not a jump.
+The computations test finite identities and comparisons. They do
+not search unrestricted coefficients or evaluate the height input.
+
+\clearpage
+\section*{Authorship and verification}
+Willy Nilsson directed this research. ChatGPT performed the
+mathematical work, wrote the manuscript and carried out the
+computations under his direction. The deductions here have not been
+formally verified. No independent human mathematical review is claimed.
+
+\begin{thebibliography}{10}
+\bibitem{AAC}
+L.~Alp\"oge, anonymous collaborator and Claude,
+\emph{AbcInequalityRationals.lean},
+\href{https://math.mit.edu/~drew/alpoge-anon-claude/project-11/logs/AbcInequalityRationals.lean}{published statement}, December 7, 2026.
+See A.~Sutherland's
+\href{https://math.mit.edu/~drew/alpoge-anon-claude/project-11/index.html}{Project 11 index},
+entry \texttt{AbcInequalityRationalsProved}, for the separate solution module.
+
+\bibitem{AJ}
+K.~Ascher and A.~Javanpeykar,
+\emph{Bounding heights uniformly in families of hyperbolic varieties},
+\href{https://nyjm.albany.edu/j/2017/23-80.html}{New York J. Math. \textbf{23} (2017), 1791--1808}.
+
+\bibitem{CMY}
+E.~Croot, J.~Mao and C.~H.~Yip,
+\emph{Hilbert cubes in sets with arithmetic properties},
+\href{https://arxiv.org/abs/2603.14654}{arXiv:2603.14654} (2026).
+
+\bibitem{GX}
+E.~Gonz\'alez-Jim\'enez and X.~Xarles,
+\emph{On a conjecture of Rudin on squares in arithmetic progressions},
+\href{https://arxiv.org/abs/1301.5122}{LMS J. Comput. Math. \textbf{17} (2014), 58--76}.
+
+\bibitem{HP}
+L.~Hajdu and \'A.~Papp,
+\emph{Uniform bounds for the number of powers in arithmetic progressions},
+\href{https://link.springer.com/article/10.1007/s13398-022-01313-6}{Rev. R. Acad. Cienc. Exactas F\'is. Nat. Ser. A Mat. \textbf{116} (2022), Art.~169}.
+
+\bibitem{HT}
+L.~Hajdu and S.~Tengely,
+\emph{Powers in arithmetic progressions},
+\href{https://link.springer.com/article/10.1007/s11139-020-00331-5}{Ramanujan J. \textbf{55} (2021), 965--986}.
+
+\bibitem{K}
+A.~Kravatskiy,
+\emph{Rudin's conjecture on squares in arithmetic progressions from the $abc$ conjecture},
+\href{https://arxiv.org/pdf/2611.37753}{\mbox{arXiv:2611.37753}} (2026).
+
+\bibitem{OAI}
+OpenAI, \emph{Vojta's conjecture and strong Bombieri--Lang},
+December 11, 2026, Theorem~A and Corollary~1.1.
+\href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/build/main.tex}{Source at revision \texttt{0a7d702ba75d}}.
+\end{thebibliography}
+\end{document}

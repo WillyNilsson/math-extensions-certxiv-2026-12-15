@@ -1,19 +1,19 @@
 {
   "checks": [
     {
-      "run": "serre/verify.py",
+      "run": "v2/serre/verify.py",
       "timeout_seconds": 45
     },
     {
-      "run": "powers/verify.py",
+      "run": "v2/powers/verify.py",
       "timeout_seconds": 45
     },
     {
-      "run": "clocks/verify.py",
+      "run": "v2/clocks/verify.py",
       "timeout_seconds": 45
     },
     {
-      "run": "spectrum/verify.py",
+      "run": "v2/spectrum/verify.py",
       "timeout_seconds": 45
     }
   ]

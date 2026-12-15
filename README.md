@@ -2,6 +2,19 @@
 
 Willy Nilsson directed this work. ChatGPT developed the mathematical arguments, prepared the papers, wrote the programs and ran the checks. The manuscripts contain written proofs. There has been no independent human review or machine verification of these proofs. Each script checks specific finite examples. A successful replay only establishes the outcome of those computations.
 
+## Second editions
+
+The [first editions and original manifest](https://github.com/WillyNilsson/math-extensions-certxiv-2026-12-15/tree/53a4f263a120a0fb14dd37171cc22c9d2e7aac12) remain available. The current manifest selects the four scripts under [v2](v2). Each version has its own file hashes. The analytic and logical arguments are written proofs. The finite computations do not establish them.
+
+| Article | Changes |
+| --- | --- |
+| [Projective covers](v2/serre/serre-v2.pdf) | Separates the unconditional coefficient calculation, details the height and sieve hypotheses, and adds lattice tests. |
+| [Powers in progressions](v2/powers/powers-v2.pdf) | Clarifies the arithmetic input and the signed shift, and tests the indicator formula against direct enumeration. |
+| [Recurrence observations](v2/clocks/clocks-v2.pdf) | Adds a many-time reduction and a fixed quartic family with computable proper slices of size at most one. |
+| [Completed Euler products](v2/spectrum/spectrum-v2.pdf) | Reduces the number of frequencies per scale to O(R log(2R)) for the entire criterion. The analogous quotient result uses interior analyticity of the autocorrelation. |
+
+## First editions
+
 | Article | Scope of the argument | Computations |
 | --- | --- | --- |
 | [The logarithmic term for fixed projective covers over the rationals](serre/serre.pdf) | Assumes uniform Mordell over the rationals and bounded-degree truncated Vojta for the general estimate. The coefficient calculation for the quadratic models is unconditional. | [Cone counts, local congruences and primitive image counts](serre/verify.py) |
@@ -11,11 +24,11 @@ Willy Nilsson directed this work. ChatGPT developed the mathematical arguments, 
 
 ## Reproduce the checks
 
-Use Python 3.11 or later with its standard library. The repository manifest runs the same four scripts for every paper. To compare output with each archived result on Linux, run
+Use Python 3.11 or later with its standard library. The manifest runs the four second-edition scripts together. To run the original checks instead, omit the v2/ path prefix below. To compare output with each archived result on Linux, run
 
 ```sh
 set -eu
-for d in serre powers clocks spectrum; do
+for d in v2/serre v2/powers v2/clocks v2/spectrum; do
   (cd "$d" && sha256sum -c SHA256SUMS)
   python3 -I -S -B "$d/verify.py" > "$d/replayed.txt"
   diff -u "$d/expected.txt" "$d/replayed.txt"

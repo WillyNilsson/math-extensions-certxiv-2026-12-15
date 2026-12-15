@@ -1,0 +1,928 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,textwidth=6.15in,textheight=8.85in,centering,headsep=13pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,microtype,booktabs,xcolor,xurl}
+\definecolor{ink}{HTML}{174958}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\hypersetup{pdftitle={A two-window converse for completed Euler products},pdfauthor={Willy Nilsson}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\dd}{\,d}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\wt}{\omega}
+\renewcommand{\Re}{\operatorname{Re}}
+\renewcommand{\Im}{\operatorname{Im}}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{1.2em}
+\raggedbottom
+\title[A two-window converse]{A two-window converse for completed Euler products}
+\author{Willy Nilsson}
+\address{Independent researcher}
+\date{December 15, 2026}
+\subjclass[2020]{Primary 11M26, Secondary 11M41, 42A82, 30D15}
+\keywords{Explicit formula, integer multiplicities, spectral measures, Euler products}
+\thanks{Willy Nilsson, independent researcher, directed this investigation.
+ChatGPT carried out the mathematics, writing and computations. This is a research
+preprint. No independent human mathematical review is claimed.}
+\begin{document}
+\begin{abstract}
+Given a zero-free holomorphic function in a right half-plane with logarithmically
+bounded logarithmic derivative, we characterize entire continuation of order at
+most one with reflection symmetry and zeros on the central line. Two evaluations
+of an explicit-formula distribution suffice at each frequency. One detects sign.
+The other tests an integer variance inequality. For signed spectral
+measures with finite total variation against $(1+|t|)^{-1-\delta}$ for
+every $\delta>0$, we compute the limiting defects from diffuse mass
+and nonintegral atoms. The entire criterion uses $O(R\log(2R))$ frequencies
+at each integer scale $R$. For Euler products the tests involve prime powers
+up to $e^{2R}$ and the specified completion. For quotients of entire
+functions of order at most one, with a window $f$ strictly positive on
+$(-1/2,1/2)$, the exponential growth rate of the integrated negative
+part gives the rightmost divisor abscissa, truncated at zero.
+The same grid recovers this abscissa when the autocorrelation $h$
+is strictly positive and real analytic on $(0,1)$.
+\end{abstract}
+\maketitle
+
+\noindent\textit{Version 2} reduces the frequency cutoff in Section~5 to
+$C\log(2R)$ for the entire criterion and, when $h$ is positive and real
+analytic on $(0,1)$, for the quotient abscissa formula.
+
+\section{The question}
+
+A positive explicit-formula distribution can have a continuous spectral
+measure. It can also have atoms of mass $3/2$. Neither is the zero-counting
+measure of an entire function. If one starts only with local factors, what
+additional test forces an actual divisor?
+
+We give such a test using the convolution square of a single window.
+The central observation is elementary. If a point occurring $m$ times has
+weight $b$ in one measurement, it contributes $mb^2$ in the second.
+For integer $m$ the two measurements satisfy a sharp inequality even in
+the presence of other points. At a fractional atom the inequality fails
+near the center of the window. Diffuse mass leaves a different measurable
+defect in the limit.
+
+Weil's explicit formula and positivity criterion \cite{Weil} relate zeros
+of continued functions to quadratic forms. Booker \cite{Booker} recovers
+analytic structure from distributional data that include a spectral
+multiplicity function. Suzuki \cite{Suzuki} studies the Hilbert space of
+the Weil form under the Riemann hypothesis. Zhu \cite{Zhu} considers the
+infimum over functions in a fixed support interval. Our test uses a fixed
+shape at increasing scales. It does not certify positivity on an entire
+space of tests at any one scale. The underlying integer inequality is the
+variance constraint of Yamada \cite{Yamada,KLS} applied after independent
+thinning. We use its failure to recover the part of a measure that obstructs
+integer multiplicity.
+
+Two statements about Artin functions motivate the distinction between
+location and sign. OpenAI's preprint \cite[Corollary~1.2]{OpenAI}
+places the zeros of finite-order Hecke $L$-functions and the zeros and
+poles of Artin $L$-functions over number fields on $\Re s=1/2$ within
+$0<\Re s<1$. This assertion leaves open the possibility of poles on the
+line. In \cite{Alpoge}, \texttt{ArtinHolomorphy.Statement} concerns
+a finite Galois extension of number fields and a nontrivial irreducible
+finite-dimensional complex representation $\rho$ of its Galois group.
+It asserts existence of the factors
+$P_v(T)=\det(1-T\rho(\operatorname{Frob}_v)\mid V^{I_v})$
+and, for any such choice, an entire function equal to
+$\prod_v P_v((Nv)^{-s})^{-1}$ for $\Re s>1$. Here $v$ runs over finite
+places, $I_v$ denotes inertia and $Nv$ is the residue field size.
+This is the uncompleted product. An inference about a completion must
+also account for the functional equation, boundary points and trivial
+factors. Neither statement is used in our proofs. We do not derive
+a new case of the generalized Riemann hypothesis.
+
+\subsection{Data}
+We use the centered variable $z=s-1/2$. Let $F(z)$ be holomorphic and
+nonvanishing for $\Re z>a$, where $a>0$, and assume for each $b>a$ that
+\begin{equation}\label{growth}
+ K(z)=\frac{F'(z)}{F(z)},\qquad
+ |K(z)|\le C_b\log(2+|z|)\quad(\Re z\ge b).
+\end{equation}
+For $g\in C_c^\infty(\R)$ put $G(w)=\int g(x)e^{wx}\dd x$. Define
+\begin{equation}\label{W}
+ W(g)=\frac{1}{2\pi}\int_{\R}
+ \left[K(w)G(w)+\overline{K(\bar w)}G(-w)\right]\dd u,
+ \qquad w=b+iu.
+\end{equation}
+Vertical rapid decay gives independence of $b>a$ by a contour shift.
+Two integrations by parts show that $W$ is continuous in the $C^2$
+norm on each fixed compact support. Initially $W$ need not be tempered.
+
+For instance suppose that
+$K(z)=K_\infty(z)-\sum_{n\ge2} c_n n^{-1/2-z}$,
+with absolute convergence on the defining line. The series contributes
+\begin{equation}\label{prime}
+ -\sum_{n\ge2} n^{-1/2}
+ \left[c_n g(\log n)+\bar c_n g(-\log n)\right]
+\end{equation}
+to \eqref{W} by Fourier inversion. For Euler products the only indices
+are prime powers. The conductor, gamma factors and any polynomial chosen
+to clear poles are included in $K_\infty$. Standard gamma logarithmic
+derivatives meet \eqref{growth} sufficiently far to the right.
+
+Fix a nonnegative $f\in C_c^\infty(\R)$ supported in $[-1/2,1/2]$
+with integral one. Write $v^*(x)=\overline{v(-x)}$, $h=f*f^*$ and
+\[
+ B(v)=\left|\int f(x)e^{ivx}\dd x\right|^2,\qquad
+ c_j^*=\int B(v)^j\dd v\quad(j=1,2).
+\]
+Thus $0\le B\le1$, $B(0)=1$, $B$ is even and rapidly decreasing, and
+$c_1^*=2\pi h(0)$. For integers $R\ge1$ and real $t$ set
+\begin{equation}\label{windows}
+ h_{R,t}(x)=R^{-1}h(x/R)e^{-itx},\quad
+ X_R(t)=W(h_{R,t}),\quad Y_R(t)=W(h_{R,t}*h_{R,t}).
+\end{equation}
+Both are real since $W(g^*)=\overline{W(g)}$. Their support radii in
+\eqref{prime} are $R$ and $2R$. With $x^-=\max(0,-x)$ and
+$[x]_+=\max(0,x)$ put
+\begin{equation}\label{packing}
+ p(x)=\lfloor x\rfloor+\{x\}^2\quad(x\ge0),\qquad
+ J_R(t)=\big[|Y_R(t)|-p(|X_R(t)|)\big]_+ .
+\end{equation}
+Here $\{x\}$ denotes the fractional part. All integrals without limits
+are over $\R$.
+
+\subsection{Main statements}
+The reflection identity will mean
+\begin{equation}\label{reflection}
+ F(z)=\epsilon\,\overline{F(-\bar z)},\qquad |\epsilon|=1
+\end{equation}
+for one constant $\epsilon$. Every order bound below is a bound on the
+order of an entire function, allowing infinite type at order one.
+
+\begin{theorem}[Entire converse]\label{entire}
+Under \eqref{growth} the following conditions are equivalent.
+\begin{enumerate}
+\item[(i)] $F$ extends to an entire function of order at most one
+satisfying \eqref{reflection}, with every zero on $i\R$.
+\item[(ii)] At every positive integer $R$ and rational $t$,
+\[
+ X_R(t)\ge0,\qquad |Y_R(t)|\le p(X_R(t)).
+\]
+\item[(iii)] Along some sequence of integers $R\to\infty$,
+\[
+ R\int \frac{X_R(t)^-+J_R(t)}{1+t^2}\dd t\longrightarrow0.
+\]
+\end{enumerate}
+If these conditions hold, both defects vanish at every scale and frequency.
+\end{theorem}
+
+\begin{theorem}[Signed converse]\label{signed}
+Under \eqref{growth}, suppose along one sequence $R\to\infty$ that
+\begin{equation}\label{V}
+ \sup_R R\int (1+|t|)^{-1-\delta}|X_R(t)|\dd t<\infty
+ \qquad\text{for each }\delta>0.
+\end{equation}
+Then $R\int J_R(t)/(1+t^2)\dd t\to0$ along that sequence if and only
+if $F$ extends to a quotient of entire functions of order at most one,
+satisfies \eqref{reflection} and has all its zeros and poles on $i\R$.
+Every such quotient satisfying \eqref{growth} obeys \eqref{V} at all
+scales. In this case, along the full sequence,
+\[
+ \frac R{c_1^*}X_R(t)^-\dd t\ \longrightarrow\
+ \sum_{\gamma}(\ord_{i\gamma}F)^-\,\delta_\gamma
+\]
+vaguely, with the sign convention that a zero has positive order.
+\end{theorem}
+
+Theorem~\ref{rate} recovers the rightmost abscissa when there are zeros
+or poles off the line. Theorems~\ref{grid} and \ref{gridrate} give finite grids
+for the entire criterion and the quotient formula. These are criteria over unbounded
+scales.
+
+\begin{remark}[An obstruction at bounded scales]
+Fix a largest tested scale $R_0$ and choose $D>2R_0$.
+The functions $1$ and $F_D(z)=\exp(e^{-Dz})$ satisfy \eqref{growth}.
+For the latter $K_D(z)=-D e^{-Dz}$, so Fourier inversion in \eqref{W}
+gives $W_D(g)=-D(g(D)+g(-D))$. Both measurements therefore vanish
+for every $R\le R_0$ and every real frequency for both functions.
+Yet $F_D(-x)=\exp(e^{Dx})$ for $x>0$, so $F_D$ has infinite order.
+Thus even all frequencies at finitely many scales cannot certify
+Theorem~\ref{entire}(i) in the stated class.
+\end{remark}
+
+\section{The spectral measure and its defects}
+
+\begin{lemma}\label{measure}
+Either \eqref{V} or the vanishing of the negative-part integral in
+Theorem~\ref{entire}(iii) yields a unique real signed Radon measure $\mu$
+with
+\begin{equation}\label{repr}
+ W(g)=\int G(i\gamma)\dd\mu(\gamma),\qquad
+ \int(1+|\gamma|)^{-1-\delta}\dd|\mu|(\gamma)<\infty\quad(\delta>0).
+\end{equation}
+In the negative-part case $\mu$ is positive.
+\end{lemma}
+\begin{proof}
+Fourier inversion on a compact support gives
+\begin{equation}\label{invert}
+ \frac1{2\pi}\int G(it) R X_R(t)\dd t
+ = W\big(g(\cdot)h(\cdot/R)\big)\longrightarrow h(0) W(g).
+\end{equation}
+Under \eqref{V} extract a vaguely convergent subsequence of
+$R X_R(t)\dd t/c_1^*$ using locally bounded total variation.
+Lower semicontinuity of weighted total variation gives the bounds on the
+limit. By rapid decay of $G(it)$, \eqref{V} also makes the tails in
+\eqref{invert} uniformly small. This proves \eqref{repr}. Fourier
+injectivity on tempered distributions gives uniqueness.
+
+For the other hypothesis set $g=\phi*\phi^*$ with $\phi$ a smooth
+compactly supported test. Then $G(it)\ge0$ and rapid decay gives
+$W(g)\ge0$ from \eqref{invert}, without an upper bound on the positive
+part. The Bochner--Schwartz theorem gives a positive tempered measure
+in \eqref{repr}. Choose a smooth compactly supported $\phi$ whose Fourier
+transform has modulus at least one on $[-1,1]$ by scaling a function
+of nonzero integral. Test the autocorrelation of $e^{-itx}\phi(x)$.
+In \eqref{W} the rapid decay bounds translate to centers $\pm t$,
+so \eqref{growth} gives
+$\mu([t-1,t+1])\ll \log(2+|t|)$. Summation proves the required growth.
+\end{proof}
+
+For a measure as in \eqref{repr}, Fourier transformation of \eqref{windows}
+gives
+\begin{equation}\label{profiles}
+ X_R(t)=\int B(R(t-u))\dd\mu(u),\qquad
+ Y_R(t)=\int B(R(t-u))^2\dd\mu(u).
+\end{equation}
+The formulas apply even to accumulating atoms and singular diffuse parts.
+
+\begin{theorem}[Defect limits]\label{defects}
+Let $\mu=\nu+\sum_\alpha m_\alpha\delta_\alpha$ satisfy \eqref{repr},
+with $\nu$ atomless. Define for $m\ge0$
+\[
+ D(m)=\int [mB(v)^2-p(mB(v))]_+\dd v .
+\]
+Then the following convergence holds vaguely and against $(1+t^2)^{-1}$,
+\begin{align}
+ R X_R(t)^-\dd t&\longrightarrow c_1^*\mu^-,\label{neg}\\
+ R J_R(t)\dd t&\longrightarrow
+ c_2^*|\nu|+\sum_\alpha D(|m_\alpha|)\delta_\alpha.\label{def}
+\end{align}
+Here $\mu^-$ is the Jordan negative part. Moreover $D(m)=0$ exactly
+for $m\in\Z_{\ge0}$.
+\end{theorem}
+
+\begin{proof}
+For a nonnegative summable list $b_i\le1$ one has
+\begin{equation}\label{Yamada}
+ \sum_i b_i^2\le p\left(\sum_i b_i\right).
+\end{equation}
+For finite lists move mass from the smaller of two fractional entries to
+the larger until one becomes zero or one. This increases the square sum.
+Iterate, then take limits for infinite lists. Equivalently a sum of
+independent Bernoulli variables of means $b_i$ has variance at least
+$\{s\}(1-\{s\})$ for $s=\sum_i b_i$, the integer variance bound
+\cite[p.~421, eqs.~(2.7)--(2.8)]{KLS}. Use $m$ copies of $B(v)$ in \eqref{Yamada} for an
+integer $m$. For a noninteger $m$ the integrand in $D(m)$ equals
+$\{m\}(1-\{m\})>0$ at zero and is continuous.
+
+The approximate identity gives $R X_R\dd t\to c_1^*\mu$ vaguely.
+The absolute values converge to $c_1^*|\mu|$ by lower semicontinuity
+against compact nonnegative continuous tests and the matching upper bound
+from convolving $|\mu|$. This proves \eqref{neg}. The same argument
+applies to $Y_R$ with $c_2^*$.
+
+For an atomless finite measure $\nu$ use \eqref{profiles} with $\nu$
+alone. Since $p(x)\le x^2$ for $x\ge0$,
+\[
+ 0\le |Y_R|-J_R\le X_R^2,\qquad
+ R\int X_R^2\dd t\le
+ \iint (B*B)(R(u-v))\dd|\nu|(u)\dd|\nu|(v)\longrightarrow0 .
+\]
+Indeed the diagonal has product measure zero, and $B*B$ is bounded
+and vanishes at infinity. This gives the diffuse term in \eqref{def}.
+For a single atom the substitution $v=R(t-\alpha)$ gives its term.
+
+To combine finitely many atoms and a finite diffuse measure, take disjoint
+intervals of radius $R^{-1/2}$ about the atoms for large $R$. On each,
+the profiles of all other atoms have vanishing scaled integrals by the
+tail bound for $B$. The same holds for the diffuse profiles by domination
+with the convolution of $|\nu|$ and dominated convergence, since the
+center has zero diffuse mass. Outside these intervals the atomic profiles
+have vanishing scaled integrals. These replacements are legitimate since
+\[
+ \left|[|y|-p(|x|)]_+-[|y'|-p(|x'|)]_+\right|
+ \le |y-y'|+2|x-x'|
+\]
+by the piecewise derivative bound for $p$ and its continuity at integers.
+
+Finally truncate in space, then keep finitely many atoms on each compact
+interval. For $\omega_\delta(t)=(1+|t|)^{-1-\delta}$ and $j=1,2$,
+\begin{equation}\label{weighted}
+ R\int \omega_\delta(t) B(R(t-u))^j\dd t
+ \le \omega_\delta(u)\int (1+|v|)^{1+\delta} B(v)^j\dd v .
+\end{equation}
+This follows by changing variables and using
+$1+|u|\le(1+|t|)(1+R|u-t|)$. It gives uniform control of all truncation
+errors by the omitted weighted variation, and proves \eqref{V} at all
+scales. The limiting errors are controlled by $D(m)\le c_2^*m$.
+For finite compactly supported measures the preceding arguments apply
+also to bounded continuous tests by tightness of the approximate
+identities. Taking $\delta=1$ in the truncation estimate proves the
+assertion about $(1+t^2)^{-1}$.
+\end{proof}
+
+\section{Reconstruction in the plane}
+
+We prove Theorems~\ref{entire} and \ref{signed}. In either limit criterion,
+Lemma~\ref{measure} and Theorem~\ref{defects} first force $\nu=0$ and all
+$m_\gamma\in\Z$. The measure is positive in the entire case. Local finite
+variation now precludes accumulation of nonzero atoms on compact sets.
+Set $m_0=0$ if zero is absent and form the product
+\begin{equation}\label{Had}
+ P(z)=z^{m_0}\prod_{\gamma\ne0}
+ \left[\left(1-\frac{z}{i\gamma}\right)e^{z/(i\gamma)}\right]^{m_\gamma}.
+\end{equation}
+Separate positive and negative powers. Each of the two resulting entire
+functions has order at most one by \eqref{repr} and the elementary bound
+$\log|(1-v)e^v|\le C_\delta |v|^{1+\delta}$ for $0<\delta<1$.
+This bound follows by the Taylor series near zero and the triangle
+inequality elsewhere.
+
+Put $H=P'/P$. Substituting $H$ for $K$ in \eqref{W} gives exactly
+$\sum_\gamma m_\gamma G(i\gamma)$. Indeed for the summand
+$1/(w-i\gamma)$ the two integrals become the right upward and left
+downward sides of a contour enclosing $i\gamma$, by changing $w$ to
+$-w$ in the second. The regularizing constants $1/(i\gamma)$ are
+imaginary and cancel. Termwise integration is valid since for
+$\Re w\ge b>0$ and $\gamma\ne0$,
+\begin{equation}\label{polebound}
+ \left|\frac1{w-i\gamma}+\frac1{i\gamma}\right|
+ \le\frac{|w|(1+|w|/b)}{|\gamma|^2}.
+\end{equation}
+
+Thus $A=K-H$ gives the zero distribution and has at most quadratic growth
+on $\Re w\ge b>a$. Test it against
+$g(x)=\mathbf1_{x>0}x^5e^{-zx}$ for $\Re z>b$. Cutoff and mollification
+approximate this test in both norms
+$\sum_{j=0}^4\|(e^{\pm bx}g)^{(j)}\|_1$.
+These norms control the integrals by four integrations by parts.
+The transforms at $\pm w$ are $5!/(z\mp w)^6$. Closing both contours
+to the right, the first encloses $z$ clockwise and the second encloses
+no pole. The arcs vanish by the quadratic bound. Hence $-A^{(5)}(z)=0$,
+so $A$ is polynomial. Along $x\to+\infty$, $H(x)=o(x)$ by dominated
+convergence, since each regularized nonzero term divided by $x$ is
+bounded by $|m_\gamma|/|\gamma|^2$ and tends to zero. Also $K(x)=o(x)$.
+Thus $A$ is constant, and its distribution is $2\Re A$ times evaluation
+at zero. We conclude that
+\[
+ F(z)=C e^{i\eta z}P(z),\qquad C\ne0,\quad\eta\in\R
+\]
+on the original half-plane. This gives the continuation and
+\eqref{reflection}, since $\overline{P(-\bar z)}=(-1)^{m_0}P(z)$.
+
+Conversely, for either stated continuation, Hadamard factorization of
+numerator and denominator followed by cancellation gives $F=C e^{Az}P$
+with \eqref{Had}. The zero counts of the two entire functions give
+the summability in \eqref{repr} for the divisor by Jensen's formula.
+Reflection forces $\Re A=0$. The contour calculation gives
+\eqref{repr}, and Theorem~\ref{defects} proves the signed assertions.
+For an entire function use \eqref{Yamada} on the list of weights
+$B(R(t-\gamma))$, repeated with their multiplicities. This gives
+Theorem~\ref{entire}(ii) for every real $t$. Conversely the rational
+tests imply the real ones by continuity, hence (iii).
+\hfill$\square$
+
+\section{The rightmost zero or pole}
+
+For comparison let $\rho$ run over the nontrivial Riemann zeta zeros
+with multiplicity, and put $w_\rho=\rho-1/2$.
+For each fixed $a_0>0$, \cite[Theorem~8.1, eqs.~(8.1)--(8.3)]{Gaussian}
+gives
+\[
+ \limsup_{T\to\infty}
+ \frac1T\log\left(1+\left|\sum_\rho
+     \exp(a_0^2 w_\rho^2+Tw_\rho)\right|\right)
+   =\sup_\rho\Re w_\rho .
+\]
+Here we recover the abscissa for general quotients from a single signed
+part of a compactly supported test. Neither symmetry nor a spacing
+hypothesis is needed.
+
+\begin{theorem}\label{rate}
+Assume \eqref{growth}, and take $f$ positive on $(-1/2,1/2)$.
+Write $\wt(t)=(1+t^2)^{-3}$ and
+\begin{equation}\label{lambda}
+ \lambda=\limsup_{R\to\infty}
+ \frac1R\log\left(1+R\int\wt(t)X_R(t)^-\dd t\right).
+\end{equation}
+Then $F$ admits a holomorphic zero-free continuation throughout
+$\Re z>\lambda$. If $F$ is a quotient of entire functions of order
+at most one, then
+\begin{equation}\label{abscissa}
+ \lambda=\sup\big(\{0\}\cup\{\Re z:\ord_z F\ne0\}\big).
+\end{equation}
+\end{theorem}
+\begin{proof}
+First suppose the quotient is given and denote the right side of
+\eqref{abscissa} by $\theta$. For $b>\theta$, Hadamard factorization
+and cancellation give $K(w)=O_b((1+|w|)^2)$ for $\Re w\ge b$.
+Indeed a regularized term for $\rho\ne0$ is bounded as in
+\eqref{polebound}, replacing $b$ by $b-\theta$ and $|\gamma|$ by
+$|\rho|$. We can shift \eqref{W} to this line. Four integrations by
+parts on $R^{-1}h(x/R)e^{\pm bx}$ bound the two transforms there by
+$C_b e^{bR}(1+|u\mp t|)^{-4}$, respectively. Hence
+$|X_R(t)|\ll_b e^{bR}(1+|t|)^2$. Letting $b\downarrow\theta$ gives
+$\lambda\le\theta$. Under \eqref{growth} alone the same argument on
+$b>a$ gives $\lambda\le a$ and also
+\begin{equation}\label{trivial}
+ |X_R(t)|\ll_b e^{bR}\log(2+|t|).
+\end{equation}
+
+We now use only the right half-plane data. The signed integral of $X_R$
+against a suitable positive weight is bounded after scaling by $R$.
+Take $l(x)=e^x\mathbf1_{[0,1]}(x)$ and $v=l^{*3}*(l^{*3})^*$, where
+$l^{*3}$ is the third convolution power. Then
+\[
+ q(t)=\int v(x)e^{itx}\dd x
+ =\left|\frac{e^{1+it}-1}{1+it}\right|^6\asymp\wt(t).
+\]
+The compactly supported $v$ is $C^4$ by Fourier inversion. Equation
+\eqref{invert} applies with convergence in $C^2$, so
+$R\int q(t)X_R(t)\dd t=O(1)$. Since $|X|=X+2X^-$, we obtain
+\begin{equation}\label{absrate}
+ R\int \wt(t)|X_R(t)|\dd t\ll_\delta e^{(\lambda+\delta)R}
+ \qquad(\delta>0).
+\end{equation}
+
+For $\psi$ smooth with support in $[-1,1]$ and $T$ large set
+$R=\lceil(1+\delta)T\rceil$ and use
+$g(x)=\psi(x-T)/h(x/R)$ on the support of the numerator and zero
+elsewhere. The denominator is bounded away from zero there for fixed
+$\delta>0$. Six integrations by parts give
+$|G(it)|\ll_\delta \|\psi\|_{C^6}\wt(t)$. By \eqref{invert} and
+\eqref{absrate}, choosing $\delta$ sufficiently small for each
+$\sigma>\lambda$ gives
+\begin{equation}\label{translate}
+ |W(\psi(\cdot-T))|\ll_\sigma \|\psi\|_{C^6} e^{\sigma T}.
+\end{equation}
+
+Pair $W$ with $\mathbf1_{x>0}x^7 e^{-zx}$ using a smooth partition
+of unity by translates supported within distance one of the nonnegative
+integers on $[0,\infty)$. The localized $C^6$ norms are
+$O((1+T)^7e^{-T\Re z})$ on compact $z$-sets. Thus \eqref{translate}
+gives locally uniform convergence and holomorphy on $\Re z>\lambda$.
+The term at the origin is allowed by $C^2$ continuity. On $\Re z>b>a$
+the same clockwise contour computation as in Section~3 with transforms
+$7!/(z\mp w)^8$ gives $-K^{(7)}(z)$. The identification follows first
+by cutoff in the exponentially weighted derivative norms. Integrating
+on the simply connected larger half-plane and matching the initial jet
+continues $K$. Exponentiating its primitive with the correct normalization
+continues $F$ without zeros. In the quotient case this rules out every
+zero or pole strictly to the right of $\lambda$, giving equality.
+\end{proof}
+
+\section{Frequency grids of logarithmic radius}
+
+Put $\wt(t)=(1+t^2)^{-3}$ as in Section~4. Fix $b>a$, let $L=b+1$,
+and choose constants $A>L$ and $C>3A$. For any sequence $l_R\ge1$ put
+\[
+ P_R=8R l_R,\quad \Delta_R=2\pi/P_R,\quad T_R=C\log(2R),\qquad
+ S_R(U)=R\Delta_R\!\!\!\sum_{\substack{t\in\Delta_R\Z\\ |t|\le T_R}}
+ \wt(t) U(t).
+\]
+For $l_R=1$ the grid has $1+2\lfloor 4CR\log(2R)/\pi\rfloor$ points.
+This count concerns frequencies. The two measurements still use prime
+powers up to $e^{2R}$, and the theorems make no finite precision claim.
+
+\begin{theorem}[Sampling the entire criterion]\label{grid}
+Under the hypotheses of Theorem~\ref{entire}, its condition \textup{(i)}
+is equivalent to each of the following tests.
+\begin{enumerate}
+\item[(a)] Take $l_R=1$. Then $S_R(X_R^-+J_R)\to0$ as $R$ runs
+through all positive integers.
+\item[(b)] Fix any $l_R\to\infty$. Then $S_R(X_R^-+J_R)\to0$
+along some unbounded sequence of positive integers.
+\end{enumerate}
+One can replace vanishing in the limit by exact vanishing on the
+respective grids.
+\end{theorem}
+
+\begin{theorem}[Sampling the abscissa]\label{gridrate}
+Suppose \eqref{growth} holds and $F$ is a quotient of entire functions
+of order at most one. Suppose also that $h$ is positive and real analytic
+on $(0,1)$. For $l_R=1$ one has
+\begin{equation}\label{sampledrate}
+ \lambda_{\rm grid}
+ :=\limsup_{R\to\infty}R^{-1}\log\big(1+S_R(X_R^-)\big)
+ =\sup\big(\{0\}\cup\{\Re z:\ord_z F\ne0\}\big).
+\end{equation}
+\end{theorem}
+
+For example, take $f(x)$ proportional to $\exp(-1/(1-4x^2))$ for
+$|x|<1/2$ and zero elsewhere. For $0<u<1$ write
+$h(u)=\int f(x)f(x-u)\dd x$ and set $x=u-1/2+(1-u)v$,
+$0<v<1$. Near any fixed $u$ in this interval the transformed integrand
+is holomorphic in $u$ and bounded by $C_1\exp(-c/v-c/(1-v))$ with
+$c>0$. Indeed the singular parts of the two reciprocal quadratics at
+$v=0,1$ are $1/(4(1-u)v)$ and $1/(4(1-u)(1-v))$, respectively, with
+bounded remainders. This gives the required analyticity by integration.
+Positivity follows from the overlap of the two supports.
+
+\subsection{Periodization and a strip estimate}
+For smooth rapidly decreasing $g$ with all derivatives rapidly decreasing,
+write $\mathcal P_R g(x)=\sum_{n\in\Z}g(x+nP_R)$. Fourier series give
+\begin{equation}\label{sample}
+ W\big(h(\cdot/R)\mathcal P_R g\big)
+ =\frac{R\Delta_R}{2\pi}
+ \sum_{t\in\Delta_R\Z}G(it)X_R(t).
+\end{equation}
+Only the Fourier values $G(it)$ are needed here. Convergence with two
+derivatives suffices by \eqref{W}. For a smooth function $u$ define
+\[
+ \|u\|_{\beta,j}=\sum_{k=0}^j\int e^{\beta|x|}|u^{(k)}(x)|\dd x.
+\]
+We have $|W(u)|\ll_b\|u\|_{b,2}$ by two integrations by parts in
+\eqref{W}, extending by cutoff from compact supports. If a quotient is
+given and $\theta$ denotes the right side of \eqref{sampledrate}, then
+$|W(u)|\ll_\beta\|u\|_{\beta,4}$ for $\beta>\theta$, by the shifted
+contour and quadratic bound in Section~4. The extensions agree by cutoff
+where both estimates apply.
+
+The multipliers
+\[
+ m_c(t)=\exp(-c\cosh(t/A))\qquad(c>0)
+\]
+have modulus at most one on $|\Im t|\le L$, since
+$\Re\cosh((t+is)/A)=\cosh(t/A)\cos(s/A)$ for real $t,s$.
+For any fixed $c>0$ we have
+\begin{equation}\label{meshtail}
+ R\Delta_R\!\!\sum_{\substack{t\in\Delta_R\Z\\ |t|>T_R}}
+ \wt(t)m_{c/R}(t)|X_R(t)|=o(1).
+\end{equation}
+Indeed, by \eqref{trivial} the sum is
+$O_b(R e^{bR}\exp(-c(2R)^{C/A}/(2R)))$. Here the mesh-weighted sums
+of $\wt(t)\log(2+|t|)$ are uniformly bounded. This estimate also holds
+with $m_c$ in place of $\wt m_{c/R}$ by absorbing $\wt^{-1}$ into
+half the exponent.
+
+\subsection{Detecting a positive measure}
+\begin{proof}[Proof of Theorem~\ref{grid}]
+Necessity follows from Theorem~\ref{entire}. For sufficiency let
+$g=\phi*\phi^*$ with $\phi\in C_c^\infty(\R)$ and define $g_R$ by
+$G_R(it)=G(it)m_{1/R}(t)$. Then
+\begin{equation}\label{stripconv}
+ \max_{0\le j\le2}\ \sup_x e^{L|x|}|g_R^{(j)}(x)-g^{(j)}(x)|
+ \longrightarrow0 .
+\end{equation}
+Indeed shift the inverse Fourier integrals for the differences to
+$\Im t=-L$ for $x\ge0$ and to $\Im t=L$ otherwise. On these lines
+$|m_{1/R}-1|\le2$, and the remaining factors decay rapidly in
+$|\Re t|$. Dominated convergence proves \eqref{stripconv}.
+
+On $[-R,R]$ the nonzero translates in $\mathcal P_R g_R$ and their first
+two derivatives are $O(e^{-7LR})$, by summing a geometric series.
+Since $L>b$, \eqref{stripconv} and dominated convergence give
+$h(\cdot/R)\mathcal P_R g_R\to h(0)g$ in $\|\cdot\|_{b,2}$.
+In \eqref{sample} the terms beyond the grid contribute $o(1)$ by
+\eqref{meshtail}, since $0\le G(it)\ll_\phi\wt(t)$. The negative
+contribution on the grid is bounded in absolute value by a constant
+times $S_R(X_R^-)$ and tends to zero on the specified scales.
+Thus $h(0)W(\phi*\phi^*)\ge0$. The proof of Lemma~\ref{measure} gives
+a positive measure $\mu$ with \eqref{repr}.
+
+We give a direct argument for integrality to include grids whose mesh
+is comparable to the window width. Put $s_R=R\Delta_R\le\pi/4$.
+Since $f$ is supported in $[-1/2,1/2]$, one has
+$B(v)\ge\cos^2(1/2)$ for $|v|\le1$. For every fixed $u$ in a compact
+interval,
+\begin{equation}\label{gridbounds}
+ s_R\!\!\!\sum_{\substack{t\in\Delta_R\Z\\|R(t-u)|\le1}}\!\!
+ B(R(t-u))^2\ \ge c>0,\qquad
+ \sup_{R,u}s_R\!\sum_{t\in\Delta_R\Z} B(R(t-u))<\infty.
+\end{equation}
+The first bound follows by counting lattice points in an interval of
+length two in the scaled variable, and the second by rapid decay.
+
+On any bounded open interval $I$ with $\mu(\partial I)=0$, the scaled
+sums of $Y_R$ over $I$ have lower limit at
+least $c\mu(I)$ by \eqref{gridbounds} and Fatou's lemma. The corresponding
+upper limit of the sums of $X_R^2$ is at most
+$C_0\sum_{u\in\overline I}\mu(\{u\})^2$ for a constant $C_0$ independent
+of $I$. Indeed on expanding the square the kernel
+\[
+ s_R\sum_{t\in I\cap\Delta_R\Z} B(R(t-u))B(R(t-v))
+\]
+is uniformly bounded by \eqref{gridbounds} and tends to zero for
+$u\ne v$ or $u=v\notin\overline I$. For $u,v$ in a compact set apply
+dominated convergence off the diagonal. To remove the compact restriction,
+split each factor into its square root times its square root. The first
+pair is bounded by
+$C_I(1+|u|)^{-2}(1+|v|)^{-2}$ for $t\in I$, and the remaining sum
+is uniformly bounded by Cauchy--Schwarz and \eqref{gridbounds}. This
+supplies integrable domination by \eqref{repr}.
+
+Now $Y_R\le J_R+X_R^2$. The scaled sum of $J_R$ over each fixed $I$
+tends to zero since $\wt$ is bounded below there. Consequently
+$c\mu(I)\le C_0\sum_{u\in I}\mu(\{u\})^2$.
+Intervals with non-atomic endpoints give the same measure inequality
+on all Borel sets by regularity. Thus $\mu$ is purely atomic.
+
+Fix an atom of mass $m>0$ at $u$. If $s_R$ is bounded below along a
+subsequence with $R(t_R-u)\to0$ for grid points $t_R$, then by
+\eqref{profiles} both $X_R(t_R)$ and $Y_R(t_R)$ tend to $m$.
+The grid bound forces $m-p(m)=0$. In (a) such a subsequence always
+exists by recurrence of the integer multiples of $4u/\pi$ modulo one,
+including the rational case. For (b), if $m$ were nonintegral,
+$[m B(v)^2-p(m B(v))]_+$ would be bounded below by a positive constant
+on some interval $|v|\le\eta$. The other masses contribute $o(1)$
+uniformly on $|R(t-u)|\le\eta$ by dominated convergence applied to
+\eqref{profiles} with the atom removed, using rapid decay and
+\eqref{repr}. The same argument justifies the preceding pointwise limits.
+Since $s_R\to0$, the scaled count of grid points in this interval tends
+to $2\eta$, a contradiction. Both cases give integer weights. Section~3
+completes the proof.
+\end{proof}
+
+\subsection{The negative part and the divisor abscissa}
+\begin{proof}[Proof of Theorem~\ref{gridrate}]
+For $\beta>\theta$, Section~4 gives
+$|X_R(t)|\ll_\beta e^{\beta R}(1+|t|)^2$. Summing against $\wt$ on
+the mesh gives $\lambda_{\rm grid}\le\theta$. Suppose for a contradiction
+that $\lambda_{\rm grid}<\theta$, so $\theta>0$.
+Choose $\lambda_{\rm grid}/\theta<\tau<1$.
+
+First, for every fixed $c>0$ and $\delta>0$ we have
+\begin{equation}\label{signedmesh}
+ R\Delta_R\!\sum_{t\in\Delta_R\Z}m_c(t)|X_R(t)|
+ \ll_{c,\delta}e^{(\lambda_{\rm grid}+\delta)R}.
+\end{equation}
+For the signed sum without absolute values apply \eqref{sample} to
+the inverse Fourier transform of $m_c$. This function and each fixed
+derivative are $O_c(e^{-L|x|})$ by shifting to the strip edges, where
+$m_c$ still decays faster than any power. Thus the signed sum is $O_c(1)$
+by the $\|\cdot\|_{b,2}$ estimate and the periodization bound used above.
+Use $|X|=X+2X^-$, $m_c\ll_c\wt$ and \eqref{meshtail} to conclude.
+
+Let $\psi$ be the inverse Fourier transform of $m_1$. We will show that
+for some $\sigma<\theta$ one has
+\begin{equation}\label{lowergrowth}
+ |W(\psi(\cdot-T))|\ll e^{\sigma T}\qquad(T\to+\infty).
+\end{equation}
+For every sufficiently large real $T$ choose $R=\lceil T/\tau\rceil$,
+so $u=T/R\to\tau$. Fix $d>0$ such that $1/h$ is holomorphic and
+uniformly bounded on $|z-u|\le d$ for these $u$. Its Taylor coefficients
+$a_k$ at $u$ satisfy $|a_k|\le M_0 d^{-k}$. Put
+\[
+ N=\lfloor\varepsilon R\rfloor,\qquad
+ Q_R(y)=\sum_{k=0}^N a_k(y/R)^k,\qquad
+ g_T(x)=\psi(x-T) Q_R(x-T),
+\]
+where $\varepsilon>0$ will be fixed sufficiently small.
+For $|v|\le r$ with fixed $0<r<L$ and real $t$ one has
+$|m_1(t+v)|\le m_c(t)$ for $c=e^{-r/A}\cos(r/A)>0$. The Cauchy
+estimates for $m_1$ therefore give
+\[
+ |G_T(it)|\le M_0 m_c(t)\sum_{k=0}^N \frac{k!}{(d r R)^k}
+ \le 2M_0 m_c(t)
+\]
+if $\varepsilon<dr/2$. Here translation contributes only a phase and
+multiplication by $y^k$ differentiates the transform $k$ times up to a
+unit factor. From \eqref{sample} and \eqref{signedmesh} we deduce
+\begin{equation}\label{gridtranslated}
+ |W(h(\cdot/R)\mathcal P_R g_T)|
+ \ll_\delta e^{(\lambda_{\rm grid}+\delta)R}.
+\end{equation}
+
+We now estimate the error from removing the factor
+$h$. Choose also $\varepsilon/d<1/2$. For $|y|\le dR/3$, on the complex
+unit disk about $y$ the Taylor remainder for $1/h(u+y/R)$ is
+$O(2^{-N})$ by the geometric series for large $R$. Hence
+$h(u+y/R)Q_R(y)-1$ and its first four derivatives are $O(2^{-N})$
+there on the real axis. On the whole real axis we have
+\[
+ |Q_R^{(j)}(y)|\ll (N+1)\exp\big(\varepsilon(|y|+1)/d\big)
+ \qquad(0\le j\le4).
+\]
+Indeed on the same unit disk the polynomial is bounded by
+$M_0(N+1)(1+(|y|+1)/(dR))^N$, and Cauchy's estimates apply.
+All these derivatives of $\psi$ are $O(e^{-L|y|})$.
+Writing $y=x-T$, and using $e^{\beta|x|}\le e^{\beta T+\beta|y|}$,
+we obtain, uniformly for $\theta<\beta\le b$,
+\begin{align*}
+ \|h(\cdot/R)g_T-\psi(\cdot-T)\|_{\beta,4}
+ &\ll e^{\beta T}
+ \left(2^{-N}+(N+1)\int_{|y|>dR/3}e^{-|y|/2}\dd y\right)\\
+ &\ll e^{\beta T-\kappa R}
+\end{align*}
+with some $\kappa>0$. On $|x|\le R$ every nonzero translate has
+$|x+nP_R-T|\ge(8|n|-2)R$. Its contribution, summed over $n\ne0$
+in the same norm after multiplication by $h(\cdot/R)$, is
+$O(R(N+1)e^{bR-6(L-1/2)R})$. Decreasing $\kappa$ if necessary gives
+the same estimate for $\mathcal P_R g_T$.
+
+Take $\delta>0$ so that $\lambda_{\rm grid}+\delta<\tau\theta$ and
+choose $\beta$ just above $\theta$ so that $\beta-\kappa/\tau<\theta$.
+Equation \eqref{gridtranslated} and the $\|\cdot\|_{\beta,4}$ bound
+now yield \eqref{lowergrowth}, since $R=T/\tau+O(1)$.
+
+Finally, the bilateral transform of $\psi$ is
+$M(w)=\exp(-\cos(w/A))$ on $|\Re w|<L$ by analytic continuation.
+In \eqref{W} with $g(x)=\psi(x-T)$ the second term is $O(e^{-bT})$.
+The first is
+\[
+ U(T)=\frac{1}{2\pi i}\int_{\Re w=b}H(w)e^{wT}\dd w,
+ \qquad H(w)=K(w)M(w),
+\]
+with upward orientation. Increase $\sigma$ in \eqref{lowergrowth}
+if needed so that $0<\sigma<\theta$. The Laplace transform
+$\mathcal U(z)=\int_0^\infty U(T)e^{-zT}\dd T$ is holomorphic for
+$\Re z>\sigma$. For $b<\Re z<b'<L$ we have
+\[
+ \mathcal U(z)=\frac1{2\pi i}\int_{\Re w=b}\frac{H(w)}{z-w}\dd w
+ =H(z)+\frac1{2\pi i}\int_{\Re w=b'}\frac{H(w)}{z-w}\dd w .
+\]
+Fubini's theorem and the shift follow from rapid decay of $M$ uniformly
+on the strip between the two lines and \eqref{growth}. The last integral
+is holomorphic for $\Re z<b'$. Subtracting it and dividing by the
+nonvanishing $M$ extends $K$ holomorphically to $\Re z>\sigma$.
+Every uncanceled zero or pole of $F$ gives a pole of $K$. This contradicts
+the definition of $\theta$ and proves \eqref{sampledrate}.
+\end{proof}
+
+\begin{remark}[Smooth windows without interior analyticity]\label{smoothgrid}
+Under the hypotheses of Theorem~\ref{rate} for quotients, a larger grid gives a direct
+analogue. Use $l_R=1$ and replace $T_R$ by $e^{bR}$ for fixed $b>a$.
+Then \eqref{lambda} has the same value with $S_R(X_R^-)$ in place of its
+scaled integral. Indeed the omitted tails of the scaled, $\wt$-weighted
+sums of $|X_R|$ are $O_b(R^2e^{-4bR})$ by \eqref{trivial}. Apply
+\eqref{sample} to $v$ from the proof of Theorem~\ref{rate}, whose Fourier
+series converges with two derivatives. The comparison $q\asymp\wt$ gives
+the analogue of \eqref{absrate} with the full grid. Identity \eqref{sample}
+also applies to the translated test there since its support is in
+$[-R,R]$, with no period overlap. Thus the same translation bound and
+continuation follow. The contour upper bound is summable on the mesh,
+proving equality for the quotient class.
+\end{remark}
+
+\section{Examples and exact checks}
+
+\subsection{Euler data with positive continuous spectrum}
+Consider
+\[
+ F(z)=Q^{s/2}\Gamma_{\R}(s)^3\zeta(3s),\qquad
+ s=\tfrac12+z,\qquad \Gamma_{\R}(s)=\pi^{-s/2}\Gamma(s/2).
+\]
+Each local polynomial $1-T^3$ has three roots of modulus one. The
+logarithmic derivative is regular up to $\Re z=0$. Shifting both terms
+of \eqref{W} to that line gives spectral density $\Re K(it)/\pi$.
+For sufficiently large $Q>0$ the density is strictly positive.
+Indeed $\zeta'/\zeta$ is bounded at real part $3/2$, and the real part
+of the gamma logarithmic derivative on the line is continuous, bounded
+below and tends to positive infinity by Stirling's formula. Increasing
+$\log Q$ adds a constant to the density. Thus all the first measurements
+are positive, yet there is a pole at $s=1/3$. The full continuous
+measure, multiplied by $c_2^*$, remains in \eqref{def}. The choice of
+completion here is part of the example. No functional equation is assumed.
+
+\subsection{A rational check of the two measurements}
+The accompanying \texttt{verify.py} uses only the Python standard
+library. Run \texttt{python3 -I -S -B verify.py} and compare the output
+with \texttt{expected.txt}. For these explicit
+checks let $N=10$ and take $f$ to be the convolution of $N$ centered
+uniform densities of width $1/N$. This is a $C^8$ spline. Its
+autocorrelations have the $C^2$ regularity needed for these evaluations
+of \eqref{W}. The identities for $W$ and the centered values below are
+analytic inputs. The script evaluates finite sums and inequalities from
+these identities. In the signed example it also bounds the two Fourier
+integrals independently by moments.
+
+For even $k$, the convolution of $k$ such densities at zero is
+\[
+ a_k=\frac{N}{(k-1)!}
+       \sum_{j=0}^{k/2-1}(-1)^j\binom{k}{j}(k/2-j)^{k-1},
+\]
+by inclusion-exclusion on the cube, or by integrating the truncated
+powers successively. For $F=e^{z/2}$ one has $W(g)=g(0)$,
+$X_R=a_{2N}/R$ and $Y_R=a_{4N}/R$. At $R=100$ the difference
+$Y_R-p(X_R)$ lies strictly between $1/50$ and $21/1000$.
+For $F(z)=(z-i\gamma)^m$ choose any holomorphic branch on the initial
+half-plane. At $t=\gamma$ the two measurements both equal $m$.
+The table reports exact results for three values.
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Example & $m$ & $X_R^-$ & $J_R$ \\
+\midrule
+Simple pole & $-1$ & $1$ & $0$\\
+Fractional power & $3/2$ & $0$ & $1/4$\\
+Double zero & $2$ & $0$ & $0$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The signed criterion allows overlap at a fixed scale. Take
+$F(z)=z/(z-i)$, so $\mu=\delta_0-\delta_1$. With $R=1$ put
+\[
+ b=B(1)=\left(\frac{\sin(1/(2N))}{1/(2N)}\right)^{2N}.
+\]
+At $t=0$ the measurements are $(1-b,1-b^2)$ and at $t=1$ they
+are their negatives. At both frequencies
+\[
+ J_1=1-b^2-(1-b)^2=2b(1-b)>0 .
+\]
+Thus a pointwise requirement $J_R=0$ would wrongly reject a genuine
+signed integer divisor.
+
+To check the overlap without assuming that the second Fourier value
+is the square of the first, the script integrates cosine bounds against
+$h$ and $h*h$ separately. For the sum of $k$ centered uniforms the
+moments satisfy
+\[
+ M_{k,j}=\sum_{\substack{0\le r\le j\\ r\ {\rm even}}}
+ \binom jr\frac{M_{k-1,j-r}}{(r+1)(2N)^r},
+ \qquad M_{0,j}=\mathbf1_{j=0}.
+\]
+The cosine Taylor polynomials of degrees $10$ and $12$ bracket cosine
+on $[-2,2]$ by the alternating remainder. Integrating them for
+$k=2N,4N$ gives separate rational enclosures for $b$ and $b^2$.
+The script checks them against the product formula using the sine
+series through degrees $11$ and $13$. At both centers the moment
+bounds alone give $16/1000<J_1<17/1000$.
+
+Finally take $F(z)=z^2-1$. Then $W(g)=G(1)+G(-1)$. At $t=\pi/R$
+the first transform of $h_{R,t}$ is
+\[
+ -e^R\left(\frac{N}{R-i\pi}\right)^{2N}
+       (1-e^{(-R+i\pi)/N})^{2N},
+\]
+and the second is its conjugate. For $R=300$ the angle of the middle
+factor has absolute value at most $8N/R$. The last factor lies within
+$(1+2^{-30})^{20}-1$ of one. Using $\cos u\ge1-u^2/2$, $\pi<4$ and $e>8/3$ gives
+\[
+ X_R(\pi/R)^->(8/3)^R\left(\frac{N}{R+4}\right)^{2N}>10^{97}.
+\]
+The final check uses the displayed transform and verifies its rational
+error bounds. The script does not perform numerical contour integration
+or establish a limiting assertion for an arithmetic family.
+
+\begin{thebibliography}{99}
+
+\bibitem{Alpoge}
+L.~Alp\"oge, anonymous collaborator and Claude,
+\emph{ArtinHolomorphy.Statement}, project-zeros, December 2026.
+\href{https://math.mit.edu/~drew/alpoge-anon-claude/}{Source archive and index maintained by A.~Sutherland}.
+\href{https://github.com/Deicyde/alpoge-dec14/blob/e4d4ff2f8631c051f6ddfc27bb8e47996bd4ff92/Arithmetic/project-zeros/src/Statements/ArtinHolomorphy.lean#L34-L58}{Euler factors and proposition, lines 34--58 in the mirror}.
+
+\bibitem{Booker}
+A.~R.~Booker,
+\emph{L-functions as distributions},
+Math. Ann. \textbf{363} (2015), 423--454.
+\href{https://doi.org/10.1007/s00208-015-1178-z}{doi:10.1007/s00208-015-1178-z}.
+\href{https://arxiv.org/abs/1308.3067}{arXiv:1308.3067}.
+
+\bibitem{KLS}
+T.~Kuna, J.~L.~Lebowitz and E.~R.~Speer,
+\emph{Realizability of point processes},
+J. Stat. Phys. \textbf{129} (2007), 417--439.
+\href{https://doi.org/10.1007/s10955-007-9393-y}{doi:10.1007/s10955-007-9393-y}.
+\href{https://cmsr.rutgers.edu/images/people/lebowitz_joel/publications-archived/jll_pub_529.pdf#page=5}{Author copy, p.~421, eq.~(2.7)}.
+
+\bibitem{OpenAI}
+OpenAI, \emph{The extended Riemann hypothesis for Dedekind zeta functions},
+OpenAI Math Release preprint, December 11, 2026 edition.
+\href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf}{Manuscript in \texttt{openai/math}}.
+\href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/build/main.tex#L113-L122}{Corollary~1.2, source lines 113--122}
+(\texttt{r:divisors}).
+\href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/build/main.tex#L11456-L11473}{Proof, lines 11456--11473}.
+
+\bibitem{Gaussian}
+SRFP311T1 Collaboration, \emph{From perfect codes to Weil positivity:
+a hierarchy of discrete--continuous certificates}, November 2026,
+\href{https://srfp311t1.com/certificate_hierarchy}{Theorem~8.1, eqs.~(8.1)--(8.3)}.
+
+\bibitem{Suzuki}
+M.~Suzuki, \emph{On the Hilbert space derived from the Weil distribution},
+Canad. J. Math., First View (2025), 1--24.
+\href{https://doi.org/10.4153/S0008414X25101739}{doi:10.4153/S0008414X25101739}.
+
+\bibitem{Weil}
+A.~Weil, \emph{Sur les \guillemotleft{} formules explicites \guillemotright{} de la th\'eorie des nombres
+premiers}, in Festskrift till\"agnad Marcel Riesz, Medd. Lunds Univ. Mat.
+Sem., Suppl. (1952), 252--265.
+\href{https://denisevellachemla.eu/transc-Weil-1952.pdf}{Transcription}.
+
+\bibitem{Yamada}
+M.~Yamada, \emph{Geometrical study of the pair distribution function
+in the many-body problem}, Prog. Theor. Phys. \textbf{25} (1961),
+579--594. \href{https://doi.org/10.1143/PTP.25.579}{doi:10.1143/PTP.25.579}.
+
+\bibitem{Zhu}
+X.~Zhu, \emph{Weil positivity in compact windows: a finite reduction,
+certified two-sided bounds, and a Landau--Widom decay law},
+\href{https://arxiv.org/abs/2608.24827v2}{arXiv:2608.24827v2} (2026).
+\end{thebibliography}
+\end{document}

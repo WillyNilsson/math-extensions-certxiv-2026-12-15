@@ -1,0 +1,12 @@
+Primitive cone image by gcd (all, squarefree lower-bound subset): [(8, (67, 36)), (24, (783, 480)), (64, (7971, 5350)), (128, (35955, 24112))]
+Binary residue classes tested at odd prime powers: 6452
+Rank-one moduli checked: 256
+Split quadric counts by residues and direct products: [(4, 433), (12, 4593), (32, 38785), (64, 175585)]
+Two-pole rational lifts with denominator identity: 3597
+Residual rank tests, primitive Segre vectors at height 24: (150, 1489)
+Signed projective targets, branch targets, primitive source vectors: [(8, (312, 175, 898)), (24, (3016, 1439, 9186)), (48, (13324, 5695, 41906))]
+Rank 3 index histogram (index, classes): [(1, 16), (4, 32)]
+Rank 3 source, rejected, primitive, projective, branch: [(4, (368, 432, 258, 88, 47)), (8, (1376, 1836, 898, 312, 175)), (16, (6368, 8052, 4306, 1396, 639)), (24, (14160, 18032, 9186, 3016, 1439))]
+Rank 4 index histogram (index, classes): [(2, 3)]
+Rank 4 source, rejected, primitive, projective, branch: [(4, (448, 464, 320, 84, 8)), (8, (1968, 2040, 1392, 352, 8)), (16, (9024, 9512, 6160, 1552, 24)), (24, (21536, 23080, 14624, 3668, 24))]
+Full-circle midpoint grids, 32768 rays, absolute error below 1e-5: pass
