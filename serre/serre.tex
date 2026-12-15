@@ -1,0 +1,438 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[margin=28mm,headheight=14pt,headsep=13pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,mathtools,amssymb,booktabs,xcolor}
+\definecolor{ink}{RGB}{15,65,98}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\hypersetup{pdftitle={The logarithmic term for fixed projective covers over the rationals},pdfauthor={Willy Nilsson}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{hypothesis}{Input}
+\renewcommand{\thehypothesis}{\Alph{hypothesis}}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\N}{\mathrm N}
+\newcommand{\disc}{\operatorname{Disc}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\norm}[1]{\lVert #1\rVert_{\infty}}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\title[The logarithmic term for projective covers]{The logarithmic term for fixed projective covers\\ over the rationals}
+\author{Willy Nilsson}
+\address{Independent researcher}
+\date{December 15, 2026}
+\thanks{Willy Nilsson directed the research. ChatGPT carried out the mathematical work, writing and computations. This is a conditional research manuscript without independent human mathematical review or formal verification.}
+\begin{document}
+\begin{abstract}
+Let $f$ be a fixed cover of rational projective $n$-space of degree at least two, with $n\ge2$. Assume uniform Mordell over the rationals and the bounded-degree truncated Vojta inequality. We obtain a counting formula for the rational image of $f$ up to height $B$, with a term $c_f B^n\log B$ and error $O_f(B^n)$. The coefficient is positive precisely for quadratic models whose defining quadric modulo its radical is isotropic of rank three or split of rank four. We give an integral formula for this coefficient. The logarithm-free estimate for elliptic line sections uses a common set of reduction primes for a whole tuple of lifts, followed by separate arguments for varying moduli, twists and constant families. The calculation of the logarithmic term itself is unconditional.
+\end{abstract}
+\maketitle
+
+\section{The counting problem}
+
+For $x\in\PP^n(\Q)$ let $H(x)$ be the largest absolute coordinate of a primitive integral representative. For an integral variety $X$ over $\Q$ and a dominant generically finite morphism $f:X\to\PP^n$ put
+\[
+ N_f(B)=\#\{x\in f(X(\Q)):H(x)\le B\}.
+\]
+We work with one fixed morphism. The implied constants may depend on all its data.
+
+Serre's type-II thin-set question asks for an upper bound of order $B^n$ up to powers of the logarithm. Buggenhout, Cluckers, Salberger, Santens and Vermeulen \cite[Theorem 1.1 and Section 1.4]{BCSSV} obtain the polylogarithmic bound for degrees at least four and remove the logarithmic loss for degrees at least five. Their work also gives estimates for degrees two and three and treats global fields. Here we study the rational case, with a different dependence on the cover and two arithmetic hypotheses.
+
+\begin{hypothesis}[Uniform Mordell]\label{hyp:U}
+For each $g\ge2$ there is $M_g$ such that a smooth projective geometrically integral curve of genus $g$ over $\Q$ has at most $M_g$ rational points.
+\end{hypothesis}
+
+\begin{hypothesis}[Truncated Vojta]\label{hyp:V}
+Let $Y$ be smooth, projective and integral over a number field $K$, let $D$ be a reduced divisor with geometric normal crossings, and let $A$ be big. For each degree bound $r$, rational $\eps>0$ and fixed finite set $S$ of places including the archimedean places and the exclusions for a fixed integral model, there is a proper closed subset containing $D$ off which
+\begin{equation}\label{eq:vojta}
+ h_{K_Y+D}(P)
+ \le \frac{\log|\disc F|}{[F:\Q]}+
+ N_S^{(1)}(D,P)+\eps h_A(P)+O(1),
+ \qquad F=K(P),\quad [F:K]\le r.
+\end{equation}
+The count is the sum of $\log\N w/[F:\Q]$ over finite places $w$ of $F$ outside $S$ where $P$ reduces into $D$, each included once, even at a crossing. Heights in this inequality are absolute logarithmic heights.
+\end{hypothesis}
+
+Input~\ref{hyp:U} is the rational specialization of the released statement \texttt{UniformMordellCount} of Alp\"oge, an anonymous collaborator and Claude \cite{AAC}. Input~\ref{hyp:V} is the qualitative projective part of Theorem~A in \cite{OAI}. We take the mathematical statements as hypotheses. No effectivity or independent validation of those releases is assumed.
+
+\begin{theorem}\label{thm:main}
+Assume Inputs~\ref{hyp:U} and~\ref{hyp:V}. Let $n\ge2$ and let $f$ have degree $d\ge2$. There is $c_f\ge0$ such that, for $B\ge2$,
+\begin{equation}\label{eq:main}
+ N_f(B)=c_f B^n\log B+O_f(B^n).
+\end{equation}
+The coefficient is positive exactly when $f$ is birational over the target to a double cover
+\[
+ y^2=F(x_0,\dots,x_n)
+\]
+with $F$ a quadratic form over $\Q$ and the form $y^2-F(x)$, modulo its radical, either isotropic of rank three or split of rank four. Split in rank four means a sum of two hyperbolic planes. Formula~\eqref{eq:constant} gives $c_f$ in these cases.
+\end{theorem}
+
+For example, $y^2=x_0x_1$ has a positive coefficient in every dimension $n\ge2$. With $c_f=0$, the theorem allows smaller orders than $B^n$. It gives the upper bound $O_f(B^n\log(2B))$ also for any fixed finite union of such images and proper closed subsets, by subadditivity. The leading coefficients need not add for unions.
+
+We first cut the cover by lines. Genus at least two uses only Input~\ref{hyp:U}. The genus-zero argument and the quadric counts use neither input. In genus one the principal issue is the number of integral targets on each member of a family. We use Input~\ref{hyp:V} on products of points and Input~\ref{hyp:U} for a sparse set of parameters. The argument will also bound the number of elliptic slices with many hits.
+
+\section{A pencil with fixed poles}\label{sec:pencil}
+
+A proper closed subset of $\PP^n$ contributes $O_f(B^n)$ target points, by the grid bound for a nonzero homogeneous polynomial in $n+1$ coordinates. We use the elementary grid bound in any dimension, obtained by induction on the number of variables by separating the vanishing of the leading coefficient. Thus we may shrink the target to an open $U$ on which the map is finite \'etale of degree $d$. Such an open exists by generic finiteness and separability. The image of any discarded lower-dimensional part of the source can also be excluded. If the smooth integral preimage of $U$ is not geometrically integral, its geometric components are disjoint and transitively permuted, so it has no rational points.
+
+Otherwise normalize the projective target in the extension of function fields and take a smooth projective resolution $Y$ unchanged over $U$. Write $g:Y\to\PP^n$ for the resulting morphism and $L=g^*\OO(1)$. The inverse image of a general line is a smooth geometrically integral curve. Indeed, take successive general members of the base-point-free system of pullbacks of hyperplanes. At each step before the last cut the associated morphism has image of dimension at least two, so Bertini smoothness and irreducibility apply in characteristic zero. The top intersection of the restricted $L$ remains $d$. Shrink the line Grassmannian to an open over which these curves form a smooth projective family of fixed genus and degree $d$ over their lines.
+
+Take $e\in U(\Q)$ such that a nonempty open of the lines through $e$ belongs to this family. This follows by the point-line incidence correspondence and the density of rational points in projective space. After a fixed unimodular integral change sending $e$ to the last coordinate point, all representatives of interest have the form
+\[
+ (s,t)\in\Z^n\times\Z,\qquad \max(\norm{s},|t|)\le C_f B.
+\]
+We may count all such vectors for upper bounds. The direction $[s]$ determines the line and $t\mapsto[s:t]$ fixes a coordinate on it for this particular vector $s\ne0$. At infinity lie the same $d$ distinct geometric poles above $e$. A fixed nonzero polynomial exclusion in $s$ costs $O_f(B^{n-1})$ vectors $s$ and hence $O_f(B^n)$ pairs, a convention used throughout. It covers the exceptional directions and $s=0$. If the line genus is at least two, Input~\ref{hyp:U} now proves $N_f(B)\ll_f B^n$.
+
+\begin{lemma}\label{lem:shift}
+Assume Input~\ref{hyp:U}. The image of a smooth projective geometrically integral genus-one curve over $\Q$ under a degree-$d$ map to the line contains $O_d(\sqrt M)$ integers in any interval of length $M\ge1$.
+\end{lemma}
+\begin{proof}
+For a nonzero integer $h$ of modulus at most $M$ form the fiber product of the given map and its translate by $h$. Except for $O_d(1)$ differences of finite branch values, the finite branch loci are disjoint, since the total ramification is $2d$. Over $\overline\Q$ the intersection of the Galois closures is ramified at most at infinity, hence trivial by Riemann--Hurwitz. The normalized product is therefore geometrically integral. At finite values one factor is \'etale locally on the target, so the product is smooth there. Every pair of hits with difference $h$ yields a rational point on the normalization.
+
+If the original ramification sum at infinity is $a\le d-1$, the product has degree $d^2$ and finite ramification sum $2d(2d-a)$. Thus its genus $G$ satisfies $2G-2\ge 2d(d-a)>0$ and is bounded in terms of $d$ since infinity contributes at most $d^2-1$. Input~\ref{hyp:U} bounds the number of such pairs. If there are $T$ hits, each exceptional difference, including zero, accounts for at most $T$ pairs. Hence $T^2\ll_d M+T$.
+\end{proof}
+
+
+\section{Elliptic line sections}\label{sec:elliptic}
+
+Suppose the general line genus is one. Put $L_B=\log(2B)$. Choose a fixed number field $K$ over which a pole above $e$ is defined and take that pole as origin. This gives a family of pointed elliptic curves $E_s$ with function $t$. We use the word lift for a point above one of our integral targets, restricting to the original \'etale open and to rational points before changing the field.
+
+\subsection{The cost of a tuple}
+After shrinking the affine parameter space, the smooth proper family, origin and map to $\PP^1_t$ extend over
+\[
+ \operatorname{Spec}\OO_K[s_1,\ldots,s_n,1/P(s)]
+\]
+for a fixed nonzero $P\in\Z[s]$. Indeed choose a chart $s_j\ne0$, where $t=s_j x_n/x_j$ in the corresponding indexing of the first $n$ coordinates. Spread out the data and the equality sending the origin to infinity. Replace any denominator over $K$ by the product of its conjugates, clear denominators and incorporate the fixed bad primes into $P$. Every lift over integral $t$ avoids the origin on reduction outside $P(s)$, by properness and the finiteness of its reduced target.
+
+We shall use fixed pointed changes of model defined over finite extensions of $K(s)$. Each spreads over a finite \'etale parameter cover after enlarging $P$ by fixed factors. To see this, normalize in the extension and shrink for \'etaleness and for the isomorphism and its inverse to extend, removing the images of their excluded sets under the finite map. At any remaining $s$ choose a residue field $L_s$ of the specialized cover over $K$. Its degree is bounded independently of $s$ and it is unramified outside primes dividing $P(s)$ and a fixed set. All transformed points on that slice are defined over this \emph{one} field. If $F\subseteq L_s$, then
+\begin{equation}\label{eq:budget}
+ \frac{\log|\disc F|}{[F:\Q]}+\sum_{p\mid P(s)}\log p
+ \le C_f L_B.
+\end{equation}
+Indeed local discriminant exponents are bounded in bounded degree, the root discriminant cannot increase in a subfield, and $|P(s)|$ is polynomially bounded.
+
+Consider an ordered tuple of $m$ transformed points. For a boundary consisting of the coordinate origin divisors, possibly with excluded base fibers, assume the transformed family avoids those fibers over the same integral parameter cover. The discriminant and counting terms of \eqref{eq:vojta} together cost at most
+\begin{equation}\label{eq:tuple}
+ C_f L_B+O_{f,m}(1)
+\end{equation}
+with $C_f$ \emph{independent of $m$}. At a rational prime $p$, the normalized sum of log norms of places above $p$ is at most $\log p$. Each place is counted once for the union. Avoidance can be checked after passage to $L_s$. Fixed changes of integral model, including a log resolution isomorphic on the complementary open, agree on that open after exclusion of finitely many more primes depending on $m$. These affect only the additive constant.
+
+In fixed projective coordinates on $Y$, lifts have height $O_f(L_B)$ in logarithmic notation. Over each member of a finite affine cover of $U$, generators of the inverse image satisfy monic equations by finiteness, so the elementary root height bound applies. Fixed coordinate ratios then give the assertion. The same argument applies to the finite parameter cover, and the transformed points satisfy the same bound by the fixed formulas. This argument concerns only lifts of the original targets.
+
+We also use the following observation. A proper closed subset of a product of $m$ copies of a smooth plane cubic, given by equations of bounded multidegrees, cannot contain $A^m$ for a set $A$ of unbounded size. Take one equation nonzero on the product. If $|A|$ exceeds three times its largest partial degree, specializing all but one variable and applying B\'ezout gives vanishing on the entire first curve times $A^{m-1}$. Iteration contradicts the choice of equation. In a family over a curve, a fixed proper closed subset of an integral total space is proper on all but finitely many fibers when the generic fiber is integral and the family is smooth and projective. Thus a single bound suffices on the remaining fibers.
+
+\subsection{Varying moduli}
+Suppose $j(s)$ is nonconstant. Fix a sufficiently small $\gamma>0$. There are $O_f(B^{n-3/4})$ parameters with $h(j(s))<\gamma L_B$. Indeed, elements of a fixed number field of logarithmic height at most $T$ number $O_K(\exp(C_K T))$ by counting their minimal polynomials. Each fixed value of $j$ cuts out a nonzero polynomial of bounded degree. Choose $C_K\gamma<1/4$. Lemma~\ref{lem:shift} bounds the contribution of these parameters by $O_f(B^{n-1/4})$.
+
+After a fixed finite extension put the family in the Hesse pencil
+\[
+ x^3+y^3+z^3=3bxyz,\qquad O=[1:-1:0].
+\]
+The $j$-map is $27b^3(b^3+8)^3/(b^3-1)^3$ of degree twelve. One may solve for $b$ and then choose a pointed isomorphism over a finite extension. Enlarge $P$ so the map to the smooth parameter line extends on the integral cover, thereby excluding reduction into singular fibers away from $P(s)$. We have
+$h(b)\ge h(j(s))/12-O(1)$.
+
+We recall the geometry of the fiber powers used by Abramovich \cite{Abr} and Goel \cite[Lemmas 4.1--4.3]{Goel}. Let $X_m$ be the $m$-fold product of the Hesse surface over $\PP^1_b$. Write $F_0$ for the class of a base fiber and $O_i$ for the coordinate origin divisors. Use the reduced boundary $D_m$ consisting of these divisors and the four singular fibers. On a log resolution $\rho:\widetilde X_m\to X_m$ isomorphic off $D_m$, with reduced inverse image $\widetilde D_m$, one has
+\begin{equation}\label{eq:hesse}
+ K_{\widetilde X_m}+\widetilde D_m
+ \sim \rho^*\left((m+2)F_0+\sum_i O_i\right)+E,\qquad E\ge0
+\end{equation}
+with $E$ supported on the boundary. For completeness, the pencil has nine simple base points, and each singular member is a triangle of lines, at $b^3=1$ or $b=\infty$. The surface is smooth and the fiber product is a complete intersection of the $m$ equations of bidegree $(1,3)$ in the base and the respective factor, flat with integral generic fiber. Adjunction gives $K_{X_m}\sim(m-2)F_0$. At simultaneous nodes the local equations are $x_i y_i=u$ with common base parameter $u$ and additional smooth coordinates. These local complete intersections are normal by regularity in codimension one. A generator of the logarithmic canonical line is given, up to a unit, by wedging $du/u$ with $dx_i/x_i$ for the nodal factors and with the ordinary differentials in the smooth factors, using logarithmic differentials at the origin sections. This follows by the residue formula for the equations $x_i y_i=u$. Since zeros of the logarithmic coordinates lie in the boundary, on resolution this form has at most logarithmic poles. The smooth charts satisfy the same assertion, proving \eqref{eq:hesse}.
+
+Apply Input~\ref{hyp:V} with the pullback of a product embedding height as auxiliary big height. Effective divisor heights are bounded below off their supports. By \eqref{eq:tuple} and \eqref{eq:hesse}, outside a fixed proper closed subset every tuple satisfies
+\[
+ (m+2)h(b)\le C_f L_B+\eps C_{f,m} L_B+O_{f,m,\eps}(1).
+\]
+Choose $m$ first so $(m+2)\gamma/12>C_f+2$, then rational $\eps>0$ with $\eps C_{f,m}<1$. For large $B$ and $h(j(s))\ge\gamma L_B$ all tuples must lie in the exceptional locus. Its image in $X_m$ is proper by dimension and properness of the resolution. The finitely many exceptional base fibers have bounded $j$-height, already excluded. The product observation applied to the full Cartesian power of the lifted set bounds its size uniformly. This proves the required estimate for varying $j$.
+
+\subsection{A sieve estimate for varying twists}\label{sec:sieve}
+The following elementary consequence of the large sieve will keep the twist argument independent of any proposed coefficient-uniform version of Hilbert irreducibility.
+
+\begin{lemma}\label{lem:sieve}
+Let $\xi\in K(s_1,\ldots,s_n)^\times$ be fixed and not a $k$th power over $\overline K(s_1,\ldots,s_n)$ for a fixed integer $k\ge2$. For any $c\in K^\times$ with $h(c)\le C\log(2B)$ the number of $s$ in an integer box of radius $O(B)$ for which $c\xi(s)\in K^{\times k}$ is
+\[
+ O_{K,\xi,k,C}\big(B^{n-1/2}\log(2B)\big).
+\]
+\end{lemma}
+\begin{proof}
+A geometric zero or pole factor has multiplicity not divisible by $k$. Choose a variable on which this factor depends and call it $s_1$. Factor in that variable over the rational function field in the remaining variables, extending the constant field by a fixed finite extension if needed. Outside zeros of fixed leading coefficients, discriminants and pairwise resultants of the distinct factors, some zero or pole retains a multiplicity not divisible by $k$. Exceptional choices of the other variables cost $O(B^{n-1})$ points in total.
+
+Freeze the other variables. Use rational primes up to $\sqrt B$ splitting completely in a fixed Galois field containing the coefficients and the $k$th roots of unity. Discard primes dividing $k$, the fixed denominators, the nonzero specialized conditions just described, the scalar content of the specialized rational function or the numerator or denominator of $c$. The varying exclusions involve norms with total logarithmic size $O(\log(2B))$. Chebotarev's theorem leaves $\gg\sqrt B/\log(2B)$ primes even after a fixed initial interval is omitted.
+
+Choose a degree-one place above each prime. For a multiplicative character of order $k$, the complete sum on the reduction of $c\xi$ away from its zeros and poles is $O_{\xi,k}(\sqrt p)$ by the Weil bound \cite[Theorem 5.41]{LN}. For a quotient $A/D$ use $AD^{k-1}$ off its poles. The multiplicity condition ensures the polynomial is not a constant times a $k$th power. The real part is one at a nonzero $k$th power and at least minus one elsewhere. Including zeros and poles, the admissible integers occupy at most $p/2+O_{\xi,k}(\sqrt p)\le3p/4$ residue classes.
+
+For a set of $M$ integers occupying at most $3p/4$ classes the sum over classes of squared deviations from $M/p$ is at least $M^2/(3p)$ by Cauchy--Schwarz. Parseval gives at least $M^2/3$ for the sum of squared nontrivial Fourier coefficients in the unnormalized convention. The distinct fractions with these prime denominators are $1/B$-separated modulo one. The additive large sieve \cite{Kow} bounds the full sum by $O(BM)$. This gives $M\ll\sqrt B\log(2B)$ per specialization and proves the lemma.
+\end{proof}
+
+
+\subsection{Constant moduli}
+After enlarging the fixed field $K$ when needed, use a short Weierstrass equation and an isomorphism to a fixed curve $E_0/K$ of the form
+\begin{equation}\label{eq:twist}
+ (x,y)\mapsto (x',y')=(x/w^2,y/w^3),\qquad
+ w^k=\xi(s),\qquad \xi\in K(s)^\times.
+\end{equation}
+For $j=1728$ use the ratio of linear coefficients with $k=4$, and for $j=0$ the ratio of constant coefficients with $k=6$. Otherwise if the coefficient ratios are $a,b$ then $a^3=b^2$ and $\xi=b/a$ works for $k=2$. These fixed changes of model satisfy the preceding spreading conditions.
+
+Suppose first that $\xi$ is not a $k$th power over $\overline K(s)$. Let $h_O$ be one third of the logarithmic plane height on $E_0$, a height for the origin $O$ since it is a flex. Fix $\gamma>0$ small. Call a transformed point large if $h_O(P')\ge\gamma L_B$. On $E_0^m$ the canonical bundle is trivial and the sum of the coordinate origin divisors is ample with simple normal crossings. Apply Input~\ref{hyp:V} with this sum also as auxiliary divisor and $\eps=1/2$. By \eqref{eq:tuple}, off a fixed proper closed subset,
+\[
+ \tfrac12\sum_{i=1}^m h_O(P'_i)\le C_f L_B+O_{f,m}(1).
+\]
+Choose $m>2(C_f+1)/\gamma$. All tuples of large points on each slice must belong to the exceptional locus for large $B$. The product observation thus bounds the number of large points on \emph{every} slice.
+
+For the other points ignore the bounded number with $x'y'=0$ and the origin. Put $c=(y'/x')^k$. Then
+\[
+ c\in K^\times,\qquad h(c)\le3k\gamma L_B,\qquad
+ c\xi(s)=(y/x)^k\in K^{\times k}.
+\]
+For each $c$ the equation $(y'/x')^k=c$ has at most $3k$ geometric solutions on the fixed cubic, by intersecting with lines. Count pairs $(s,c)$ directly. There are $O_f(B^{1/4})$ possible values of $c$ if $\gamma$ is small enough. Lemma~\ref{lem:sieve} bounds the total number of these small points by $O_f(B^{n-1/4}\log(2B))$. In particular no per-slice bound is needed on this exceptional collection.
+
+It remains to consider $\xi$ a $k$th power over $\overline K(s)$. After adjoining finitely many constants to $K$, the isomorphism is defined over $K(s)$. All transformed points belong to $E_0(K)$ with $h_O\ll_f L_B$. For a fixed $Q\in E_0(K)\setminus\{O\}$ let $q(Q)$ be the squarefree product of rational primes below the places of good reduction where $Q$ meets the origin, excluding a fixed finite set. The one-dimensional case of Input~\ref{hyp:V} with $A=D=O$ and $\eps=1/2$ gives
+\[
+ \log q(Q)\ge\tfrac12 h_O(Q)-O_f(1).
+\]
+The normalized truncated count is at most the logarithm of the product. The finitely many exceptional points can be absorbed in the constant. If $Q$ occurs on a slice, then $q(Q)\mid P(s)$.
+
+For squarefree $q\le B$ the number of vectors with $q\mid P(s)$ is $O_f(B^n q^{-1/2})$. Indeed the number of roots modulo $p$ is at most $C p^{n-1}$ by the grid bound, enlarging $C$ for the content primes. Use the Chinese remainder theorem and $C^{\omega(q)}\ll_C q^{1/2}$, where $\omega$ counts distinct prime factors. For $q>B$ a prime divisor $p>\sqrt B$ gives at most $O_f(B^{n-1/2})$ vectors by counting residues if $p\le B$ and by applying the grid bound on a bounded partition into boxes of side at most $p$ otherwise. If every prime divisor is at most $\sqrt B$, a subproduct in $[\sqrt B,B]$ gives $O_f(B^{n-1/4})$ vectors.
+
+By Mordell--Weil and the height comparison on the fixed elliptic curve, the number of $Q$ with $h_O(Q)\le T$ is polynomially bounded in $1+T$. Thus $\sum_Q q(Q)^{-1/2}<\infty$. Summing first over $Q$ with $q(Q)\le B$ costs $O_f(B^n)$, and the remaining points cost $O_f(B^{n-1/4} L_B^{O_f(1)})$. This completes the genus-one estimate.
+
+\section{Genus zero and degree at least three}\label{sec:scroll}
+
+We show that this case reduces to counting on a variety of minimal degree. Take a smooth general flag $Y_n=Y,\ldots,Y_1$ of successive pullbacks as in Section~\ref{sec:pencil}, working over the algebraic closure, and write $L_j$ for the restriction of $L$. For $j\ge2$ the bundle $L_j$ remains big and nef. Kawamata--Viehweg vanishing and Serre duality give $H^1(Y_j,-L_j)=0$. Thus $H^1(Y_j,\OO)$ injects into $H^1(Y_{j-1},\OO)$. These groups all vanish since $Y_1$ has genus zero. The sequences
+\[
+ 0\longrightarrow\OO_{Y_j}\longrightarrow L_j
+ \longrightarrow L_{j-1}\longrightarrow0
+\]
+give $h^0(Y,L)=d+1+(n-1)=d+n$. This dimension is unchanged by field extension.
+
+The complete system maps $Y$ to a nondegenerate variety $Z\subset\PP^{d+n-1}$ of dimension $n$. We have $\deg Z\ge\operatorname{codim}Z+1=d$, while the degree of the map times $\deg Z$ is $L^n=d$. Thus $Z$ is of minimal degree and the map is birational. The original projection is linear on $Z$ with center disjoint from $Z$, since the original subsystem is base-point free. Hence each target lift gives a point of $Z$ of height $O_f(B)$ by functoriality of height for the same line bundle. Counting such points suffices.
+
+By the Del Pezzo--Bertini classification \cite{EH}, when $d\ge3$ the geometric model is a smooth rational normal scroll, including a rational normal curve, the Veronese surface, or a cone over one of these. In the cone case the vertex is the reduced singular locus, so it is defined over $\Q$. Choose a complementary rational linear space and intersect to obtain a smooth form $W$ of the base. In these coordinates the equations concern only the base coordinates, as can be checked after field extension. Put $W=Z$ in the smooth case and let $r=\dim W$. Points off the vertex project to $W(\Q)$.
+
+We justify using split coordinates when $W(\Q)$ is nonempty. A form of a rational normal curve with a rational point is split. A form of the Veronese surface is a Severi--Brauer surface, also split by a rational point. For a smooth scroll of dimension $r\ge2$ use the geometric presentation
+\[
+ \PP\Big(\bigoplus_{i=1}^r\OO(a_i)\Big)\longrightarrow\PP^1,
+ \qquad a_i\ge1,\qquad\sum_i a_i=d
+\]
+in its tautological embedding. If $r\ge3$, every linear $(r-1)$-plane maps constantly to the parameter line since projective space of dimension at least two has no nonconstant morphism to $\PP^1$. If $r=2$, a nonfiber line mapping to the parameter line with degree $e>0$ gives a quotient of $\bigoplus_i\OO(ea_i)$ onto $\OO(1)$. This requires $e=1$ and a summand of degree one. There is at most one such summand since $d\ge3$, so at most one nonfiber line. Thus the ruling is the unique moving family in both cases. Its parameter curve and incidence descend, giving a morphism to a form of $\PP^1$, split by the rational point of $W$. Push forward the hyperplane bundle along the ruling. Cohomology and base change give a rank-$r$ vector bundle whose projectivization recovers $W$ by evaluation, as this holds geometrically. Splitting of vector bundles on the projective line yields the split scroll. In all cases the embeddings use complete systems by base change. Only fixed coordinate changes are involved.
+
+Count integral vectors of norm at most $O_f(B)$, allowing all multiples. The $n-r$ vertex coordinates cost $O_f(B^{n-r})$. On a scroll, including $r=1$, choose a primitive parameter pair $(u,v)$ of height $T$. The vector consists of blocks
+\[
+ z_i(u^{a_i},u^{a_i-1}v,\ldots,v^{a_i}).
+\]
+Each monomial vector is primitive, so each $z_i$ is integral. A nonempty set $J$ of nonzero blocks contributes at most
+\[
+ O_f\left(B^{|J|}\sum_{T\ll_f B} T^{1-\sum_{i\in J}a_i}\right)
+\]
+since there are $O(T)$ pairs at height $T$. For the full set the sum converges by $d\ge3$. For a proper nonempty subset the sum is $O_f(B)$ and $|J|+1\le r$. For the Veronese surface take a primitive triple at height $T$ in $O(T^2)$ ways and an integral nonzero multiplier in $O_f(B/T^2)$ ways. Here $T\ll_f\sqrt B$, giving $O_f(B^{3/2})$ vectors, sufficient for $r=2$. Including the zero vector gives the required $O_f(B^n)$ bound.
+
+\section{The quadratic case}
+
+Suppose the degree is two and the line genus is zero. Write the extension by adjoining a square root of a rational function. Multiply its equal-degree homogeneous numerator and denominator, then remove squares, retaining the scalar. The resulting squarefree form $F$ has even degree. It is nonconstant by geometric integrality. A general line meets its reduced zero divisor transversely at smooth points. Restriction therefore gives a double cover with $\deg F$ simple branch points, since the two smooth models agree on a dense open of the line. Riemann--Hurwitz gives $\deg F=2$. Scale by a square to make $F$ integral. The projection of the quadric
+\begin{equation}\label{eq:quad}
+ y^2=F(x_0,\dots,x_n)
+\end{equation}
+is finite of degree two and agrees with the cover over a dense open. For primitive $x$ a rational square root is integral and $|y|\ll_f B$. The rank is at least three by squarefreeness.
+
+If no nonradical rational isotropic vector exists then only points in the radical contribute. Otherwise split a hyperbolic plane over $\Q$. After a fixed rational change of coordinates and clearing denominators the upper bound reduces to counting
+\[
+ uv=Q(z),\qquad z\in\Z^n,\qquad
+ |u|,|v|,\norm{z}\le X\asymp_f B,
+\]
+where $Q$ is integral diagonal of rank $r\ge1$ with its first $r$ coefficients nonzero. We count the cases $r=1$ and split $r=2$ more precisely in Section~\ref{sec:constant}.
+
+\begin{lemma}\label{lem:local}
+Suppose $r\ge3$ or $r=2$ with anisotropic binary part over $\Q$. Define
+\[
+ \rho(m)=\#\{z\bmod m: Q(z)\equiv0\bmod m\},\qquad
+ R(m)=\rho(m)/m^{n-1}.
+\]
+Then $\sum_{m\le T}R(m)\ll_Q T$.
+\end{lemma}
+\begin{proof}
+First, $R(p^h)\le h+1$ at every good odd prime, with an additional fixed local constant allowed at the finitely many other primes. Indeed freeze all but the first two variables and count $a x^2+b y^2=w$ modulo $p^h$. At good primes a split binary form becomes a product of two independent coordinates. Partition by valuation of the first factor to obtain at most $(h+1)p^h$ solutions. For a nonsplit binary form, if $w$ has valuation $2j<h$, both coordinates are divisible by $p^j$. Dividing through gives a unit norm equation with $p+1$ solutions modulo $p$, each having $p$ lifts at each next step by smoothness. Restoring the coordinates gives $(1+1/p)p^h$ possibilities. Odd valuation below $h$ is impossible, and for $w=0$ both coordinates are divisible by $p^{\lceil h/2\rceil}$.
+
+For a fixed bad prime, partition by the smaller coordinate valuation $j$. Together the terms $2j\ge h$ cost at most $p^h$. Otherwise divide by $p^{2j}$. One coordinate is a unit. Once the other is fixed the unit has at most $4p^{\max(v_p(a),v_p(b))}$ choices modulo $p^{h-2j}$ by division by the coefficient and the unit square-root bound, including at two. The unused lifts contribute $p^{2j}$. Summing gives $O_{Q,p}((h+1)p^h)$.
+
+If $r\ge3$, then $R(p)=1+O_Q(1/p)$ at good primes. After removing radical variables the zero count is $p^{r-1}$ in odd rank and differs from this by $(p-1)p^{r/2-1}$ in absolute value in even rank. Indeed insert the additive-character indicator of zero. At each nonzero frequency the product of the $r$ quadratic Gauss sums has magnitude $p^{r/2}$ and varies by the $r$th power of the quadratic character, which cancels in odd rank. Write $R=\mathbf1*b$ by Dirichlet convolution. Multiplicativity gives $b(p)=O_Q(1/p)$ and $b(p^h)=O_Q(h+1)$ at higher powers. Thus $\sum_m|b(m)|/m$ converges by the Euler product, proving the assertion by summation.
+
+For anisotropic $r=2$, use the quadratic splitting field $L'$ of the binary form. At a good prime $R(p)$ is $2-1/p$ or $1/p$ according as the prime is split or inert. Let $a(m)$ count ideals of $L'$ of norm $m$. Its local generating series has inverse $(1-t)^2$, $1-t^2$ or $1-t$ in the split, inert or ramified case. Writing $R=a*b$ gives the same absolute convergence for $b$ since $a(p)$ is two or zero at good primes. Now $\sum_{m\le T}a(m)\ll_{L'} T$ by ideal counting, or by summing $a=\mathbf1*\chi_{L'}$ with the bounded partial sums of the nonprincipal quadratic character. This proves the lemma.
+\end{proof}
+
+The contribution of $u=0$ is $O_Q(X^n)$ by the grid bound. For $|u|=m\ge1$ a residue vector counted by $\rho(m)$ gives $O((X/m)^{n-1})$ choices for the last $n-1$ coordinates. For the first coordinate $|Q(z)|\le mX$ cuts out at most two intervals of total length $O_Q(\sqrt{mX})$, by taking square roots of the endpoints on the nonnegative axis. There are $O_Q(\sqrt{X/m})$ choices in its residue class, and $v$ is then forced. The total is
+\[
+ \ll_Q X^n+X^{n-1/2}\sum_{m\le X}R(m)m^{-1/2}
+ \ll_Q X^n
+\]
+by Lemma~\ref{lem:local} and partial summation.
+
+
+\section{The coefficient of the logarithm}\label{sec:constant}
+
+We now calculate the leading term for the two remaining split models. We count with the original height, since a bounded distortion of height alone cannot determine a leading coefficient.
+
+Choose an invertible integral matrix $U$ taking the cone \eqref{eq:quad} in the original coordinates $(x,y)$ to a standard cone, clearing denominators in a rational linear change. Let $\Lambda=U\Z^{n+2}$, $M=|\det U|$ and let $\ell$ be $U^{-1}$ followed by projection to the original $x$ coordinates. For the standard cone the nonradical block has one of the following parametrizations, where $a=(a_1,a_2)$ is a nonzero pair and $z\in\R^p$.
+\[
+\begin{array}{cclc}
+\toprule
+\text{rank}&p& V(a,z)& b\\
+\midrule
+3&1& z_1(a_1^2,a_1a_2,a_2^2)&2\\
+4&2& (a_1z_1,a_1z_2,a_2z_1,a_2z_2)&1\\
+\bottomrule
+\end{array}
+\]
+Here $b$ is the degree in $a$, so $bp=2$. The remaining $n-p$ coordinates $w$ are free. The first equation is a conic cone and the second is a zero determinant. Every integral nonradical vector has exactly two representations with primitive $a\in\Z^2$ and $0\ne z\in\Z^p$. In rank three this is the rational parametrization of the smooth conic with primitive monomial vector. In rank four use the common primitive column direction. In both cases the two choices differ by the sign of $a$, with the corresponding sign action on $z$.
+
+For $\theta$ on the Euclidean unit circle define
+\[
+ \mathcal B_\theta=\{(z,w)\in\R^n:\norm{\ell(V(\theta,z),w)}\le1\},
+ \qquad v(\theta)=\vol_n(\mathcal B_\theta).
+\]
+The linear maps in this definition are injective. Indeed the kernel of projection on the original cone consists only of zero. By compactness these polytopes lie between two fixed balls of positive radii. The function $v$ is positive and Lipschitz, since changing $\theta$ by distance $\delta$ changes the defining norm on the unit sphere by $O_f(\delta)$, and the norms are bounded below uniformly there.
+
+For $\alpha\in(\Z/M\Z)^2$ let
+\[
+ I_\alpha=[\Z^n:\{(z,w)\in\Z^n:(V(a,z),w)\in\Lambda\}],
+ \qquad a\equiv\alpha\bmod M.
+\]
+This is well defined since $M\Z^{n+2}\subseteq\Lambda$. Call $\alpha$ admissible when $\gcd(\alpha_1,\alpha_2,M)=1$. Put
+\[
+ \delta_M=\frac1{M^2}\prod_{\substack{p'\ {\rm prime}\\p'\nmid M}}(1-(p')^{-2}).
+\]
+We claim the coefficient in Theorem~\ref{thm:main} is
+\begin{equation}\label{eq:constant}
+ \boxed{\displaystyle
+ c_f=\frac{\delta_M}{8b\,\zeta(n)}
+ \left(\sum_{\alpha\ {\rm admissible}}\frac1{I_\alpha}\right)
+ \int_{S^1}v(\theta)\,d\theta .}
+\end{equation}
+The measure is arc length. The expression is strictly positive. Its independence of the auxiliary linear change also follows from the count below.
+
+\subsection{The lattice estimate}
+Let $A(X)$ count all nonzero integral vectors on \eqref{eq:quad} with $\norm{x}\le X$, including imprimitive vectors. The radical costs $O_f(X^{n-p})$. For primitive $a$ of Euclidean length $r$, put $\theta=a/r$. In the $(z,w)$ variables the body is $\mathcal B_\theta$ scaled by $X/r^b$ in the first $p$ coordinates and by $X$ in the rest. A nonzero $z$ requires $r\le C X^{1/b}$ for a fixed sufficiently large $C\ge1$. In that range the number of admissible coefficient vectors with $z\ne0$ equals
+\begin{equation}\label{eq:body}
+ \frac{X^n}{r^2}\frac{v(\theta)}{I_{a\bmod M}}
+ +O_f\big((X/r^b)^{p-1} X^{n-p}\big).
+\end{equation}
+Indeed, there are only finitely many lattices indexed by $a\bmod M$. Tiles of a fundamental parallelepiped can change the volume estimate only in a boundary layer of fixed width. In the unscaled coordinates its width is $O_f(r^b/X)$, since $r\ge1$. For the uniformly bounded polytopes containing a fixed ball, this layer has volume $O_f(r^b/X)$ by dilation and contraction about the origin. The ratio $r^b/X$ is bounded even at the last shell. Removing $z=0$ costs $O_f(X^{n-p})$, absorbed by the same estimate. Summing the error gives $O_f(X^n)$, since for $p=1$ there are $O_f(X)$ pairs, and for $p=2$ the sum of $1/r$ up to radius $CX$ is $O_f(X)$.
+
+For an admissible class $\alpha$, elementary lattice counting yields
+\begin{equation}\label{eq:angle}
+ \sum_{\substack{0<|a|\le T,\ \gcd(a_1,a_2)=1\\a\equiv\alpha\bmod M}}
+ \frac{v(a/|a|)}{|a|^2}
+ =\delta_M\log T\int_{S^1}v(\theta)\,d\theta+O_f(1).
+\end{equation}
+Here $|a|$ denotes Euclidean length. Without primitivity or the factor $|a|^{-2}$, counting in one residue class gives
+$T^2(2M^2)^{-1}\int v+O_f(T+1)$.
+Indeed boundary squares cost $O_f(T+1)$, and the angular weight varies by $O_f(1/r)$ on a square of fixed side at distance $r$ from the origin. To impose primitivity, sum by M\"obius inversion over common divisors $j\le T$. Only $(j,M)=1$ occurs and the new class is $j^{-1}\alpha$. This replaces $1/M^2$ by $\delta_M$ with error $O_f(T\log(2T))$. Partial summation proves \eqref{eq:angle} because the error integral converges.
+
+Using \eqref{eq:body} and \eqref{eq:angle}, dividing by two for the two primitive directions and using $\log(CX^{1/b})=(\log X)/b+O_f(1)$ gives
+\[
+ A(X)=\frac{\delta_M}{2b}
+ \left(\sum_{\alpha\ {\rm admissible}}\frac1{I_\alpha}\right)
+ \left(\int_{S^1}v\right)X^n\log X+O_f(X^n).
+\]
+To count primitive vectors in the \emph{original} coordinates, use $\sum_{j\le B}\mu(j)A(B/j)$. The leading coefficient is divided by $\zeta(n)$ with error $O_f(B^n)$ because $n\ge2$ and $\sum_j(\log j)/j^n$ converges. The gcd of the original $x$ coordinates divides $y$ by $y^2=F(x)$ with integral $F$. Thus vector primitivity here is precisely primitivity of $x$. Each target off the branch locus gives four primitive vectors, accounting for both signs of $x$ and both square roots. The branch and all discarded proper closed loci cost $O_f(B^n)$, with at most four representatives per target. This proves \eqref{eq:constant} and Theorem~\ref{thm:main}.
+
+\begin{corollary}\label{cor:example}
+For the projection $y^2=x_0x_1$ and $n\ge2$,
+\[
+ N_f(B)=\frac{2^{n-1}}{\zeta(2)\zeta(n)}B^n\log B+O_n(B^n).
+\]
+\end{corollary}
+\begin{proof}
+A coordinate permutation suffices, so $M=1$. The section volume is $2^n/\max(|\theta_1|,|\theta_2|)^2$. Integrating over the eight octants of the circle gives $2^n\cdot8$ since $\int_0^{\pi/4}\sec^2 t\,dt=1$. Apply \eqref{eq:constant} with $b=2$.
+\end{proof}
+
+\section{Finite arithmetic checks}
+
+The accompanying \texttt{verify.py} uses only the Python standard library. Run \texttt{python3 verify.py}. The comparisons concern the arithmetic identities used in the cone calculation. They give no verification of Inputs~\ref{hyp:U}--\ref{hyp:V}, the geometric reductions or the asymptotic error estimates.
+
+For the projected cone of Corollary~\ref{cor:example} with $n=2$, the first table compares positive primitive triples against the unique parametrization
+$(ar^2,as^2,z)$ with $(r,s)=1$ and $(a,z)=1$. The subset further requires $a$ squarefree and $a\le B/4$. The last columns count signed projective points up to overall sign, including zero coordinates. The primitive source column is computed separately by M\"obius inversion. The check is that it equals four times the projective target count minus twice the branch count. A dash means that code path was not run at that bound.
+\begin{center}
+\small
+\begin{tabular}{rrrrrr}
+\toprule
+$B$ & Positive & Subset & Projective & Branch & Primitive source\\
+\midrule
+8&67&36&312&175&898\\
+24&783&480&3016&1439&9186\\
+48&---&---&13324&5695&41906\\
+64&7971&5350&---&---&---\\
+128&35955&24112&---&---&---\\
+\bottomrule
+\end{tabular}
+\end{center}
+In the signed test the number of nonzero source vectors before primitivity is
+\[
+ 2B+\sum_{1\le T\le\sqrt B}4\varphi(T)\cdot2\lfloor B/T^2\rfloor(2B+1).
+\]
+The term $2B$ counts radical vectors and $4\varphi(T)$ counts primitive directions of sup norm $T$ up to sign.
+
+The program also compares residue slicing with direct product counts for $uv=x^2-y^2$ in the full signed box, including imprimitive and zero vectors.
+\begin{center}
+\small
+\begin{tabular}{rrrrr}
+\toprule
+Box radius&4&12&32&64\\
+\midrule
+Both counts&433&4593&38785&175585\\
+\bottomrule
+\end{tabular}
+\end{center}
+It checks $6452$ right-hand-side residue cases for binary forms with coefficient pairs $(1,-1),(1,1),(1,2),(2,1)$ at $p=3,5,7,11,13$, $1\le h\le4$ and $p^h\le650$. There are $256$ moduli for the rank-one square-zero count. For the first ten odd primes, ranks two through six and first coefficient $-1,1,2$ with all others one, it checks $150$ finite-field zero-count discrepancies. It compares all $1489$ positive primitive determinant-zero matrices of entry bound $24$ with the two primitive factors. An auxiliary two-pole calculation checks $3597$ rational lifts of $t=az+b+c/z$ for $1\le a,c\le12$, $b\in\{-2,0,3\}$ and $|t|\le24$, by verifying the integral factor pair $(az,c/z)$.
+
+\begin{thebibliography}{99}
+
+\bibitem{Abr}
+D.~Abramovich, \emph{Uniformity of stably integral points on elliptic curves},
+\href{https://arxiv.org/abs/alg-geom/9505038}{arXiv:alg-geom/9505038} (1995).
+
+\bibitem{AAC}
+L.~Alp\"oge, an anonymous collaborator and Claude,
+\emph{Arithmetic, project 08, UniformMordellCount},
+\href{https://math.mit.edu/~drew/alpoge-anon-claude/source/index.html}{source archive hosted by A.~Sutherland} (2026).
+See the \href{https://github.com/Deicyde/alpoge-dec14/blob/e4d4ff2f8631c051f6ddfc27bb8e47996bd4ff92/Arithmetic/project-08/src/Statements/UniformMordellCount.lean}{statement in the source mirror}.
+
+\bibitem{BCSSV}
+T.~Buggenhout, R.~Cluckers, P.~Salberger, T.~Santens and F.~Vermeulen,
+\emph{Serre's question on thin sets in projective space},
+\href{https://arxiv.org/pdf/2506.13471v2}{arXiv:2506.13471v2}.
+
+\bibitem{EH}
+D.~Eisenbud and J.~Harris,
+\emph{On varieties of minimal degree (a centennial account)},
+Algebraic Geometry, Bowdoin, 1985, Proc. Sympos. Pure Math. \textbf{46}, Part 1 (1987), 3--13.
+
+\bibitem{Goel}
+D.~Goel, \emph{S-unit counts are subexponential. Minimal elliptic integral points are uniformly bounded},
+\href{https://hexagonmath.org/pdf/2612.01636v1}{Hexagon 2612.01636v1} (2026).
+
+\bibitem{Kow}
+E.~Kowalski, \emph{The Large Sieve and its Applications},
+Cambridge Tracts in Mathematics \textbf{175}, Cambridge University Press (2008).
+\href{https://doi.org/10.1017/CBO9780511542947}{doi:10.1017/CBO9780511542947}.
+
+\bibitem{LN}
+R.~Lidl and H.~Niederreiter, \emph{Finite Fields}, second edition,
+\href{https://doi.org/10.1017/CBO9780511525926}{Cambridge University Press} (1996).
+
+\bibitem{OAI}
+OpenAI, \emph{Vojta's conjecture and strong Bombieri--Lang},
+\href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/build/main.tex}{December 11, 2026 edition}, Theorem A.
+
+\end{thebibliography}
+\end{document}

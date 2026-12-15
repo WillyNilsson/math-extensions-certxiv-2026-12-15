@@ -1,0 +1,4 @@
+Shift matrices with full rank and a one-row-short kernel: 60
+Rational graph sensors (including holes and cancellations): 8
+Three-layer signed sample comparisons: 256
+Formal nested-exponential triples: 1331

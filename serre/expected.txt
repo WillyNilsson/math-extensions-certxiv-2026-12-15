@@ -1,0 +1,7 @@
+Primitive cone image by gcd (all, squarefree lower-bound subset): [(8, (67, 36)), (24, (783, 480)), (64, (7971, 5350)), (128, (35955, 24112))]
+Binary residue classes tested at odd prime powers: 6452
+Rank-one moduli checked: 256
+Split quadric counts by residues and direct products: [(4, 433), (12, 4593), (32, 38785), (64, 175585)]
+Two-pole rational lifts with denominator identity: 3597
+Residual rank tests, primitive Segre vectors at height 24: (150, 1489)
+Signed projective targets, branch targets, primitive source vectors: [(8, (312, 175, 898)), (24, (3016, 1439, 9186)), (48, (13324, 5695, 41906))]

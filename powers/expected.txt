@@ -1,0 +1,177 @@
+{
+  "progressions": {
+    "k": [
+      2,
+      8
+    ],
+    "a": [
+      1,
+      80
+    ],
+    "b": [
+      -32,
+      32
+    ],
+    "N": 48,
+    "progressions": 36400,
+    "hits": 14641,
+    "nontrivially_compressed_with_hits": 3015
+  },
+  "density": {
+    "a": [
+      1,
+      512
+    ],
+    "b": "all residues",
+    "k_results": {
+      "2": {
+        "reduced_steps": [
+          24
+        ],
+        "winning_pairs": 4
+      },
+      "3": {
+        "reduced_steps": [
+          1
+        ],
+        "winning_pairs": 8
+      },
+      "4": {
+        "reduced_steps": [
+          5,
+          80
+        ],
+        "winning_pairs": 4
+      },
+      "5": {
+        "reduced_steps": [
+          1
+        ],
+        "winning_pairs": 3
+      },
+      "6": {
+        "reduced_steps": [
+          7
+        ],
+        "winning_pairs": 2
+      },
+      "7": {
+        "reduced_steps": [
+          1
+        ],
+        "winning_pairs": 2
+      },
+      "8": {
+        "reduced_steps": [
+          1
+        ],
+        "winning_pairs": 2
+      },
+      "9": {
+        "reduced_steps": [
+          1
+        ],
+        "winning_pairs": 2
+      },
+      "10": {
+        "reduced_steps": [
+          11
+        ],
+        "winning_pairs": 1
+      },
+      "11": {
+        "reduced_steps": [
+          1
+        ],
+        "winning_pairs": 1
+      },
+      "12": {
+        "reduced_steps": [
+          91
+        ],
+        "winning_pairs": 1
+      },
+      "13": {
+        "reduced_steps": [
+          1
+        ],
+        "winning_pairs": 1
+      },
+      "14": {
+        "reduced_steps": [
+          1
+        ],
+        "winning_pairs": 1
+      },
+      "15": {
+        "reduced_steps": [
+          1
+        ],
+        "winning_pairs": 1
+      },
+      "16": {
+        "reduced_steps": [
+          17
+        ],
+        "winning_pairs": 1
+      }
+    }
+  },
+  "spans": {
+    "k": [
+      2,
+      16
+    ],
+    "M": [
+      64,
+      160
+    ],
+    "h": [
+      1,
+      256
+    ],
+    "comparisons": 397312
+  },
+  "signed": {
+    "odd_k": [
+      3,
+      9
+    ],
+    "m": [
+      1,
+      32
+    ],
+    "roots": [
+      -100,
+      100
+    ],
+    "threshold_cases": 768
+  },
+  "uniqueness_control": {
+    "N": 35,
+    "step": 24,
+    "offset_1": [
+      0,
+      1,
+      2,
+      5,
+      7,
+      12,
+      15,
+      22,
+      26
+    ],
+    "offset_25": [
+      0,
+      1,
+      4,
+      6,
+      11,
+      14,
+      21,
+      25,
+      34
+    ],
+    "scope": "tie away from a jump; no unrestricted maximization tested"
+  }
+}

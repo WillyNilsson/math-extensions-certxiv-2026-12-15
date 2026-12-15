@@ -1,0 +1,5 @@
+Continuum at scale 100 has exact packing deficit 10115535738647112640675642018184125038229/485663859076129603777149565235783270400000
+Mass -1 has negative part 1 and packing deficit 0
+Mass 3/2 has negative part 0 and packing deficit 1/4
+Mass 2 has negative part 0 and packing deficit 0
+Pair of off-line zeros at scale 300 has negative part > 10^97 at pi/R

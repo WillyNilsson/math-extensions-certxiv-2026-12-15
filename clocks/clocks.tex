@@ -1,0 +1,866 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[letterpaper,margin=1.12in,headheight=14pt]{geometry}
+\usepackage{microtype}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[pdfencoding=auto,colorlinks=true,linkcolor=MidnightBlue,citecolor=MidnightBlue,urlcolor=MidnightBlue]{hyperref}
+\hypersetup{pdftitle={What can an observation of a linear recurrence define?},pdfauthor={Willy Nilsson}}
+\setlength{\emergencystretch}{1.2em}
+\allowdisplaybreaks
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Ga}{\mathbb G_{\mathrm a}}
+\newcommand{\Gm}{\mathbb G_{\mathrm m}}
+\newcommand{\A}{\mathbb A}
+\newcommand{\G}{\mathcal G}
+\newcommand{\Obs}{\mathcal R}
+\newcommand{\Def}{\mathcal D}
+\newcommand{\Pow}{\mathsf P}
+\newcommand{\Top}{\mathsf I}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\trdeg}{\operatorname{trdeg}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\calL}{\mathcal L}
+\newcommand{\Qbar}{\overline{\Q}}
+\newcommand{\sh}{\mathsf S}
+\newcommand{\eqg}{\mathord{\sim}}
+\title[Definability from linear recurrences]{What can an observation of a linear recurrence define?}
+\author{Willy Nilsson}
+\address{Independent researcher}
+\date{December 15, 2026}
+\thanks{Willy Nilsson directed the research. ChatGPT performed the mathematical work, wrote the manuscript and carried out the computations. This conditional argument has no independent human mathematical review or formal verification.}
+\begin{document}
+\begin{abstract}
+A relation can reveal an integer time without revealing the trajectory on
+which it is evaluated. We classify the first-order relations definable from
+finitely many such observations of linear recurrences, with Presburger time
+and algebraically closed data. Subject to specified arithmetic inputs,
+each system is effectively interdefinable either with the graph of the
+integer embedding or with finitely many graphs of algebraic powers.
+In the latter case the rational span of the bases modulo torsion is a
+complete invariant for definability inclusion. In the former, existential
+formulas already define multiplication. The proof recovers a generic
+translation quotient from finitely many signed samples of constructible
+fibers. We also give a uniform reduction of nested exponential tests
+with finite algebraic choices to constructible relations on algebraic inputs.
+\end{abstract}
+\maketitle
+
+\section{Two different answers from one hidden trajectory}
+
+Consider the two questions
+\[
+  \exp(\exp(x\,2^n))=\exp(\exp(n\,2^n)),\qquad
+  \exp(\exp(x\,2^n))=\exp(\exp(4^n)).
+\]
+Here $n$ is a nonnegative integer and the observer may supply any algebraic
+number $x$. Under the exponential bound stated below, the first answer
+is yes exactly at $x=n$ and the second exactly at $x=2^n$.
+One can use the first relation to multiply times. Every formula made from
+the second relation with only time variables free can be reduced to
+Presburger arithmetic. In particular it cannot define multiplication.
+
+We ask a finer question. Given two finite lists of observations, can one
+express every observation in the first list by a formula using only the
+second list? Even among decidable systems there are different answers.
+Seeing $4^n$ suffices to define $2^n$ by splitting time into even and odd
+values. Seeing $2^n$ does not suffice to define $3^n$. We give a general
+criterion and a procedure for constructing the definitions.
+
+\subsection{The common language}
+The two sorts are $(\N,0,1,+,<,(\equiv_d)_{d\ge2})$, with $0\in\N$, and
+the field $K=\Qbar\subset\C$ with effectively presented constants for
+algebraic numbers. We use equality and the field operations on $K$.
+Initially there is no map between the sorts. By an existential formula we
+mean a formula with an existential prefix and a quantifier-free matrix
+allowing negated atoms. A constructible set is a finite Boolean combination
+of polynomial zero sets.
+
+An observation system $\Obs$ adds a finite list of relations
+$R(n,x)$, each with a single time argument and a tuple $x$ of field
+arguments, possibly empty. To specify $R$ one gives a tuple $s(n)$ of
+linear recurrence sequences with algebraic initial values and constant
+algebraic coefficients and a constructible test on $(s(n),x)$.
+We also allow the finite exponential tests of Section~\ref{sec:exp}.
+The recurrences themselves need not be visible. Formulas permit arbitrary
+alternation over both sorts and repeated calls at different times.
+
+Write $\Obs_1\preceq\Obs_2$ if each primitive relation of $\Obs_1$ is
+first-order definable over the common language expanded by $\Obs_2$.
+The resulting comparison is on the given sorts, with the identity
+interpretation of the common language. For $\alpha\in K^\times$ let
+$\Pow_\alpha(n,x)$ mean $x=\alpha^n$, and let $\Top(n,x)$ mean
+$x=n\cdot1_K$. Put $V=K^\times\otimes_{\Z}\Q$ and denote the image of
+$\alpha$ by $[\alpha]$. In this vector space multiplication of bases
+becomes addition, and roots of unity have image zero.
+
+\begin{theorem}[Classification]\label{th:main}
+Assume the arithmetic statements in Section~\ref{sec:inputs}, using
+the Schanuel bound only when exponential tests occur.
+One can compute an invariant $W(\Obs)$, either a finite-dimensional
+rational subspace of $V$ given by generators, or a symbol $\top$ above all
+such subspaces. It has the following properties.
+\begin{enumerate}
+\item If $W(\Obs)=\Span_\Q\{[\alpha_1],\ldots,[\alpha_s]\}$, then
+$\Obs$ is interdefinable with $\Pow_{\alpha_1},\ldots,\Pow_{\alpha_s}$.
+Every formula with only time variables free reduces effectively to a
+Presburger formula. The full theory is decidable.
+\item If $W(\Obs)=\top$, then $\Obs$ is interdefinable with $\Top$.
+The graph $\Top$ is existentially definable, so the existential theory
+is undecidable.
+\item For every pair of systems,
+\[
+       \Obs_1\preceq\Obs_2 \quad\Longleftrightarrow\quad
+       W(\Obs_1)\le W(\Obs_2),
+\]
+where the order on subspaces is inclusion. In the affirmative case
+definitions can be produced effectively. Each primitive relation
+and its complement have existential definitions.
+\end{enumerate}
+\end{theorem}
+
+Every listed value of the invariant occurs. Each power graph is itself
+an observation, as is $\Top$, since $n$ satisfies a second-order linear
+recurrence. The proof of completeness will separate independent
+multiplicative directions even in the presence of arbitrary alternating
+quantifiers.
+
+\subsection{Relation to earlier work}
+Laurent's theorem on exponential equations \cite{Laurent} gives the
+classical coset structure for the algebraic part of the problem.
+Van den Dries and G\"unayd{\i}n \cite{vdDG} studied fields with small
+multiplicative groups. Block Gorman, Hieronymi and Kaplan
+\cite[Theorem 3.7]{BHK} developed relative elimination for pairs satisfying
+a Mordell--Lang condition. Towsner \cite[Section 3]{Towsner} gave explicit
+elimination procedures for algebraically closed fields with a distinguished
+small subgroup. Here the index sort is ordered, the group can be hidden
+by an arbitrary constructible relation, and one must determine which
+powers are recoverable from that relation. We give a direct elimination
+argument to retain control of the separate index variables.
+Shkop \cite{Shkop} proved a collapse result for algebraic zeros of
+one-variable exponential polynomials under Schanuel. Our use of the
+rank inequality counts branches of multivariable finite algebraic
+correspondences. We make no priority assertion concerning the individual
+ingredients.
+
+\section{Arithmetic inputs and their exact roles}\label{sec:inputs}
+
+The following are hypotheses, taken from the indicated statements.
+The deductions in this article have a separate verification status.
+
+\smallskip\noindent
+\textbf{S.} For every $z\in\C^r$,
+\[
+ \trdeg_K K(z,\exp z)\ \ge\ \dim_\Q\Span_\Q\{z_1,\ldots,z_r\}.
+\]
+The independent-tuple formulation of OpenAI \cite{Schanuel} implies
+this by choosing a basis from the arguments. Extending the base from
+$\Q$ to $K$ leaves transcendence degree unchanged.
+
+\smallskip\noindent
+\textbf{Z.} For integer initial values and a monic integer linear
+recurrence, the zero set on $\N$ is computable as a finite union of
+singletons and arithmetic progressions. We use the
+\texttt{SkolemZeroSet} assertion of \cite{Skolem}. Its residue convention
+with modulus zero contributes only a singleton. The same source gives an
+explicit cutoff and period, permitting exhaustive enumeration.
+
+\smallskip\noindent
+\textbf{H.} Let $F$ be a number field of degree $D$. Take ordinary
+archimedean absolute values with multiplicity $e_v=1$ or $2$, and
+$|a|_v=(N\mathfrak p_v)^{-\operatorname{ord}_v(a)}$, $e_v=1$, at finite
+places. For $x\ne0$ in $F^r$, set
+\[
+ \|x\|_v=\max_i|x_i|_v,\qquad
+ H_F(x)=\prod_v\|x\|_v^{e_v},\qquad h(x)=D^{-1}\log H_F(x).
+\]
+Let $S$ contain all infinite places and finitely many finite places.
+At each $v\in S$ use the coordinate forms with one of them replaced
+by the sum of all the coordinates, obtaining the frame $(L_{v,i})_i$.
+For $r\ge2$, if
+\begin{equation}\label{eq:sub}
+ \prod_{v\in S}\prod_{i=1}^{r}
+ \left(\frac{|L_{v,i}(x)|_v}{\|x\|_v}\right)^{e_v}
+ \le H_F(x)^{-(r+1)},\qquad h(x)>B,
+\end{equation}
+then some $y\in F^r\setminus\{0\}$ satisfies $y\cdot x=0$ and
+$h(y)\le4^r(r+1)^2$. Here one can use
+\[
+ B=\mathsf{singleBound}(r,r+1,D,0)
+ \left(1+\log|\operatorname{disc} F|+
+  \sum_{\substack{v\in S\\v\text{ finite}}}\log N\mathfrak p_v\right).
+\]
+This is the indicated specialization of
+\texttt{exists\_hyperplane\_of\_singleBound} in \cite{Subspace}.
+The list consists of the $r$ coordinate forms and their sum. Each has
+height zero after adjoining the coefficient $1$, the frame determinant
+is a unit, and the parameter $0$ gives exponent $r+1$.
+Only the computability of an upper bound for $B$ is needed.
+
+\section{Eliminating finite exponential tests}\label{sec:exp}
+
+Given $x\in K^m$, choose $z_i\in\C$ successively from
+\[
+ C_i(x,z_1,\ldots,z_i,Y_1,\ldots,Y_{i-1}),\qquad
+ Y_i=\exp(z_i),\qquad 1\le i\le r.
+\]
+Each $C_i$ is constructible over $K$ with finite, possibly empty, fibers
+in $z_i$ for every previous assignment. Accept a branch $z$ by any
+constructible relation $R(x,z,Y)$ over $K$. Count distinct tuples, without
+multiplicity. A test may prescribe any subset of the possible counts.
+Ordinary algebraic quantifiers on inputs can be eliminated after the tests.
+
+\begin{theorem}\label{th:exp}
+Under S the number of accepted branches is an effectively constructible
+function of $x$ with finite range. In other words, one can compute a
+finite constructible partition of $K^m$ and the count on each part.
+\end{theorem}
+\begin{proof}
+We use effective quantifier elimination for algebraically closed fields
+of characteristic zero. In a finite union of basic sets in one variable
+each nonempty finite piece must have a nonzero specialized polynomial
+equality, giving a uniform degree bound for its size. Counts up to that
+bound are first-order conditions. Finite fibers in particular imply
+that $z_i$ is algebraic over the field of the preceding data.
+
+At a branch let $k$ be the rational rank of $z$. All the $z_i$ are
+algebraic over $K(Y)$. If $b_1,\ldots,b_k$ are a basis chosen from
+$z$, choose $d>0$ clearing all rational denominators. Each $Y_i$ is a
+Laurent monomial in $\exp(b_j/d)$. By S these $k$ numbers are algebraically
+independent, since their field contains $K(Y)$ over $K$ and the latter has
+transcendence degree at least $k$. Consequently, if a nonzero polynomial
+$F$ over $K$ vanishes at $Y$, two distinct exponents $a,b$ of its support
+satisfy $(a-b)\cdot z=0$. Otherwise all monomials remain distinct after the
+Laurent substitution. This includes $k=0$.
+
+Induct on $r$, the case $r=0$ being immediate. Inclusion--exclusion
+relative to all branches reduces the final test to a list of simultaneous
+polynomial equalities. Split according to whether all of them vanish
+identically as polynomials in $Y_r$ at the chosen $x,z,Y_{<r}$. In the
+identical case, count by field elimination the choices of $z_r$ satisfying
+$C_r$ and the coefficient identities. Apply induction to each level set
+of this count on the prefix and add with the corresponding weights.
+
+In the other case momentarily treat all $Y_i$ as free nonzero coordinates.
+For fixed $x$, the incidence defined by the rules, the equations and the
+nonidentity condition has finite fibers over $Y_{<r}$. Indeed the $z_i$ have
+finitely many choices successively, after which $Y_r$ satisfies a nonzero
+polynomial. Thus the projection to $Y$ has dimension at most $r-1$.
+Compute an annihilating nonzero polynomial $F_x(Y)$ by eliminating $z$
+and writing the projection as a finite union of basic locally closed
+pieces. For each nonempty piece at least one equality is a nonzero
+polynomial in $Y$, since otherwise the piece contains an open set.
+Multiply one such equation from each piece. Emptiness and coefficient
+tests allow a finite partition of the inputs on which the choices and
+support of $F_x$ are fixed. Empty projections need no further work.
+
+By the collision just proved, every branch in this case satisfies one
+of a finite list of nonzero integral linear relations on $z$. Partition
+by the first satisfied relation. Let $j$ be the last index involved and
+write $d z_j=\sum_{i<j}a_i z_i$ with $d>0$ integral. Substitute
+\[
+ \begin{aligned}
+ z_i&=dw_i,&Y_i&=\exp(w_i)^d &&(i<j),\\
+ z_j&=\sum_{i<j}a_iw_i,&Y_j&=\prod_{i<j}\exp(w_i)^{a_i}.
+ \end{aligned}
+\]
+Leave later arguments unchanged. Omit gate $j$ and enforce its original
+rule, all case conditions and earlier failed relations in the final
+test. The other rules still have finite fibers. Negative powers can
+be cleared on the nonzero locus, with empty fibers prescribed off that
+locus. The substitution is bijective on these branches because $w_i=z_i/d$
+is forced. Induction now reduces the number of gates.
+\end{proof}
+
+A finite algebraic choice can be retained as a gate whose exponential
+output is ignored. The same mechanism includes fixed-size matrix
+exponentials. Constrain each eigenvalue choice by the characteristic
+polynomial at its own gate. Check the complete factorization into distinct
+roots with assigned positive multiplicities in finitely many cases.
+For a root $\lambda$ of multiplicity $d$ impose
+$p^{(j)}(\lambda)=\exp(\lambda)$ for $0\le j<d$ on a polynomial of
+degree less than the matrix size. Interpolation gives a unique polynomial,
+and Jordan form gives $\exp(M)=p(M)$. If the order of the roots only
+serves as auxiliary data, divide counts for each list length by its
+factorial when all orderings are used. This construction allows nested
+matrix exponentials without a commutativity assumption.
+
+For the opening examples the collision argument applied first to the
+outer arguments and then to the inner ones gives
+$\exp(\exp(a))=\exp(\exp(b))$ if and only if $a=b$ for $a,b\in K$.
+
+\section{Generic symmetries of a family of answers}\label{sec:geometry}
+
+\subsection{Effective normalization}
+For a finite list of nonzero algebraic numbers, include the infinite
+places of a common number field and the finite prime supports of the
+list in $S$. Form the real matrix whose columns are their vectors of
+log absolute values in $S$. By the $S$-unit theorem its integer image
+is discrete, and an integer vector maps to zero precisely when the
+corresponding product is a root of unity. Thus the real rank plus the
+integer rank of the lattice of exact relations equals the list length.
+Enumerate exact relations and certify nonzero real minors by interval
+approximation in parallel. Stop once the lower bounds for the two ranks
+sum to the length. Saturation of the exact relations found so far gives,
+by integer linear algebra, the lattice of root-of-unity products.
+Compute the orders of its basis images by exact multiplication and
+take the kernel modulo a common multiple of these orders. This gives
+the full lattice, and Smith normal form yields generators modulo torsion.
+
+Apply Theorem~\ref{th:exp} as needed. Delete a computable finite prefix
+to remove zero characteristic roots. Each recurrence is now a sum of
+polynomials in $n$ times powers of nonzero algebraic bases. Combine the
+bases of the hidden tuple of one observation and use the preceding
+algorithm. Split into progressions $n=n_0+qj$, $j\in\N$, with $q>0$
+killing the torsion of the generated group. Incorporating all shifts
+into constants gives a constructible relation $R(g,x)$ on
+\[
+  \G=\Ga\times\Gm^r,\qquad
+  g_j=(j,\lambda_1^j,\ldots,\lambda_r^j)=jv,
+  \qquad v=(1,\lambda_1,\ldots,\lambda_r).
+\]
+Here the $\lambda_i$ are multiplicatively independent. The group law
+is written additively, with multiplication on the torus. An empty torus
+is allowed. All geometry below is over $K$.
+
+\begin{lemma}\label{lem:window}
+Given a finite box of exponents of monomials $t^a u^b$ on $\G$,
+$a\ge0$, $b\in\Z^r$, one can compute a positive integer $L$ such that
+a nonzero polynomial in their span cannot vanish on $L$ consecutive $g_j$.
+Under Z, the times at which $g_j$ lies in any specified proper closed
+subset of $\G$ form a computable finite set.
+\end{lemma}
+\begin{proof}
+Group the monomials by $b$ and let $d_b$ be the largest allowed $a$.
+The values are annihilated by
+$\prod_b(\sh-\lambda^b)^{d_b+1}$, with $\sh$ the forward shift.
+Its order $L=\sum_b(d_b+1)$ suffices for a nonempty box. The constant
+term is nonzero, so a run of $L$ zeros forces the entire sequence to
+vanish. On a given polynomial-times-character space the factors for
+all other bases act invertibly. Applying their product shows that
+the polynomial coefficient of the selected base must vanish. This works
+also on every positive-step progression by independence of the bases
+after taking a common positive power.
+
+For a proper closed subset take a nonzero defining polynomial.
+Its values are linear recurrences over a number field. Express the matrix
+evolution in a rational basis of that field and clear denominators by
+scaling the transition and the initial and output vectors by positive
+integers. This multiplies each coordinate sequence by a nonzero factor
+$cD^j$. Cayley--Hamilton gives monic integer recurrences. Apply Z and
+intersect the coordinate answers, with recurrence coefficients ordered
+according to the source's reversed-state convention. No infinite
+progression survives by the first part. Test the remaining times on all
+the defining equations.
+\end{proof}
+
+\subsection{The equality subgroup}
+Write $S_g=\{x\in K^m:R(g,x)\}$ for a whole fiber. Define
+\[
+ E(g,h)\ \Longleftrightarrow\ S_g=S_h,\qquad
+ H=\{\delta\in\G:E(z,z+\delta)\text{ for generic }z\in\G\}.
+\]
+Generic truth means truth on a nonempty Zariski open subset. Eliminate
+field quantifiers to obtain $E$. In its formula at $(z,z+\delta)$
+replace every polynomial equality by the simultaneous vanishing
+of its coefficients in $z$. This gives the generic condition since
+$\G$ is irreducible. Thus $H$ is effectively constructible. Intersecting
+translated dense opens proves that $H$ is a subgroup. It is closed,
+since a constructible subgroup contains a relatively open neighborhood
+of the identity in its closure after translation. Each coset in that
+closure is then relatively open, so the subgroup is also relatively closed.
+
+\begin{lemma}\label{lem:generic}
+If $H$ contains $(c,a)$ with $c\ne0$, it contains the additive axis.
+Moreover, one can compute $L\ge1$ such that for every $g,h\in\G$,
+\begin{equation}\label{eq:window}
+   E(g+iv,h+iv)\quad(0\le i<L)\quad\Longrightarrow\quad h-g\in H .
+\end{equation}
+\end{lemma}
+\begin{proof}
+For the first claim take an equation vanishing on $H$ and evaluate it
+on $(jc,a^j)$. Group by equal bases $a^b$. Independence of distinct
+polynomial-times-character spaces, as in Lemma~\ref{lem:window}, makes
+every combined coefficient zero identically in $j$. Since $c\ne0$,
+summing these coefficient identities shows that the equation vanishes
+on $(t,1)$ for every $t$.
+
+For the second, put $E(g+z,h+z)$ in disjunctive normal form. If the
+agreement set in $z$ is not dense, each nonempty piece has an equality
+which specializes to a nonzero polynomial in $z$. Otherwise the piece
+would contain a nonempty open set. Multiply one such equation from
+each nonempty piece, taking $1$ for an empty union. This nonzero
+polynomial vanishes on all agreeing shifts, and its exponents lie in
+a computable finite box independent of $g,h$. Lemma~\ref{lem:window}
+gives the bound. Dense constructible agreement contains an open set,
+so translation gives \eqref{eq:window}.
+\end{proof}
+
+\subsection{From whole fibers to signed samples}
+An existential definition cannot directly quantify over every query
+$x$ to test $E$. The next lemma replaces that quantifier on a dense
+open set. In particular it distinguishes dense sets differing at a
+single point.
+
+\begin{lemma}\label{lem:sample}
+There is a computable dense open $U\subseteq\G$ and an existential
+formula in $h$ with access to a predicate $S$ such that for all $g,h\in U$
+the formula with $S=S_g$ holds exactly when $E(g,h)$ holds. It uses
+a bounded number of positive and negative instances of $S$.
+\end{lemma}
+\begin{proof}
+Form decreasing closed sets in the data space, starting with
+\[
+ Z_1(g)=\overline{S_g},\qquad
+ Z_2(g)=\overline{Z_1(g)\setminus S_g},\qquad
+ Z_3(g)=\overline{Z_2(g)\cap S_g}.
+\]
+Continue with alternating signs, taking closures in the Zariski topology.
+At step $i$ the locus of the prescribed sign, positive for odd $i$ and
+negative for even $i$, is dense in $Z_i(g)$. It contains an open dense part
+of every irreducible component. Hence the next closed set has strictly
+lower dimension whenever the current set is nonempty. The layers
+$Z_i\setminus Z_{i+1}$ and their signs determine $S_g$, with at most
+$m+1$ nonempty closed sets.
+
+For each closure write the relevant constructible set as a finite union of
+systems of equations and a single inequation $q\ne0$ per piece. Adjoin
+$wq=1$ and compute an elimination Gr\"obner basis eliminating $w$ over
+the function field of $\G$. Restrict to the open set where the denominators
+and nonzero leading coefficients of a fixed Buchberger computation,
+including its ideal-membership identities, remain nonzero. There the
+computation specializes, and the resulting elimination ideals cut out the
+closures of the specialized pieces. Use products for finite unions, then
+iterate through the layers. This gives a common degree bound $D$ for
+defining equations of all layers on a computable dense open.
+
+Let $M(x)$ be the row of all monomials of total degree at most $D$.
+The span of the rows $M(x)$ for $x\in Z_i(g)$ has a generically constant
+dimension $r_i$, since rank bounds are constructible by field elimination
+on finitely many rows. Shrink the open to $U$ on which all these ranks
+are constant. The empty set has rank zero. For each $i$ require $r_i$
+points of $Z_i(h)$ with independent evaluation rows, each giving the
+prescribed sign when queried against $S_g$.
+
+At the first stage the samples belong to $Z_1(g)$ by their positive
+sign. They span both evaluation spaces since the two ranks coincide.
+The annihilators of these spaces are the polynomials of degree at most
+$D$ vanishing on the layers, so the defining degree bound gives
+$Z_1(g)=Z_1(h)$. Inductively, equality of the preceding layers and the
+prescribed sign put all next samples in $Z_i(g)$. This proves equality
+of every layer. Conversely, for equal fibers the layers agree, and the
+required rows can be chosen from their dense signed subsets since row
+dependence is closed. All tests on $h$ and the samples, apart from the
+signed queries themselves, are field conditions.
+\end{proof}
+
+
+\section{Recovering every visible power}\label{sec:quot}
+
+If $H$ fails to contain the additive axis, every member has additive coordinate
+zero by Lemma~\ref{lem:generic}. Compute $J$ such that $g_j\in U$ for
+all $j\ge J$ using Lemma~\ref{lem:window}. At time $n$ require an
+existentially chosen candidate $h$ to satisfy $h+iv\in U$ and the
+signed sample test for the actual observations at times
+\[
+            n_0+q(n+J+i),\qquad 0\le i<L.
+\]
+These times are terms of Presburger arithmetic. The true $g_{n+J}$
+qualifies. Every qualifying $h$ belongs to $g_{n+J}+H$ by
+\eqref{eq:window}. Its additive coordinate minus $J$ is therefore
+$n\cdot1_K$. This defines $\Top$ existentially.
+
+Suppose now that $H$ contains the additive axis. Then
+$H=\Ga\times H_T$ for a closed subgroup of the torus. Put
+\[
+    M_H=\{b\in\Z^r:u^b=1\ \text{for all }u\in H_T\}.
+\]
+We need the full lattice, including its finite-index information.
+Indeed the common kernel of its characters equals $H_T$. To see this,
+restrict a Laurent polynomial vanishing on $H_T$ to that group and
+combine equal characters. Distinct characters of a group are linearly
+independent as functions. This follows by translating a shortest
+nontrivial relation and subtracting a scalar multiple to cancel a term.
+Thus coefficients in every class of equal characters sum to zero. Every
+defining equation therefore vanishes on the common kernel of the
+characters in $M_H$. The converse is immediate.
+
+Enumerate lattice elements using field tests until their common kernel
+equals $H_T$, which is decidable by field elimination and eventually
+holds by finite generation. The span over $\Z$ of the resulting list
+is exactly $M_H$. Indeed Smith normal form changes coordinates so that
+the kernel imposes $u_i^{d_i}=1$ for certain $i$ and leaves the other
+coordinates free. The characters trivial there are exactly the integer
+combinations of the corresponding $d_i e_i$, since all roots of unity of
+each order occur in $K$.
+
+Choose a basis $b_1,\ldots,b_s$ of $M_H$. Define
+\[
+ \rho(t,u)=(u^{b_1},\ldots,u^{b_s}),\qquad
+ \alpha_l=\lambda^{b_l}.
+\]
+The fibers of $\rho$ are cosets of $H$. The same candidate test used
+above now recovers $\rho(h)=\rho(g_{n+J})$. Dividing coordinate $l$ by
+$\alpha_l^J$ defines $\Pow_{\alpha_l}$ existentially. This also covers
+an empty list.
+
+\begin{lemma}\label{lem:descent}
+There is an effective constructible relation $B(y,x)$ such that
+$R(g,x)\leftrightarrow B(\rho(g),x)$ simultaneously for all $x$ outside
+a computable proper closed exceptional locus in $g$.
+\end{lemma}
+\begin{proof}
+On every irreducible component $C$ of $H$, the constructible set
+\[
+       \{(g,\delta)\in\G\times C:\neg E(g,g+\delta)\}
+\]
+has dimension at most $\dim\G+\dim C-1$ since every fiber over $\delta$
+is nondense. By the fiber dimension bound, for generic $g$ the agreement
+set is dense in every component of $g+H$. This is an assertion about
+entire data fibers, uniform in $x$.
+
+Define $B(y,x)$ to mean that the set of $g'$ with $R(g',x)$ is dense
+in the fiber $\rho^{-1}(y)$. It is constructible effectively. In Smith
+coordinates the fiber consists of finitely many choices of roots in
+the constrained coordinates, together with a free torus and additive
+coordinate. For each allowed root choice, test generic truth in the free
+coordinates by coefficient vanishing and eliminate the root quantifiers.
+For the generic $g$ above, the answer for every $x$ agrees with $R(g,x)$
+on a dense constructible subset of each component, hence this density
+test returns precisely the desired sign. Compute the closure of the
+failure set by field elimination and ideal operations. It is proper
+by the argument just given.
+\end{proof}
+
+At the actual times in this progression Lemma~\ref{lem:window} lists
+all possible exceptions. Their data fibers can be specified directly,
+as can the initial finite prefix. Elsewhere use the power graphs and
+the single quotient index $j$ subject to $n=n_0+qj$.
+This defines both signs of the original observation existentially,
+since the quotient index and the powers are uniquely determined and
+the resulting field test is constructible. Taking the union of the
+finite lists of powers from all observations and progressions gives
+the claimed interdefinition when no additive axis is detected.
+The complement of a total single-valued graph is existentially
+definable from a positive existential definition of the graph by
+requiring an output distinct from the specified one.
+
+\section{Elimination with several independent time variables}\label{sec:torus}
+
+\begin{lemma}[Character equations]\label{lem:characters}
+Assume H. Given $d\ge0$, coefficients $c_i\in K$, and characters
+$\chi_i(m)=\prod_{j=1}^d a_{ij}^{m_j}$ with $a_{ij}\in K^\times$,
+one can compute the zero set on $\Z^d$ of
+$\sum_{i=1}^{s}c_i\chi_i(m)$ as a finite union of lattice cosets.
+\end{lemma}
+\begin{proof}
+Work over a fixed number field $F$ containing the constants.
+Combine identical terms and discard zero coefficients. Zero terms give
+the entire domain, one term gives the empty set, and two terms reduce
+to one multiplicative equation. To solve $\prod_j a_j^{m_j}=b$,
+compute the exact relation lattice of $(a_1,\ldots,a_d,b)$ as in
+Section~\ref{sec:geometry}, fix the last exponent at $-1$ and project.
+Smith normal form computes these operations and intersections of cosets.
+
+Suppose $s=r+1\ge3$. Divide by the negative of the last term and write
+\[
+   \sum_{i=1}^r x_i=1,\qquad
+   x_i=-\frac{c_i}{c_s}\frac{\chi_i(m)}{\chi_s(m)}.
+\]
+Choose $S$ containing the infinite places and the finite prime supports
+of all the constants and bases. At each place in $S$ replace a coordinate
+of maximum modulus in the identity frame by the sum. The latter evaluates
+to $1$. Thus the left side of \eqref{eq:sub} is
+\[
+ \prod_{v\in S}\left(
+   \frac{\prod_i |x_i|_v}{\|x\|_v^{r+1}}\right)^{e_v}
+     = H_F(x)^{-(r+1)}
+\]
+by the product formula for the $S$-units. The bound is uniform over
+the finitely many choices of frames.
+
+For $h(x)\le B$, enumerate a finite superset of the projective points
+of that height. Normalize a representative $w$ with nonzero sum by
+dividing by the sum. Discard any tuple with a zero coordinate, then
+intersect the multiplicative equations prescribing its coordinates.
+For $h(x)>B$, input H supplies an enumerably bounded projective $y$
+with $y\cdot x=0$. For each candidate take $j$ with $y_j\ne0$ and solve
+both equations
+\[
+       \sum_i y_ix_i=0,\qquad
+       \sum_{i\ne j}(1-y_i/y_j)x_i=1.
+\]
+Each has at most $r$ terms including the constant. Intersect the two
+answers and take the union over candidates. Together the two equations
+imply the original equation even for an extraneous $y$.
+
+For either enumeration with logarithmic height bound $C$, normalize one
+nonzero coordinate to $1$. All remaining coordinates have absolute
+logarithmic height at most $C$ and degree at most $D=[F:\Q]$. Their
+primitive minimal polynomials have coefficients bounded by
+$2^D\exp(DC)$, by the formula for Mahler measure and elementary symmetric
+functions. Use any larger integer cutoff and take the roots in $F$.
+This requires no exact comparison between logarithms. The term count
+decreases at every recursive call.
+\end{proof}
+
+For the following lemma consider the common language expanded by
+$\Pow_{\alpha_1},\ldots,\Pow_{\alpha_s}$. Equivalently we may use the
+total functions $n\mapsto\alpha_i^n$. Normalize their arguments to
+variables by fresh time quantifiers constrained by the corresponding
+Presburger equations.
+
+\begin{lemma}\label{lem:alternation}
+Field quantifiers can be effectively eliminated from this language,
+allowing new time quantifiers. If no field variables remain, the result
+is effectively Presburger under H.
+\end{lemma}
+\begin{proof}
+Consider an innermost field quantifier, written $\exists y$. Its scope
+can contain time quantifiers. Rename all bound variables apart. Each
+field atom is a polynomial equality in $y$, with coefficients polynomial
+in the other data variables and in values of the power functions. Let
+$D$ bound all degrees in $y$. Fix the outer parameters. The coefficients
+for all possible time assignments belong to one number field $F$ since
+the data parameters and bases are algebraic.
+
+First replace every equality by the simultaneous vanishing of all its
+coefficients. The resulting pattern is realized for all time assignments
+at once by any $y$ of degree greater than $D$ over $F$. Such algebraic
+numbers exist since degrees over $\Q$ are unbounded. If $D=0$ this
+suffices.
+
+Otherwise any witness giving a different pattern is a root of some
+nonzero specialized polynomial $p$ from the list. Guess that atom and
+use fresh time witnesses for its internally bound time variables.
+Among the at most $D$ distinct roots of $p$, consider one desired root.
+For each other root with a different truth pattern across all the atoms
+and their time assignments, one signed test at one time tuple distinguishes
+it. Guess up to $D-1$ such tests, signs and time tuples. Let $C$ be the
+roots of $p$ meeting the guessed tests. Require $p$ nonzero and $C$
+nonempty, using pure field elimination.
+
+For each atom require that its truth at all assignments of its internal
+time variables is constant across the members of $C$. This uses universal
+time quantifiers and a pure field test on two candidate members,
+eliminated pointwise. Replace each original occurrence by the
+field-eliminated condition that some member of $C$ satisfies it at those
+times, leaving the original connectives and binders in place. Any one
+member of $C$ now works for the entire scope. Conversely the distinguishing
+tests above supply a cell for every nongeneric witness. This is a finite
+disjunction of templates, using extra time quantifiers and no new field
+quantifiers after elimination.
+
+Iterate. Once there are no field variables, the field atoms are character
+equations in the time variables. Lemma~\ref{lem:characters} and restriction
+to nonnegative integers give Presburger formulas, since membership in a
+lattice coset is expressible by integer linear equations. Standard
+Presburger elimination finishes the computation \cite{Presburger}.
+\end{proof}
+
+\section{Completeness of the invariant}\label{sec:complete}
+
+The distinction between two different lists of bases requires more than
+decidability on the time sort. A power graph has a field variable free.
+Our argument uses a separate integer index for its possible values.
+
+\begin{lemma}[Independent powers]\label{lem:rect}
+Suppose $[\beta]\notin\Span_\Q\{[\alpha_1],\ldots,[\alpha_s]\}$.
+For every formula $\varphi(n,x)$ in the language of these $s$ powers
+with algebraic parameters, the set
+\[
+       \{(n,k)\in\N^2:\varphi(n,\beta^k)\}
+\]
+is a finite union of rectangles $A\times B$ with $A$ Presburger and
+$B$ finite or cofinite, assuming H.
+\end{lemma}
+\begin{proof}
+Apply the field elimination of Lemma~\ref{lem:alternation} before
+substituting $x=\beta^k$. Clear denominators where necessary. The
+external index $k$ occurs only through the field input, and is distinct
+from all time variables $\mathbf m$, including bound ones. The remaining
+field atoms have the form
+\begin{equation}\label{eq:rect}
+     \sum_{j=0}^d A_j(\mathbf m)\beta^{jk}=0,
+\end{equation}
+where $A_j$ are sums of characters in the given bases with algebraic
+coefficients. By Lemma~\ref{lem:characters} the solution set is a finite
+union of cosets, initially on the full integer lattice.
+
+Consider a coset containing a direction $(v,l)$ in its lattice with
+$l\ne0$. At any point $(\mathbf m,k)$ of the coset substitute
+$(\mathbf m+tv,k+tl)$ for every integer $t$ in \eqref{eq:rect}. Distinct
+powers $j$ give disjoint sets of bases in $t$, since equality of two
+bases would give
+$\beta^{(j-j')l}\in\langle\alpha_1,\ldots,\alpha_s\rangle$.
+By independence of distinct characters each $j$-block vanishes
+separately. Setting $t=0$ shows $A_j(\mathbf m)=0$ for every $j$.
+Thus the entire projection of this coset onto $\mathbf m$ can be
+multiplied by all of $\Z$ in the $k$ direction without adding a false
+solution. The remaining cosets have constant $k$. Restriction to
+nonnegative indices gives the required rectangles for the atom.
+Time atoms are independent of $k$. Finite unions of these rectangles
+are closed under Boolean operations and projection of any of the
+internal time variables, proving the assertion.
+\end{proof}
+
+\begin{corollary}\label{cor:powers}
+A power graph $\Pow_\beta$ is definable from the listed powers precisely
+when $[\beta]$ is in their rational span. In that case both signs of
+the graph have effective existential definitions.
+\end{corollary}
+\begin{proof}
+For an independent $\beta$ the graph would give the diagonal in
+Lemma~\ref{lem:rect}, since $\beta$ has infinite order. This is impossible,
+as the rectangles give only finitely many distinct sections.
+In the other direction clear denominators and kill a possible root
+of unity to get $\beta^d=\prod_i\alpha_i^{c_i}$ with $d>0$.
+On $n=dj+r$, $0\le r<d$, use
+$\beta^n=\beta^r\prod_i(\alpha_i^j)^{c_i}$. The inputs are nonzero,
+so negative exponents can be cleared. The multiplicative relation
+algorithm decides which case holds and supplies the identity.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+On each normalized progression compute $H$ and test for the additive
+axis. When all the subgroups contain it, Section~\ref{sec:quot} gives
+a list of interdefining powers. Take $W$ to be the span of their classes.
+Lemma~\ref{lem:alternation} proves the assertion about the time sort,
+and Corollary~\ref{cor:powers} proves both necessity and sufficiency of
+inclusion for any two such lists.
+
+If one subgroup fails to contain the axis, set $W=\top$. The existential graph
+$\Top$ constructed above defines multiplication on times by asking for
+the three corresponding field values and checking the field product.
+The Davis--Putnam--Robinson--Matiyasevich theorem \cite{DPRM} now implies
+existential undecidability. In particular this graph cannot be definable
+in a system of the first kind.
+
+Conversely, using $\Top$ one can recover any of the original hidden
+recurrences existentially. In a fixed rational basis of a number field
+containing its data, the graph of the algorithm taking $n$ to signed
+integer numerators and positive denominators for its coordinates is
+computable. Use differences of nonnegative integers for signs. The
+effective Diophantine representation theorem \cite{DPRM} gives an
+existential arithmetic definition of this graph. Convert its output to
+field coordinates by $\Top$ and recover the element with field equations.
+After Theorem~\ref{th:exp} either sign of each primitive query is then
+a constructible test. Thus all systems with invariant $\top$ mutually
+define one another and define every power graph. The signed existential
+definitions compose by putting matrices in negation normal form and
+renaming the witnesses. This proves all assertions.
+\end{proof}
+
+
+\section{Examples, restrictions and finite checks}
+
+The first example in the introduction has invariant $\top$. For the
+second it is the line spanned by $[2]$. Even a predicate true at every
+$x$ except $x=n$ exposes the additive coordinate. Its first closed
+layer is the whole line and the second is the missing point. In contrast
+a test returning $x=n$ only when $2^n=8$ and returning false otherwise
+has zero invariant. A finite exceptional time cannot distinguish this
+system from the common language up to definability.
+
+For a concrete example of recovery from several shifts, let the observer
+see only the graph of $f(n)=2^n+2^{-n}$. A single fiber is symmetric under
+inverting the hidden torus coordinate. Two neighboring fibers give
+$2^n=(2f(n+1)-f(n))/3$, so the invariant is still the line spanned
+by $[2]$. In contrast the graph of $6^n$ gives only the line spanned by
+$[2]+[3]$. Neither $2^n$ nor $3^n$ is individually definable from it,
+even though either one together with $6^n$ recovers the other.
+
+The field tests use exact equality and have no order predicate.
+The number of consecutive tests in \eqref{eq:window} and the signed
+sample sizes are bounds for existential certificates. They give no
+online procedure for finding the witnesses from a black box. The size
+of the arithmetic bounds also precludes any claim of practical runtime.
+
+Unrestricted arity of time arguments changes the classification problem
+itself. Given an integer polynomial $P$, offer just the relation
+\[
+ P(n_1,\ldots,n_s)=0\quad\text{and}\quad x=j\cdot1_K
+\]
+with $s+1$ time arguments and the data parameter $x$. Every hidden
+clock can be the linear recurrence $n\mapsto n$. If $P$ has no solution
+in $\N^s$ the added relation is empty. If it has a solution, existential
+quantification over the first $s$ times defines $\Top$. An algorithm
+classifying decidability for unrestricted arity would therefore solve
+Hilbert's tenth problem. This does not classify the fixed binary case.
+The restriction to algebraic input constants also matters. Naming
+$2\pi i$ in an exponential test makes $\exp(2\pi i x)=1$ define all
+integers in the field sort.
+
+\subsection{Reproducible calculations}
+The accompanying file \texttt{verify.py} uses only the Python standard
+library. Running \texttt{python3 -I -S -B verify.py} produced the following
+counts with no failed assertions.
+\begin{center}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Family & Instances\\
+\midrule
+Shift matrices and their one-row deletions & 60\\
+Rational graphs with poles or cancellations & 8\\
+Pairs of three-layer samples & 256\\
+Formal nested-exponential triples & 1,331\\
+\bottomrule
+\end{tabular}
+\end{center}
+The shift tests use five rational base lists, degrees from zero to three,
+and three starting indices. They also include a separate torsion
+collision. For the graph tests, the code compares the formal derivative
+criterion $P_tQ-PQ_t\ne0$ against collisions of finite records on a grid.
+The plane example deletes $X=a$ and restores $(a,b)$. The evaluation
+ranks at degree one are $3,2,1$ on its three closed layers.
+The formal computation compares supports representing
+$\exp(\exp(a)+\exp(b))$ and $\exp(2\exp(c))$ for eleven rational inputs
+per variable. It also checks a denominator-clearing substitution and
+the two introductory arithmetic reductions. These are finite checks
+of examples. They do not implement general quantifier elimination or
+verify S, Z, H or the classification theorem.
+
+
+\begin{thebibliography}{10}
+\small
+\bibitem{Skolem} L.~Alp\"oge, an anonymous collaborator and Claude,
+\href{https://github.com/Deicyde/alpoge-dec14/blob/e4d4ff2f8631c051f6ddfc27bb8e47996bd4ff92/Arithmetic/project-03/src/Statements/SkolemProblem.lean}{\emph{Skolem problem, project 03}}, Lean statement in the unofficial mirror (2026), SkolemProblem.lean.
+
+\bibitem{Subspace} L.~Alp\"oge, an anonymous collaborator and Claude,
+\href{https://github.com/Deicyde/alpoge-dec14/blob/e4d4ff2f8631c051f6ddfc27bb8e47996bd4ff92/Arithmetic/project-11/src/Statements/EffectiveSubspace.lean}{\emph{Effective subspace theorem, project 11}}, Lean statement in the unofficial mirror (2026), EffectiveSubspace.lean.
+
+\bibitem{BHK} A.~Block Gorman, P.~Hieronymi and E.~Kaplan,
+\href{https://doi.org/10.4064/fm857-1-2020}{\emph{Pairs of theories satisfying a Mordell--Lang condition}}, Fundamenta Mathematicae \textbf{251} (2020), 131--160.
+
+\bibitem{vdDG} L.~van den Dries and A.~G\"unayd{\i}n,
+\href{https://doi.org/10.1017/S0024611506015747}{\emph{The fields of real and complex numbers with a small multiplicative group}}, Proceedings of the London Mathematical Society \textbf{93} (2006), 43--81.
+
+\bibitem{Laurent} M.~Laurent,
+\href{https://doi.org/10.1007/BF01388597}{\emph{{\'E}quations diophantiennes exponentielles}}, Inventiones Mathematicae \textbf{78} (1984), 299--327.
+
+\bibitem{DPRM} Yu.~V.~Matiyasevich,
+\href{https://doi.org/10.1070/IM1971v005n01ABEH001004}{\emph{Diophantine representation of enumerable predicates}}, Mathematics of the USSR-Izvestiya \textbf{5} (1971), 1--28.
+
+\bibitem{Schanuel} OpenAI,
+\href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/Transcendence/Schanuel.lean}{\emph{Schanuel's conjecture}}, OpenAI Math Release, December 11 edition (2026), Schanuel.lean.
+
+\bibitem{Presburger} M.~Presburger,
+\href{https://doi.org/10.1080/014453409108837187}{\emph{On the completeness of a certain system of arithmetic of whole numbers in which addition occurs as the only operation}}, History and Philosophy of Logic \textbf{12} (1991), 225--233.
+
+\bibitem{Shkop} A.~C.~Shkop,
+\href{https://doi.org/10.1080/00927872.2010.489918}{\emph{Schanuel's conjecture and algebraic roots of exponential polynomials}}, Communications in Algebra \textbf{39} (2011), 3813--3823.
+
+\bibitem{Towsner} H.~Towsner,
+\href{https://arxiv.org/abs/2306.12239}{\emph{From saturated embedding tests to explicit algorithms}}, Preprint (2023), arXiv 2306.12239.
+\end{thebibliography}
+\end{document}
