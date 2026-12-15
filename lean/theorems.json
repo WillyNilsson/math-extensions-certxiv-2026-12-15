@@ -1,7 +1,10 @@
 {
   "files": {
     "FixedQuery/Adaptive.lean": "df51cf60a6fef44e17a5b07a328ba24058397a7c54cdeae2f5750786f4d4386f",
+    "FixedQuery/AllTargetMatrix.lean": "7b6d731573a1f15d07b3a041e76ee1266a40a15cfd9932a371e381d39873daa4",
+    "FixedQuery/AllTargets.lean": "5456fc4839358951010ea2b2ffa70b92d8e7695608cf96f177154cf60f293a99",
     "FixedQuery/Anchor.lean": "116f2bf0aae3922b5c5b5f96a699854af46e73c8eae64133f82ddb666521c0a5",
+    "FixedQuery/Article.lean": "03c97abefefb0441c3886b5d9dc65546617260dd0e8f075258bb557aa19486e8",
     "FixedQuery/Asymptotic.lean": "9ff81629f6437b287950718f2b0ff3e7f9c2a589b45c486f4438e026e01a2278",
     "FixedQuery/Board.lean": "8d84a8930ffec23de1463981a672baa5886ee2eb01929e4f36024eef0c199be6",
     "FixedQuery/Circuit.lean": "1c7c4554b7303b57d59fa458b2eeb195a723081b07891c8e6efa120c6e2f64d3",
@@ -72,7 +75,11 @@
     "FixedQuery/OneProfile.lean": "2d99a03d4b8559574b3d8aac3d5134509d887f42744c585d0aeee44e020fa879",
     "FixedQuery/OneRace.lean": "68793e7540d85732df7b6ebf2d3893470d23e363cc289aa858c7b47751ed088a",
     "FixedQuery/OneSupport.lean": "1c1634de542974d3986e140789e62906d232a5f94469f74f4da1d6cef2f19964",
+    "FixedQuery/Pivot.lean": "d5bfdf6c1d78dfd1400d7b1ef3b8bf61418348e3dcc15dcc88e7191a8cb553e5",
     "FixedQuery/PolynomialDrift.lean": "de2c7d4ed568e98eeb4b4acfeecf8c0606bc59426ff4e44229344e915817b3ba",
+    "FixedQuery/Promise.lean": "246ba7b6ba4c3a5049a0a80eb2b674ab1b7b0f98041234be1b08bbfc8447becd",
+    "FixedQuery/PromiseConverse.lean": "ce14cca1d7345d879169678e89b8006d544c4317fb91bbdd5d5b6da24f428fd5",
+    "FixedQuery/PromiseSpec.lean": "5136f7274d21ee98a5625ca1718a56aff1450551d512ba350125998fd282d286",
     "FixedQuery/Raw.lean": "ad1412017d067caa5808fd00bdcb1ec167bf434da5932d6456625512987a0d2f",
     "FixedQuery/Reach.lean": "36984cda06256c00921bf151b7af1c81f551477adaa50000f900b8f6a30c96ad",
     "FixedQuery/Refinement.lean": "7915b20a25c60bea70695104c488eced72c0335f674b56004d9b27a86cbe3486",
@@ -84,11 +91,23 @@
     "FixedQuery/SecondLower.lean": "5542fa09e8c49ac303802d6a86819f913e690046f785d1d16b0cadbb75ad4054",
     "FixedQuery/SecondOne.lean": "52bc4551104495652a395f0985db0aae4b7701d6b6017e7b4e514466386e9e71",
     "FixedQuery/SecondUpper.lean": "4f2c216702d6c90ebcf06e6fca1af148a9ead52af87caf0b1dd44a281ede9db5",
+    "FixedQuery/Sentence.lean": "70c4a43ff977eb6ebaefebba51079c7f6585087434f7ef3aab78b8d16cb2a7b4",
+    "FixedQuery/SentenceAtom.lean": "9975ed59938217bdc5c2a33b8ebccd4aca0c2cc6ee0d9f4359e97143a7a3e0db",
+    "FixedQuery/SentenceBind.lean": "923471112391a6b2e358ce97311aa98ee786454ee449d597e4afbcf7b2097829",
+    "FixedQuery/SentenceComplete.lean": "9a7697ffa4802245112296dea10202919a780a6dc867ee1894cb6f8550c2bbdd",
+    "FixedQuery/SentenceDegree.lean": "dd3b61bab800695a1fad24f60732039a7a6e7023392fdc2d00a6cd6b11ab2752",
+    "FixedQuery/SentenceExpress.lean": "08886d4a894dc0ca1eb0e58c83410fb21e8c34bc99090779bf2e04e471500abd",
+    "FixedQuery/SentenceExtract.lean": "9522351ef941f201f50aa9e0f02feac13bbc91e1f33f6eb94e738b9debc9e57e",
+    "FixedQuery/SentenceFamily.lean": "bcccaefab067bc6d18c16739040b5cadb419a342f5f47f7f3cbc6be60b9bbbcc",
+    "FixedQuery/SentencePositive.lean": "ac43f649478fa8e56ef20d2f183d2bcfa122670f10a6c4f3907682250565bd18",
+    "FixedQuery/SentenceRows.lean": "f6ef6f57ba84ae0c63b617c38e7340da41425c63aca01737e796468cf038c891",
+    "FixedQuery/SentenceTable.lean": "28dcc4afbee09154e6bfad5dc13d012c6baa712938ade3f4e9a693ad307a3b44",
     "FixedQuery/Separation.lean": "bf1e65f2e3032b39d138f7e669e60a89ff36ad2502cccc939917c3a59166a295",
     "FixedQuery/SeparationAtom.lean": "1ca07279d6d2e1197ccb2ace85709509412d0623a77727b5c6053d1ffae4c5a3",
     "FixedQuery/SeparationCut.lean": "688dac049885404d95d00ba5bf6a8420e60113ea74a632b510e0adaf655437ef",
     "FixedQuery/SeparationPositive.lean": "a7f11af365ac8c086cfb4b4728f46caf3058c5965180869f0f3b0a6ab66b7228",
     "FixedQuery/Single.lean": "49c3a5637ee8ecd37cee1767a870e311c8dd494e15cfe5addb0ab13668c7d68c",
+    "FixedQuery/Slack.lean": "3106622ae6af32635fbe1643d415eb34ed1e443b56675b1008aa5b049bff3fdf",
     "FixedQuery/Slots.lean": "73a83709202413b3fa5a4bd56e89cec36bef84e3fda8ab4143c0fc198d7b00a0",
     "FixedQuery/Spectrum.lean": "1e64d88c521d4671d44a1176f1b576ad966adcf3abe900fd26f2a22731af95d8",
     "FixedQuery/Square.lean": "22646cacdcd8ac5ba4546b290398d1dbe5910a9a06a0d95bcfccb6f72bf797b5",
@@ -102,6 +121,10 @@
     "FixedQuery/TailEstimate.lean": "b8f7dca1ea0d3bb3eceb91b709ca8d97b983fd3150b963dce84db564aa3a91a0",
     "FixedQuery/Tape.lean": "6c6acf6ae6e58ff0f857a5de2ce72f02d6fdd4c351e8cdb7a903ec4f06bf022c",
     "FixedQuery/TapeCost.lean": "7561d3eefea8ec6f9bc7e53c5570955f90a0d4226db01c12cc17abb71bfcbb9b",
+    "FixedQuery/Tarski.lean": "7d7fde0fb88b2e7ba4ab1ff0e23ea46d0efe444a1f7e43514c9fe183f56392a5",
+    "FixedQuery/TarskiFinite.lean": "0b63c841faf67b0cb91e46df0c5f0d2c86f644a03d140a8d953a554b558cce8e",
+    "FixedQuery/TarskiStep.lean": "7122c2e7273833350ecb13c34418e246a303ecc46391fb794c992aa2fe5359a8",
+    "FixedQuery/TarskiUpper.lean": "c7adcf2820f4930a1f0ba348ad980c9b57b8d65fdb38de13d82a0df3cafd54d0",
     "FixedQuery/Three.lean": "f0c78ee9dba4d3a15fd918c8bfc16d968463dcb1ce1ba27ab6358082f4b78311",
     "FixedQuery/ThreeFO.lean": "9b09ee2dad43beb744c5a218338d795e7628b7025134d0ee34f1f0aff3f8b81b",
     "FixedQuery/ToPoints.lean": "f3bd4ee85c81cf916e8d650b845c3b59557c05a1ec5753806d36a22d72052203",
@@ -139,7 +162,7 @@
     "OAI/NumberTheory/SingleFold/SquareSupport.lean": "5c41687558b354fc86aab6a1acaf55543ee739df3dd53671c362e3cc0503c644",
     "OAI/NumberTheory/SingleFold/Torsion.lean": "d05cc841e313e0be248a970b66eefd12f0ffe39641a1fffad0dad44c12ce7f5b",
     "OAI/NumberTheory/SingleFold/TuringSimulation.lean": "420229eff47a4f0f63a5ba311d686ca10fa622484ae7a800c9d1a21fc5edd138",
-    "FixedQuery.lean": "7f50446f4e795908c8cd22cd329e25bbf2af4d1034b04f7bde1e062e747c6d0e",
+    "FixedQuery.lean": "4a41646df721f515b407c5a215f67e706d6d4f1964d6fe53cdc839e2513e390f",
     "lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
     "lakefile.toml": "d73096f0d0bb1df960ede76dfd103c087176b93bee8e0ed564a00d9d05a15f6c",
     "lake-manifest.json": "511b07edb95f5a1366e393b701ea6dae283cbdfcfe8e935d369dbd59e8180cb2",
@@ -149,9 +172,9 @@
     "vendor/manifest.json": "dba305015ac2ea91e3fb8a8412b503a0255dd9a3b53a882d55480f981e2ab5bd",
     "vendor/LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
   },
-  "modules": 111,
+  "modules": 134,
   "vendor_modules": 28,
-  "public_rows": 1490,
+  "public_rows": 1599,
   "vendor_rows": 630,
   "replay": "leanchecker --fresh -v FixedQuery",
   "theorems": [
@@ -184,6 +207,46 @@
       "module": "FixedQuery.Adaptive",
       "name": "FixedQuery.One.Adaptive.missed",
       "statement": "∀ {A : Type} {P : ℕ → ℕ → Prop} {p : FixedQuery.One.Adaptive.Procedure A} [inst : Primcodable A]\n  [Finite A],\n  FixedQuery.One.Escapes P →\n    Partrec p →\n      ∀ {q : ℕ → ℕ},\n        Computable q →\n          ∃ z,\n            ¬∃ w, w.length ≤ q z ∧ ∃ d, Sum.inr d ∈ p (z, w) ∧ FixedQuery.Compiler.Decides d (P z)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.AllTargetMatrix",
+      "name": "FixedQuery.AllTargets.all_targets",
+      "statement": "∀ {B : ℕ},\n  1 < B →\n    ∀ {f : ℕ → ℕ},\n      Computable f →\n        ∃ n m k A C c τ,\n          ∀ (b : ℕ),\n            (∃ x y, FixedQuery.AllTargets.Mixed B A C c τ b x y) ∧\n              ∀ (x : Fin n → ℕ) (y : Fin m → ℕ),\n                FixedQuery.AllTargets.Mixed B A C c τ b x y →\n                  ∃ i, f (FixedQuery.First.bits b) < (x i).size"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.AllTargetMatrix",
+      "name": "FixedQuery.AllTargets.uniform_long",
+      "statement": "∃ n,\n  ∀ (B : ℕ),\n    1 < B →\n      ∃ m k A C c τ p q u v a d,\n        FixedQuery.AllTargets.TwoEntries A p q u v ∧\n          τ ≠ p ∧\n            τ ≠ q ∧\n              a ≠ d ∧\n                (∀ (i : Fin k) (j : Fin m), -1 ≤ C i j ∧ C i j ≤ 1) ∧\n                  (∀ (i : Fin k), c i = 0 ∨ c i = -1) ∧\n                    ∀ (f : ℕ → ℕ),\n                      Computable f → ∃ z, FixedQuery.AllTargets.Long B (A z) C c τ a d f"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.AllTargets",
+      "name": "FixedQuery.AllTargets.alternating",
+      "statement": "∀ {α : Type} {f : ℕ → ℕ} [inst : Primcodable α] (M : FixedQuery.Emission.Presentation α),\n  Computable f →\n    ∃ p,\n      ∀ (b : ℕ),\n        (∀ (j : Bool),\n            ∃ x, (M.system p).valid x ∧ (M.system p).tag x = j ∧ b ≤ (M.system p).anchor x) ∧\n          ∀ (x y : α),\n            (M.system p).valid x →\n              (M.system p).valid y →\n                (M.system p).tag x ≠ (M.system p).tag y →\n                  b ≤ (M.system p).anchor x →\n                    b ≤ (M.system p).anchor y →\n                      f (FixedQuery.First.bits b) < ((M.system p).anchor x).size ∨\n                        f (FixedQuery.First.bits b) < ((M.system p).anchor y).size"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.AllTargets",
+      "name": "FixedQuery.AllTargets.templates",
+      "statement": "∃ n m,\n  ∀ (B : ℕ),\n    1 < B →\n      ∃ r s L R l t a d,\n        (∃ i, FixedQuery.Direct.SingleEntry i L l) ∧\n          (∃ i, FixedQuery.Direct.SingleEntry i R t) ∧\n            ∀ (f : ℕ → ℕ),\n              Computable f →\n                ∃ z,\n                  ∀ (b : ℕ),\n                    (∃ x y,\n                        FixedQuery.Direct.Solves B L l z x ∧\n                          FixedQuery.Direct.Solves B R t z y ∧ b ≤ x a ∧ b ≤ y d) ∧\n                      ∀ (x : FixedQuery.Raw.Vec n) (y : FixedQuery.Raw.Vec m),\n                        FixedQuery.Direct.Solves B L l z x →\n                          FixedQuery.Direct.Solves B R t z y →\n                            b ≤ x a →\n                              b ≤ y d →\n                                f (FixedQuery.First.bits b) < (x a).size ∨\n                                  f (FixedQuery.First.bits b) < (y d).size"
     },
     {
       "axioms": [
@@ -831,6 +894,16 @@
       "module": "FixedQuery.Anchor",
       "name": "FixedQuery.Anchor.wires_shift",
       "statement": "∀ {h : ℕ} (k : ℕ) (c : Fin (h + 2) → ℕ),\n  FixedQuery.Anchor.wires (FixedQuery.Anchor.shift k c) = FixedQuery.Anchor.wires c"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Article",
+      "name": "FixedQuery.Direct.article_fibers",
+      "statement": "∃ n a,\n  ∀ (S : Set (Fin 2 → ℕ)),\n    (REPred fun x => x ∈ S) →\n      ∀ (B : ℕ),\n        1 < B →\n          ∃ m A s d f,\n            FixedQuery.Direct.SingleEntry a A s ∧\n              Computable d ∧\n                Partrec₂ f ∧\n                  (∀ (z t : ℕ), (f z t).Dom ↔ FixedQuery.Wiring.pair z t ∈ S) ∧\n                    (∀ (z t : ℕ) (x : FixedQuery.Raw.Vec n),\n                        x ∈ f z t ↔ FixedQuery.Direct.Solves B A s z x ∧ d x = t) ∧\n                      ∀ (z : ℕ) (x : FixedQuery.Raw.Vec n),\n                        FixedQuery.Direct.Solves B A s z x →\n                          ∀ (i : Fin n), ∃ k ≥ d x, x i = k * B ^ k"
     },
     {
       "axioms": [
@@ -5746,6 +5819,115 @@
         "Quot.sound",
         "propext"
       ],
+      "module": "FixedQuery.Pivot",
+      "name": "FixedQuery.Wiring.Marker.splitPivot",
+      "statement": "∀ {B n : ℕ} {a : Fin n} {S : Set (Fin 2 → ℕ)} (M : FixedQuery.Wiring.Marker S B n a),\n  1 < B →\n    ∃ N,\n      FixedQuery.Wiring.Pivot.Transport B a M.form N.form ∧\n        N.label = M.label ∘ FixedQuery.Wiring.Pivot.old ∧\n          ∃ m A s,\n            FixedQuery.Direct.SingleEntry (Fin.last n) A s ∧\n              ∀ (z : ℕ) (y : FixedQuery.Raw.Vec (n + 1)),\n                FixedQuery.Direct.Solves B A s z y ↔\n                  FixedQuery.Raw.Form.holds (FixedQuery.Numerical.rangeB B) y (N.form z)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Pivot",
+      "name": "FixedQuery.Wiring.OneRow.splitPivot",
+      "statement": "∀ {B n : ℕ} {a : Fin n} {form : ℕ → FixedQuery.Raw.Form (Fin n)},\n  FixedQuery.Wiring.OneRow B a form →\n    ∃ g,\n      FixedQuery.Wiring.OneRow B (Fin.last n) g ∧\n        FixedQuery.Wiring.Pivot.Collected B g ∧\n          ∀ (z : ℕ) (y : Fin (n + 1) → ℕ),\n            FixedQuery.Raw.Form.holds (FixedQuery.Numerical.rangeB B) y (g z) ↔\n              y (Fin.last n) = y a.castSucc ∧\n                FixedQuery.Raw.Form.holds (FixedQuery.Numerical.rangeB B)\n                  (FixedQuery.Wiring.Pivot.old y) (form z)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Pivot",
+      "name": "FixedQuery.Wiring.Pivot.Transport.copy_iff",
+      "statement": "∀ {B n : ℕ} {a : Fin n} {form : ℕ → FixedQuery.Raw.Form (Fin n)}\n  {g : ℕ → FixedQuery.Raw.Form (Fin (n + 1))},\n  FixedQuery.Wiring.Pivot.Transport B a form g →\n    ∀ (z : ℕ) (x : FixedQuery.Raw.Vec n),\n      FixedQuery.Raw.Form.holds (FixedQuery.Numerical.rangeB B) (FixedQuery.Wiring.Pivot.copy a x)\n          (g z) ↔\n        FixedQuery.Raw.Form.holds (FixedQuery.Numerical.rangeB B) x (form z)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Pivot",
+      "name": "FixedQuery.Wiring.Pivot.copy_all",
+      "statement": "∀ {n : ℕ} (a : Fin n) (x : FixedQuery.Raw.Vec n) (P : ℕ → Prop),\n  (∀ (i : Fin (n + 1)), P (FixedQuery.Wiring.Pivot.copy a x i)) ↔ ∀ (i : Fin n), P (x i)"
+    },
+    {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Pivot",
+      "name": "FixedQuery.Wiring.Pivot.copy_last",
+      "statement": "∀ {n : ℕ} (a : Fin n) (x : FixedQuery.Raw.Vec n),\n  FixedQuery.Wiring.Pivot.copy a x (Fin.last n) = x a"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Pivot",
+      "name": "FixedQuery.Wiring.Pivot.copy_of_eq",
+      "statement": "∀ {n : ℕ} {a : Fin n} {y : FixedQuery.Raw.Vec (n + 1)},\n  y (Fin.last n) = y a.castSucc → FixedQuery.Wiring.Pivot.copy a (FixedQuery.Wiring.Pivot.old y) = y"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Pivot",
+      "name": "FixedQuery.Wiring.Pivot.copy_old",
+      "statement": "∀ {n : ℕ} (a : Fin n) (x : FixedQuery.Raw.Vec n) (i : Fin n),\n  FixedQuery.Wiring.Pivot.copy a x i.castSucc = x i"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Pivot",
+      "name": "FixedQuery.Wiring.Pivot.copy_primrec",
+      "statement": "∀ {n : ℕ} (a : Fin n), Primrec (FixedQuery.Wiring.Pivot.copy a)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Pivot",
+      "name": "FixedQuery.Wiring.Pivot.old_copy",
+      "statement": "∀ {n : ℕ} (a : Fin n) (x : FixedQuery.Raw.Vec n),\n  FixedQuery.Wiring.Pivot.old (FixedQuery.Wiring.Pivot.copy a x) = x"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Pivot",
+      "name": "FixedQuery.Wiring.Pivot.old_primrec",
+      "statement": "∀ {n : ℕ}, Primrec FixedQuery.Wiring.Pivot.old"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Pivot",
+      "name": "FixedQuery.Wiring.marker_exact",
+      "statement": "∀ (S : Set (Fin 2 → ℕ)),\n  (REPred fun a => a ∈ S) →\n    ∃ n a,\n      ∀ (B : ℕ),\n        1 < B →\n          ∃ M N,\n            FixedQuery.Wiring.Pivot.Transport B a M.form N.form ∧\n              N.label = M.label ∘ FixedQuery.Wiring.Pivot.old ∧\n                ∃ m A s,\n                  FixedQuery.Direct.SingleEntry (Fin.last n) A s ∧\n                    ∀ (z : ℕ) (y : FixedQuery.Raw.Vec (n + 1)),\n                      FixedQuery.Direct.Solves B A s z y ↔\n                        FixedQuery.Raw.Form.holds (FixedQuery.Numerical.rangeB B) y (N.form z)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
       "module": "FixedQuery.PolynomialDrift",
       "name": "FixedQuery.GeneralDrift.polynomial_multiplication_definable",
       "statement": "∀ {B : ℕ},\n  2 ≤ B →\n    ∀ (P Q : Polynomial ℚ),\n      0 < P.natDegree →\n        0 < Q.natDegree →\n          0 < P.leadingCoeff →\n            (∀ (n : ℕ), ∃ z, ↑z = Polynomial.eval (↑n) P * ↑B ^ n + Polynomial.eval (↑n) Q) →\n              FixedQuery.Drift.PE (FixedQuery.GeneralDrift.PolynomialRange B P Q) fun d =>\n                d.2 = d.1.1.2 * d.1.2"
@@ -5769,6 +5951,174 @@
       "module": "FixedQuery.PolynomialDrift",
       "name": "FixedQuery.GeneralDrift.polynomial_recovery",
       "statement": "∀ {B : ℕ},\n  2 ≤ B →\n    ∀ (P Q : Polynomial ℚ),\n      0 < P.natDegree →\n        0 < Q.natDegree →\n          0 < P.leadingCoeff →\n            ∀ {f : ℕ → ℤ},\n              (∀ (n : ℕ), ↑(f n) = Polynomial.eval (↑n) P * ↑B ^ n + Polynomial.eval (↑n) Q) →\n                Nonempty (FixedQuery.GeneralDrift.Recovery B f)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Promise",
+      "name": "FixedQuery.Promise.Lift.bijection",
+      "statement": "∀ {m n : ℕ} {a : Fin n} {A : ℕ → Fin (m + 1) → Fin n → ℤ} {s : Fin (m + 1) → Bool},\n  FixedQuery.Direct.SingleEntry a A s →\n    FixedQuery.Direct.Sparse a A →\n      ∃ d T ι,\n        Function.Injective ι ∧\n          Set.range ι = T.J ∧\n            ι a = T.a ∧\n              ∀ (B z b : ℕ),\n                (∀ u ∈ T.fiber B z b, FixedQuery.Direct.Solves B A s z (u ∘ ι)) ∧\n                  ∀ (x : FixedQuery.Raw.Vec n),\n                    FixedQuery.Direct.Solves B A s z x → ∃! u, u ∈ T.fiber B z b ∧ u ∘ ι = x"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Promise",
+      "name": "FixedQuery.Promise.halting",
+      "statement": "∀ {B : ℕ},\n  1 < B →\n    ∃ r d T,\n      T.Represents B FixedQuery.Jump.halts ∧\n        ∀ (O : Set (ℕ →. ℕ)),\n          FixedQuery.Jump.Compiles O (T.answer B) ↔ Nat.RecursiveIn O FixedQuery.Jump.haltOracle"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Promise",
+      "name": "FixedQuery.Promise.universal",
+      "statement": "∀ {B : ℕ} {P : ℕ → Prop}, 1 < B → REPred P → ∃ r d T, T.Represents B P"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.PromiseConverse",
+      "name": "FixedQuery.Promise.Template.enumerable",
+      "statement": "∀ {B m n : ℕ} (T : FixedQuery.Promise.Template m n),\n  1 < B → ∀ (b : ℕ), REPred fun z => T.answer B z b"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.PromiseConverse",
+      "name": "FixedQuery.Promise.Template.fiber_primrec",
+      "statement": "∀ {B m n : ℕ} (T : FixedQuery.Promise.Template m n),\n  1 < B → ∀ (b : ℕ), PrimrecRel fun z x => x ∈ T.fiber B z b"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.PromiseConverse",
+      "name": "FixedQuery.Promise.Template.invariant",
+      "statement": "∀ {m n : ℕ} (T : FixedQuery.Promise.Template m n) (B z b c : ℕ), T.answer B z b ↔ T.answer B z c"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.PromiseConverse",
+      "name": "FixedQuery.Promise.Template.program",
+      "statement": "∀ {B m n : ℕ} (T : FixedQuery.Promise.Template m n),\n  1 < B → ∃ c, ∀ (z b : ℕ), T.answer B z b ↔ (c.eval z).Dom"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.PromiseConverse",
+      "name": "FixedQuery.Promise.Template.upper",
+      "statement": "∀ {B m n : ℕ} (T : FixedQuery.Promise.Template m n),\n  1 < B →\n    ∀ {O : Set (ℕ →. ℕ)},\n      Nat.RecursiveIn O FixedQuery.Jump.haltOracle → FixedQuery.Jump.Compiles O (T.answer B)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.PromiseConverse",
+      "name": "FixedQuery.Promise.compiler_degree",
+      "statement": "∀ {B : ℕ},\n  1 < B →\n    ∀ (O : Set (ℕ →. ℕ)),\n      (∀ (m n : ℕ) (T : FixedQuery.Promise.Template m n), FixedQuery.Jump.Compiles O (T.answer B)) ↔\n        Nat.RecursiveIn O FixedQuery.Jump.haltOracle"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.PromiseConverse",
+      "name": "FixedQuery.Promise.spectrum",
+      "statement": "∀ {B : ℕ}, 1 < B → ∀ (P : ℕ → Prop), REPred P ↔ ∃ m n T, T.Represents B P"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.PromiseSpec",
+      "name": "FixedQuery.Promise.Template.Represents.promise",
+      "statement": "∀ {B m n : ℕ} {P : ℕ → Prop} {T : FixedQuery.Promise.Template m n},\n  T.Represents B P → ∀ (z b : ℕ), (T.fiber B z b).Finite"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.PromiseSpec",
+      "name": "FixedQuery.Promise.Template.Represents.single",
+      "statement": "∀ {B m n : ℕ} {P : ℕ → Prop} {T : FixedQuery.Promise.Template m n},\n  T.Represents B P → ∀ (z b : ℕ), P z ↔ ∃! x, x ∈ T.fiber B z b"
+    },
+    {
+      "axioms": [
+        "propext"
+      ],
+      "module": "FixedQuery.PromiseSpec",
+      "name": "FixedQuery.Promise.Template.affine",
+      "statement": "∀ {m n : ℕ} (T : FixedQuery.Promise.Template m n) (b : ℕ) (i : Fin (m + 1)),\n  T.target b i = T.u i + ↑b * if i = Fin.last m then 1 else 0"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.PromiseSpec",
+      "name": "FixedQuery.Promise.Template.fixed_output",
+      "statement": "∀ {B m n : ℕ} {P : ℕ → Prop} {T : FixedQuery.Promise.Template m n},\n  T.Represents B P →\n    ∀ (z : ℕ),\n      (∃ d, FixedQuery.Compiler.Decides d (T.answer B z) ∧ ∀ (b : ℕ), d.eval b = Part.some 0) ∨\n        ∃ d, FixedQuery.Compiler.Decides d (T.answer B z) ∧ ∀ (b : ℕ), d.eval b = Part.some 1"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.PromiseSpec",
+      "name": "FixedQuery.Promise.Template.injective_target",
+      "statement": "∀ {m n : ℕ} (T : FixedQuery.Promise.Template m n), Function.Injective T.target"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.PromiseSpec",
+      "name": "FixedQuery.Promise.constant_degree",
+      "statement": "∀ {P : ℕ → Prop} {Q : ℕ → ℕ → Prop},\n  (∀ (z b : ℕ), Q z b ↔ P z) →\n    ∀ (O : Set (ℕ →. ℕ)),\n      FixedQuery.Jump.Compiles O Q ↔ Nat.RecursiveIn O fun z => Part.some (if P z then 0 else 1)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.PromiseSpec",
+      "name": "FixedQuery.Promise.degree",
+      "statement": "∀ {B m n : ℕ} {P : ℕ → Prop} {T : FixedQuery.Promise.Template m n},\n  T.Represents B P →\n    ∀ (O : Set (ℕ →. ℕ)),\n      FixedQuery.Jump.Compiles O (T.answer B) ↔\n        Nat.RecursiveIn O fun z => Part.some (if P z then 0 else 1)"
     },
     {
       "axioms": [],
@@ -7010,6 +7360,628 @@
         "Quot.sound",
         "propext"
       ],
+      "module": "FixedQuery.Sentence",
+      "name": "FixedQuery.Tarski.sat_fixed",
+      "statement": "∀ (B : ℕ), 2 ≤ B → ∀ (z : ℕ), ComputablePred (FixedQuery.Tarski.sat B z)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Sentence",
+      "name": "FixedQuery.Tarski.sat_succ",
+      "statement": "∀ (B k x : ℕ),\n  FixedQuery.Tarski.sat B (k + 1) x ↔\n    if (Nat.unpair k).1 = 4 then ¬FixedQuery.Tarski.sat B (Nat.unpair k).2 x\n    else\n      if (Nat.unpair k).1 = 5 then\n        FixedQuery.Tarski.sat B (Nat.unpair (Nat.unpair k).2).1 x ∧\n          FixedQuery.Tarski.sat B (Nat.unpair (Nat.unpair k).2).2 x\n      else\n        if (Nat.unpair k).1 = 6 then ∃ y, FixedQuery.Tarski.sat B (Nat.unpair k).2 (Nat.pair y x)\n        else FixedQuery.Tarski.atom B (Nat.unpair k).1 (Nat.unpair k).2 x"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Sentence",
+      "name": "FixedQuery.Tarski.sat_zero",
+      "statement": "∀ (B x : ℕ), ¬FixedQuery.Tarski.sat B 0 x"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Sentence",
+      "name": "FixedQuery.Tarski.translate_sat",
+      "statement": "∀ {A : Type} (B z x : ℕ) (r : ℕ → A) (u : A → ℤ),\n  (∀ (i : ℕ), u (r i) = ↑(FixedQuery.Tarski.lookup x i)) →\n    (FixedQuery.Eliminate.Query.sat (FixedQuery.Front.seq B) Empty.elim u Empty.elim\n        (FixedQuery.Tarski.translate z r) ↔\n      FixedQuery.Tarski.sat B z x)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.SentenceAtom",
+      "name": "FixedQuery.Tarski.atom_primrec",
+      "statement": "∀ (B : ℕ), 2 ≤ B → PrimrecPred fun p => FixedQuery.Tarski.atom B p.1 p.2.1 p.2.2"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.SentenceAtom",
+      "name": "FixedQuery.Tarski.atom_uniform",
+      "statement": "∀ (B : ℕ), 2 ≤ B → ComputablePred fun p => FixedQuery.Tarski.atom B p.1 p.2.1 p.2.2"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.SentenceAtom",
+      "name": "FixedQuery.Tarski.lookup_comp",
+      "statement": "Computable₂ FixedQuery.Tarski.lookup"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.SentenceAtom",
+      "name": "FixedQuery.Tarski.lookup_pair_succ",
+      "statement": "∀ (x y i : ℕ), FixedQuery.Tarski.lookup (Nat.pair x y) (i + 1) = FixedQuery.Tarski.lookup y i"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.SentenceAtom",
+      "name": "FixedQuery.Tarski.lookup_pair_zero",
+      "statement": "∀ (x y : ℕ), FixedQuery.Tarski.lookup (Nat.pair x y) 0 = x"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.SentenceAtom",
+      "name": "FixedQuery.Tarski.lookup_primrec",
+      "statement": "Primrec₂ FixedQuery.Tarski.lookup"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.SentenceBind",
+      "name": "FixedQuery.Tarski.express_every",
+      "statement": "∀ {B : ℕ} {P : ℕ → ℕ → Prop},\n  (FixedQuery.Tarski.Express B fun z x => P z (FixedQuery.Tarski.lookup x 0)) →\n    ∃ g, Computable g ∧ ∀ (z x : ℕ), FixedQuery.Tarski.sat B (g z) x ↔ ∀ (b : ℕ), P z b"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.SentenceBind",
+      "name": "FixedQuery.Tarski.express_guarded",
+      "statement": "∀ {B n k : ℕ} {P : ℕ → FixedQuery.Raw.Vec n → Prop},\n  (FixedQuery.Tarski.Express B fun z x => P z fun i => FixedQuery.Tarski.lookup x ↑i) →\n    ∀ (cols : Fin k → Fin n),\n      FixedQuery.Tarski.Express B fun z x =>\n        ∃ v, P z v ∧ ∀ (i : Fin k), FixedQuery.Tarski.lookup x 0 ≤ v (cols i)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.SentenceBind",
+      "name": "FixedQuery.Tarski.express_high",
+      "statement": "∀ {n m : ℕ} {a : Fin n} {A : ℕ → Fin (m + 1) → Fin n → ℤ} {s : Fin (m + 1) → Bool} (B : ℕ),\n  FixedQuery.Direct.SingleEntry a A s →\n    FixedQuery.Tarski.Express B fun z x =>\n      ∃ v, FixedQuery.Direct.Solves B A s z v ∧ ∀ (i : Fin n), FixedQuery.Tarski.lookup x 0 ≤ v i"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.SentenceBind",
+      "name": "FixedQuery.Tarski.express_line",
+      "statement": "∀ {n m : ℕ} {a : Fin n} {A : ℕ → Fin (m + 1) → Fin n → ℤ} {s : Fin (m + 1) → Bool} (B : ℕ),\n  FixedQuery.Direct.SingleEntry a A s →\n    ∀ (j : Fin n),\n      FixedQuery.Tarski.Express B fun z x =>\n        ∃ v, FixedQuery.Direct.Solves B A s z v ∧ FixedQuery.Tarski.lookup x 0 ≤ v j"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.SentenceBind",
+      "name": "FixedQuery.Tarski.express_unbounded",
+      "statement": "∀ {n m : ℕ} {a : Fin n} {A : ℕ → Fin (m + 1) → Fin n → ℤ} {s : Fin (m + 1) → Bool} (B : ℕ),\n  FixedQuery.Direct.SingleEntry a A s →\n    ∃ g,\n      Computable g ∧\n        ∀ (z x : ℕ),\n          FixedQuery.Tarski.sat B (g z) x ↔\n            ∀ (b : ℕ), ∃ v, FixedQuery.Direct.Solves B A s z v ∧ ∀ (i : Fin n), b ≤ v i"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.SentenceComplete",
+      "name": "FixedQuery.Tarski.positive_complete",
+      "statement": "∀ (B : ℕ),\n  2 ≤ B →\n    (REPred fun z => FixedQuery.Tarski.Positive z ∧ FixedQuery.Tarski.sat B z 0) ∧\n      ∀ (P : ℕ → Prop),\n        REPred P →\n          ∃ g,\n            Computable g ∧\n              ∀ (z : ℕ),\n                FixedQuery.Tarski.Positive (g z) ∧ ∀ (x : ℕ), FixedQuery.Tarski.sat B (g z) x ↔ P z"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.SentenceComplete",
+      "name": "FixedQuery.Tarski.table_hardness",
+      "statement": "∀ (B : ℕ),\n  2 ≤ B →\n    ∀ {P : ℕ → Prop},\n      FixedQuery.Tarski.TTInf P →\n        ∃ G, Computable G ∧ ∀ (z x : ℕ), FixedQuery.Tarski.sat B (G z) x ↔ P z"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.SentenceDegree",
+      "name": "FixedQuery.Tarski.compiler_degree",
+      "statement": "∀ (B : ℕ),\n  2 ≤ B →\n    ∀ (O : Set (ℕ →. ℕ)),\n      FixedQuery.Jump.Compiles O (FixedQuery.Tarski.sat B) ↔\n        Nat.RecursiveIn O FixedQuery.Jump.infOracle"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.SentenceDegree",
+      "name": "FixedQuery.Tarski.compiler_domains",
+      "statement": "∀ (B : ℕ),\n  2 ≤ B →\n    ∀ (O : Set (ℕ →. ℕ)),\n      FixedQuery.Jump.Compiles O (FixedQuery.Tarski.sat B) ↔\n        ∀ (g : ℕ →. ℕ),\n          Nat.RecursiveIn {FixedQuery.Jump.haltOracle} g →\n            Nat.RecursiveIn O fun x => Part.some (if (g x).Dom then 0 else 1)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.SentenceDegree",
+      "name": "FixedQuery.Tarski.inf_reduces",
+      "statement": "∀ (B : ℕ),\n  2 ≤ B →\n    ∃ g,\n      Computable g ∧\n        ∀ (z x : ℕ),\n          FixedQuery.Tarski.sat B (g z) x ↔ FixedQuery.Runs.InfDomain (FixedQuery.Jump.decodeCode z)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.SentenceDegree",
+      "name": "FixedQuery.Tarski.lower",
+      "statement": "∀ {O : Set (ℕ →. ℕ)} (B : ℕ),\n  2 ≤ B → FixedQuery.Tarski.PositivePromise B O → Nat.RecursiveIn O FixedQuery.Jump.infOracle"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.SentenceDegree",
+      "name": "FixedQuery.Tarski.positive_degree",
+      "statement": "∀ (B : ℕ),\n  2 ≤ B →\n    ∀ (O : Set (ℕ →. ℕ)),\n      FixedQuery.Tarski.PositivePromise B O ↔ Nat.RecursiveIn O FixedQuery.Jump.infOracle"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.SentenceDegree",
+      "name": "FixedQuery.Tarski.positive_hard",
+      "statement": "∀ (B : ℕ), 2 ≤ B → ∀ (P : ℕ → Prop), REPred P → FixedQuery.Tarski.Express B fun z x => P z"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.SentenceDegree",
+      "name": "FixedQuery.Tarski.truth_degree",
+      "statement": "∀ (B : ℕ),\n  2 ≤ B →\n    ∀ (O : Set (ℕ →. ℕ)),\n      Nat.RecursiveIn O (FixedQuery.Tarski.truth B) ↔ Nat.RecursiveIn O FixedQuery.Jump.infOracle"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.SentenceExpress",
+      "name": "FixedQuery.Tarski.Emit.conj_comp",
+      "statement": "Primrec₂ FixedQuery.Tarski.Emit.conj"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.SentenceExpress",
+      "name": "FixedQuery.Tarski.Emit.ex_comp",
+      "statement": "Primrec FixedQuery.Tarski.Emit.ex"
+    },
+    {
+      "axioms": [],
+      "module": "FixedQuery.SentenceExpress",
+      "name": "FixedQuery.Tarski.Emit.product_positive",
+      "statement": "∀ (z : ℕ), FixedQuery.Tarski.Positive (FixedQuery.Tarski.Emit.product z)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.SentenceExpress",
+      "name": "FixedQuery.Tarski.Emit.product_primrec",
+      "statement": "Primrec FixedQuery.Tarski.Emit.product"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.SentenceExpress",
+      "name": "FixedQuery.Tarski.Emit.product_spec",
+      "statement": "∀ (B z x : ℕ),\n  FixedQuery.Tarski.sat B (FixedQuery.Tarski.Emit.product z) x ↔\n    FixedQuery.Tarski.lookup x 1 = z * FixedQuery.Tarski.lookup x 0"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.SentenceExpress",
+      "name": "FixedQuery.Tarski.Emit.sat_add",
+      "statement": "∀ (B x i j k : ℕ),\n  FixedQuery.Tarski.sat B (FixedQuery.Tarski.Emit.add i j k) x ↔\n    FixedQuery.Tarski.lookup x i + FixedQuery.Tarski.lookup x j = FixedQuery.Tarski.lookup x k"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.SentenceExpress",
+      "name": "FixedQuery.Tarski.Emit.sat_conj",
+      "statement": "∀ (B x p q : ℕ),\n  FixedQuery.Tarski.sat B (FixedQuery.Tarski.Emit.conj p q) x ↔\n    FixedQuery.Tarski.sat B p x ∧ FixedQuery.Tarski.sat B q x"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.SentenceExpress",
+      "name": "FixedQuery.Tarski.Emit.sat_const",
+      "statement": "∀ (B x i k : ℕ),\n  FixedQuery.Tarski.sat B (FixedQuery.Tarski.Emit.const i k) x ↔ FixedQuery.Tarski.lookup x i = k"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.SentenceExpress",
+      "name": "FixedQuery.Tarski.Emit.sat_eq",
+      "statement": "∀ (B x i j : ℕ),\n  FixedQuery.Tarski.sat B (FixedQuery.Tarski.Emit.eq i j) x ↔\n    FixedQuery.Tarski.lookup x i = FixedQuery.Tarski.lookup x j"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.SentenceExpress",
+      "name": "FixedQuery.Tarski.Emit.sat_ex",
+      "statement": "∀ (B x p : ℕ),\n  FixedQuery.Tarski.sat B (FixedQuery.Tarski.Emit.ex p) x ↔\n    ∃ y, FixedQuery.Tarski.sat B p (Nat.pair y x)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.SentenceExpress",
+      "name": "FixedQuery.Tarski.Emit.sat_le",
+      "statement": "∀ (B x i j : ℕ),\n  FixedQuery.Tarski.sat B (FixedQuery.Tarski.Emit.le i j) x ↔\n    FixedQuery.Tarski.lookup x i ≤ FixedQuery.Tarski.lookup x j"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.SentenceExpress",
+      "name": "FixedQuery.Tarski.Emit.sat_range",
+      "statement": "∀ (B x i : ℕ),\n  FixedQuery.Tarski.sat B (FixedQuery.Tarski.Emit.range i) x ↔\n    FixedQuery.Numerical.rangeB B (FixedQuery.Tarski.lookup x i)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.SentenceExpress",
+      "name": "FixedQuery.Tarski.Express.add",
+      "statement": "∀ {B : ℕ} (i j k : ℕ),\n  FixedQuery.Tarski.Express B fun x x_1 =>\n    FixedQuery.Tarski.lookup x_1 i + FixedQuery.Tarski.lookup x_1 j = FixedQuery.Tarski.lookup x_1 k"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.SentenceExpress",
+      "name": "FixedQuery.Tarski.Express.all",
+      "statement": "∀ {B n : ℕ} {R : Fin n → ℕ → ℕ → Prop},\n  (∀ (i : Fin n), FixedQuery.Tarski.Express B (R i)) →\n    FixedQuery.Tarski.Express B fun z x => ∀ (i : Fin n), R i z x"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.SentenceExpress",
+      "name": "FixedQuery.Tarski.Express.and",
+      "statement": "∀ {B : ℕ} {P Q : ℕ → ℕ → Prop},\n  FixedQuery.Tarski.Express B P →\n    FixedQuery.Tarski.Express B Q → FixedQuery.Tarski.Express B fun z x => P z x ∧ Q z x"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.SentenceExpress",
+      "name": "FixedQuery.Tarski.Express.comp",
+      "statement": "∀ {B : ℕ} {P : ℕ → ℕ → Prop},\n  FixedQuery.Tarski.Express B P →\n    ∀ {f : ℕ → ℕ}, Computable f → FixedQuery.Tarski.Express B fun z x => P (f z) x"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.SentenceExpress",
+      "name": "FixedQuery.Tarski.Express.const",
+      "statement": "∀ {B : ℕ} (i k : ℕ), FixedQuery.Tarski.Express B fun x x_1 => FixedQuery.Tarski.lookup x_1 i = k"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.SentenceExpress",
+      "name": "FixedQuery.Tarski.Express.eq",
+      "statement": "∀ {B : ℕ} (i j : ℕ),\n  FixedQuery.Tarski.Express B fun x x_1 =>\n    FixedQuery.Tarski.lookup x_1 i = FixedQuery.Tarski.lookup x_1 j"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.SentenceExpress",
+      "name": "FixedQuery.Tarski.Express.ex",
+      "statement": "∀ {B : ℕ} {P : ℕ → ℕ → Prop},\n  FixedQuery.Tarski.Express B P → FixedQuery.Tarski.Express B fun z x => ∃ y, P z (Nat.pair y x)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.SentenceExpress",
+      "name": "FixedQuery.Tarski.Express.le",
+      "statement": "∀ {B : ℕ} (i j : ℕ),\n  FixedQuery.Tarski.Express B fun x x_1 =>\n    FixedQuery.Tarski.lookup x_1 i ≤ FixedQuery.Tarski.lookup x_1 j"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.SentenceExpress",
+      "name": "FixedQuery.Tarski.Express.lt",
+      "statement": "∀ {B : ℕ} (i j : ℕ),\n  FixedQuery.Tarski.Express B fun x x_1 =>\n    FixedQuery.Tarski.lookup x_1 i < FixedQuery.Tarski.lookup x_1 j"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.SentenceExpress",
+      "name": "FixedQuery.Tarski.Express.mul",
+      "statement": "∀ {B : ℕ} (i j : ℕ),\n  FixedQuery.Tarski.Express B fun z x =>\n    FixedQuery.Tarski.lookup x i = z * FixedQuery.Tarski.lookup x j"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.SentenceExpress",
+      "name": "FixedQuery.Tarski.Express.mul_comp",
+      "statement": "∀ {B : ℕ} (i j : ℕ) {f : ℕ → ℕ},\n  Computable f →\n    FixedQuery.Tarski.Express B fun z x =>\n      FixedQuery.Tarski.lookup x i = f z * FixedQuery.Tarski.lookup x j"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.SentenceExpress",
+      "name": "FixedQuery.Tarski.Express.of_iff",
+      "statement": "∀ {B : ℕ} {P Q : ℕ → ℕ → Prop},\n  FixedQuery.Tarski.Express B P → (∀ (z x : ℕ), P z x ↔ Q z x) → FixedQuery.Tarski.Express B Q"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.SentenceExpress",
+      "name": "FixedQuery.Tarski.Express.range",
+      "statement": "∀ {B : ℕ} (i : ℕ),\n  FixedQuery.Tarski.Express B fun x x_1 =>\n    FixedQuery.Numerical.rangeB B (FixedQuery.Tarski.lookup x_1 i)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.SentenceExpress",
+      "name": "FixedQuery.Tarski.Express.scale",
+      "statement": "∀ {B : ℕ} (i j k : ℕ),\n  FixedQuery.Tarski.Express B fun x x_1 =>\n    FixedQuery.Tarski.lookup x_1 i = k * FixedQuery.Tarski.lookup x_1 j"
+    },
+    {
+      "axioms": [],
+      "module": "FixedQuery.SentenceExpress",
+      "name": "FixedQuery.Tarski.Positive.eq",
+      "statement": "∀ (i j : ℕ), FixedQuery.Tarski.Positive (FixedQuery.Tarski.Emit.eq i j)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.SentenceExtract",
+      "name": "FixedQuery.Tarski.PositiveCompiler.promise",
+      "statement": "∀ {B : ℕ} {O : Set (ℕ →. ℕ)},\n  FixedQuery.Tarski.PositiveCompiler B O → FixedQuery.Tarski.PositivePromise B O"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.SentenceExtract",
+      "name": "FixedQuery.Tarski.extract",
+      "statement": "∀ {B : ℕ} {P : ℕ → ℕ → Prop} {O : Set (ℕ →. ℕ)},\n  (FixedQuery.Tarski.Express B fun z x => P z (FixedQuery.Tarski.lookup x 0)) →\n    FixedQuery.Tarski.PositiveCompiler B O → FixedQuery.Jump.Compiles O P"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.SentenceExtract",
+      "name": "FixedQuery.Tarski.extract_partial",
+      "statement": "∀ {B : ℕ} {P : ℕ → ℕ → Prop} {O : Set (ℕ →. ℕ)},\n  (FixedQuery.Tarski.Express B fun z x => P z (FixedQuery.Tarski.lookup x 0)) →\n    FixedQuery.Tarski.PositivePromise B O → FixedQuery.Jump.Compiles O P"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.SentenceFamily",
+      "name": "FixedQuery.Tarski.hard_family",
+      "statement": "∀ (B : ℕ),\n  2 ≤ B →\n    ∃ n m a j A s,\n      FixedQuery.Direct.SingleEntry a A s ∧\n        (∀ (O : Set (ℕ →. ℕ)),\n            (FixedQuery.Jump.Compiles O fun z b =>\n                ∃ v, FixedQuery.Direct.Solves B A s z v ∧ b ≤ v j) →\n              Nat.RecursiveIn O FixedQuery.Jump.infOracle) ∧\n          ∀ (z : ℕ),\n            FixedQuery.Runs.InfDomain (FixedQuery.Jump.decodeCode z) ↔\n              ∀ (b : ℕ), ∃ v, FixedQuery.Direct.Solves B A s z v ∧ ∀ (i : Fin n), b ≤ v i"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.SentencePositive",
+      "name": "FixedQuery.Tarski.positive_re",
+      "statement": "∀ (B : ℕ), 2 ≤ B → REPred fun z => FixedQuery.Tarski.Positive z ∧ FixedQuery.Tarski.sat B z 0"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.SentencePositive",
+      "name": "FixedQuery.Tarski.positive_re_pair",
+      "statement": "∀ (B : ℕ), 2 ≤ B → REPred fun p => FixedQuery.Tarski.Positive p.1 ∧ FixedQuery.Tarski.sat B p.1 p.2"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.SentenceRows",
+      "name": "FixedQuery.Tarski.express_matrix",
+      "statement": "∀ {n m : ℕ} {a : Fin n} {A : ℕ → Fin (m + 1) → Fin n → ℤ} {s : Fin (m + 1) → Bool} (B : ℕ),\n  FixedQuery.Direct.SingleEntry a A s →\n    ∀ (r : Fin n → ℕ),\n      FixedQuery.Tarski.Express B fun z x =>\n        FixedQuery.Direct.Solves B A s z fun i => FixedQuery.Tarski.lookup x (r i)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.SentenceRows",
+      "name": "FixedQuery.Tarski.express_matrix_of_computable",
+      "statement": "∀ {n m : ℕ} {A : ℕ → Fin (m + 1) → Fin n → ℤ} {s : Fin (m + 1) → Bool} (B : ℕ),\n  (∀ (i : Fin (m + 1)) (j : Fin n),\n      (Computable fun z => (A z i j).toNat) ∧ Computable fun z => (-A z i j).toNat) →\n    ∀ (r : Fin n → ℕ),\n      FixedQuery.Tarski.Express B fun z x =>\n        FixedQuery.Direct.Solves B A s z fun i => FixedQuery.Tarski.lookup x (r i)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.SentenceRows",
+      "name": "FixedQuery.Tarski.express_nat_sum",
+      "statement": "∀ {B n : ℕ} {c : ℕ → Fin n → ℕ},\n  (∀ (i : Fin n), Computable fun z => c z i) →\n    ∀ (r : Fin n → ℕ) (j : ℕ),\n      FixedQuery.Tarski.Express B fun z x =>\n        FixedQuery.Tarski.lookup x j = ∑ i, c z i * FixedQuery.Tarski.lookup x (r i)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.SentenceRows",
+      "name": "FixedQuery.Tarski.express_row",
+      "statement": "∀ {B n : ℕ} {c : ℕ → Fin n → ℤ},\n  (∀ (i : Fin n), (Computable fun z => (c z i).toNat) ∧ Computable fun z => (-c z i).toNat) →\n    ∀ (strict : Bool) (r : Fin n → ℕ),\n      FixedQuery.Tarski.Express B fun z x =>\n        if strict = true then\n          (FixedQuery.Direct.dot (c z) fun i => FixedQuery.Tarski.lookup x (r i)) < 0\n        else (FixedQuery.Direct.dot (c z) fun i => FixedQuery.Tarski.lookup x (r i)) = 0"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.SentenceTable",
+      "name": "FixedQuery.Tarski.TTInf.to_sat",
+      "statement": "∀ {B : ℕ} {P : ℕ → Prop},\n  FixedQuery.Tarski.TTInf P →\n    (∃ g,\n        Computable g ∧\n          ∀ (z x : ℕ),\n            FixedQuery.Tarski.sat B (g z) x ↔\n              FixedQuery.Runs.InfDomain (FixedQuery.Jump.decodeCode z)) →\n      ∃ G, Computable G ∧ ∀ (z x : ℕ), FixedQuery.Tarski.sat B (G z) x ↔ P z"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.SentenceTable",
+      "name": "FixedQuery.Tarski.infBit_iff",
+      "statement": "∀ (z : ℕ),\n  FixedQuery.Tarski.infBit z = true ↔ FixedQuery.Runs.InfDomain (FixedQuery.Jump.decodeCode z)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
       "module": "FixedQuery.Separation",
       "name": "FixedQuery.Separation.cells_cover",
       "statement": "∀ {X : Type} (base : X) (x : X × ℕ) (n : ℕ), ∃ k, n ∈ (FixedQuery.Separation.dyadic base).cells x k"
@@ -7123,6 +8095,46 @@
       "module": "FixedQuery.Single",
       "name": "FixedQuery.Synthesis.networks",
       "statement": "∀ {n : ℕ},\n  1 ≤ n →\n    ∀ (S : Set (Fin n → ℕ)),\n      (REPred fun a => a ∈ S) →\n        ∃ h l ports g,\n          Function.Injective ports ∧\n            ∀ (a : Fin n → ℕ),\n              ∃ u,\n                ∀ (v : Fin h → ℕ),\n                  (v ∘ ports = a ∧ ∀ (i : Fin l), FixedQuery.Wiring.Atom.Holds v (g i)) ↔\n                    a ∈ S ∧ v = u"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Slack",
+      "name": "FixedQuery.Slack.convert",
+      "statement": "∀ {m : ℕ} (s : Fin m → Bool) (f : Fin m → ℤ),\n  (∀ (i : Fin m), if s i = true then f i < 0 else f i = 0) ↔\n    ∃! y, ∀ (i : Fin m), f i + ∑ j, FixedQuery.Slack.coeff s i j * ↑(y j) = FixedQuery.Slack.rhs s i"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Slack",
+      "name": "FixedQuery.Slack.equal",
+      "statement": "∀ {m : ℕ} (s : Fin m → Bool) (y : FixedQuery.Slack.Indices s → ℕ) {i : Fin m},\n  s i = false → ∑ j, FixedQuery.Slack.coeff s i j * ↑(y j) = 0"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Slack",
+      "name": "FixedQuery.Slack.sound",
+      "statement": "∀ {m : ℕ} (s : Fin m → Bool) (f : Fin m → ℤ) (y : FixedQuery.Slack.Indices s → ℕ),\n  (∀ (i : Fin m), f i + ∑ j, FixedQuery.Slack.coeff s i j * ↑(y j) = FixedQuery.Slack.rhs s i) →\n    ∀ (i : Fin m), if s i = true then f i < 0 else f i = 0"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Slack",
+      "name": "FixedQuery.Slack.strict",
+      "statement": "∀ {m : ℕ} (s : Fin m → Bool) (y : FixedQuery.Slack.Indices s → ℕ) {i : Fin m} (hi : s i = true),\n  ∑ j, FixedQuery.Slack.coeff s i j * ↑(y j) = ↑(y ⟨i, hi⟩)"
     },
     {
       "axioms": [
@@ -8167,6 +9179,96 @@
       "module": "FixedQuery.TapeCost",
       "name": "FixedQuery.Tape.arbitrary_cost",
       "statement": "∃ n m,\n  ∀ (B : ℕ),\n    1 < B →\n      ∃ R,\n        FixedQuery.Classified R ∧\n          ∀ (f : ℕ → ℕ),\n            Computable f →\n              ∃ z,\n                (∃ p, z = FixedQuery.Interface.coefficient B p) ∧\n                  ((∃ c, FixedQuery.Compiler.Decides c (R.yes z)) ∧\n                      ∃ d, FixedQuery.Tuple.Prints R z d) ∧\n                    (∀ (b : ℕ), ∃! q, R.win z q.1 b q.2) ∧\n                      (∀ (b : ℕ) (j : Bool), (∃! w, R.win z j b w) ↔ (R.yes z b ↔ j = true)) ∧\n                        (∀ (j : Bool) (b : ℕ) (w : Bool → FixedQuery.Raw.Fields n m),\n                            R.win z j b w →\n                              f (FixedQuery.First.bits b) < ((w true).l (R.data z).a).size ∨\n                                f (FixedQuery.First.bits b) < ((w true).r (R.data z).d).size) ∧\n                          (∀ (M : FixedQuery.Tape.Machine) (c N : ℕ),\n                              ∃ b ≥ N,\n                                N ≤ FixedQuery.First.bits b ∧\n                                  ¬FixedQuery.Tape.CorrectWithin M b\n                                      (c * (1 + f (FixedQuery.First.bits b))) (R.yes z)) ∧\n                            ∀ (M : FixedQuery.Tape.Machine),\n                              ¬FixedQuery.Tape.EventuallyDecides M (R.yes z) f"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Tarski",
+      "name": "FixedQuery.Tarski.compile",
+      "statement": "∀ {F : ℕ → Nat.Partrec.Code → ℕ →. ℕ} {P : ℕ → ℕ → Prop} {O : Set (ℕ →. ℕ)},\n  (Partrec fun p => F p.1 p.2.1 p.2.2) →\n    (∀ (z : ℕ), ∃ c, FixedQuery.Tarski.good F z c) →\n      (∀ (z : ℕ) (c : Nat.Partrec.Code),\n          FixedQuery.Tarski.good F z c → FixedQuery.Compiler.Decides c (P z)) →\n        Nat.RecursiveIn O FixedQuery.Jump.infOracle → FixedQuery.Jump.Compiles O P"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Tarski",
+      "name": "FixedQuery.Tarski.good_piTwo",
+      "statement": "∀ {F : ℕ → Nat.Partrec.Code → ℕ →. ℕ},\n  (Partrec fun p => F p.1 p.2.1 p.2.2) →\n    ∃ R,\n      Computable₂ R ∧\n        ∀ (z k : ℕ),\n          (∀ (i : ℕ), ∃ t, R (Nat.pair z k, i) t = true) ↔\n            FixedQuery.Tarski.good F z (FixedQuery.Jump.decodeCode k)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Tarski",
+      "name": "FixedQuery.Tarski.specialize",
+      "statement": "∀ {P : ℕ → ℕ → Prop} {O : Set (ℕ →. ℕ)},\n  (FixedQuery.Jump.Compiles O fun z x =>\n      ¬((Nat.unpair x).1 ≤ z ∧ P (Nat.unpair x).1 (Nat.unpair x).2)) →\n    FixedQuery.Jump.Compiles O P"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.TarskiFinite",
+      "name": "FixedQuery.Tarski.table",
+      "statement": "∀ (P : ℕ → ℕ → Prop),\n  (∀ (i : ℕ), ComputablePred (P i)) →\n    ∀ (z : ℕ),\n      ∃ c,\n        (∀ (x : ℕ), (c.eval x).Dom) ∧\n          ∀ (x : ℕ), 0 ∈ c.eval x ↔ (Nat.unpair x).1 ≤ z ∧ P (Nat.unpair x).1 (Nat.unpair x).2"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.TarskiStep",
+      "name": "FixedQuery.Tarski.step_computable",
+      "statement": "∀ (B : ℕ), 2 ≤ B → Partrec fun p => FixedQuery.Tarski.step B p.1 p.2.1 p.2.2"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.TarskiStep",
+      "name": "FixedQuery.Tarski.step_cut",
+      "statement": "∀ {B z i x : ℕ} {c : Nat.Partrec.Code},\n  (FixedQuery.Tarski.step B z c (Nat.pair i x)).Dom → 0 < i ∧ i ≤ z"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.TarskiStep",
+      "name": "FixedQuery.Tarski.step_succ",
+      "statement": "∀ (B z k x : ℕ) (c : Nat.Partrec.Code),\n  (∀ (v : ℕ), (c.eval v).Dom) →\n    k + 1 ≤ z →\n      ((FixedQuery.Tarski.step B z c (Nat.pair (k + 1) x)).Dom ↔\n        if (Nat.unpair k).1 = 4 then 0 ∉ c.eval (Nat.pair (Nat.unpair k).2 x)\n        else\n          if (Nat.unpair k).1 = 5 then\n            0 ∈ c.eval (Nat.pair (Nat.unpair (Nat.unpair k).2).1 x) ∧\n              0 ∈ c.eval (Nat.pair (Nat.unpair (Nat.unpair k).2).2 x)\n          else\n            if (Nat.unpair k).1 = 6 then ∃ y, 0 ∈ c.eval (Nat.pair (Nat.unpair k).2 (Nat.pair y x))\n            else FixedQuery.Tarski.atom B (Nat.unpair k).1 (Nat.unpair k).2 x)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.TarskiUpper",
+      "name": "FixedQuery.Tarski.equations",
+      "statement": "∀ (B z : ℕ) (c : Nat.Partrec.Code),\n  FixedQuery.Tarski.good (FixedQuery.Tarski.step B) z c ↔\n    (∀ (x : ℕ), (c.eval x).Dom) ∧\n      ∀ (x : ℕ),\n        0 ∈ c.eval x ↔\n          (Nat.unpair x).1 ≤ z ∧ FixedQuery.Tarski.sat B (Nat.unpair x).1 (Nat.unpair x).2"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.TarskiUpper",
+      "name": "FixedQuery.Tarski.upper",
+      "statement": "∀ (B : ℕ),\n  2 ≤ B →\n    ∀ {O : Set (ℕ →. ℕ)},\n      Nat.RecursiveIn O FixedQuery.Jump.infOracle →\n        FixedQuery.Jump.Compiles O (FixedQuery.Tarski.sat B)"
     },
     {
       "axioms": [],

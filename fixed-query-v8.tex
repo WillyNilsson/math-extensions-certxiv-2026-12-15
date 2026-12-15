@@ -21,7 +21,7 @@
 \title[Fixed queries and two jumps]{Every fixed query is computable,\\ but the theory needs two jumps}
 \author{Willy Nilsson}
 \address{Independent researcher}
-\date{December 15, 2026, seventh edition}
+\date{December 15, 2026, eighth edition}
 \thanks{Willy Nilsson directed the research. ChatGPT and Codex developed the mathematical arguments, wrote the software and drafted the article. The collaboration included a prior working derivation of the target tables, single-fold encoding and compiler obstruction. This paper presents proposed proofs with AI scrutiny and finite checks. Parts of the proof have been checked in Lean. The final section specifies the remaining gaps in formal coverage. Independent expert review is open.}
 \begin{document}
 \begin{abstract}
@@ -61,6 +61,10 @@ Let $P,Q\in\Q[X]$ be nonconstant, with $P$ of positive leading coefficient and $
 The last example has a double root at $1$. Thus the simplicity requirement in Theorem~\ref{general} cannot be relaxed even to multiplicity two throughout the class. We give no dichotomy for individual sequences outside the hypothesis. For instance the range of $n$ itself adds nothing.
 
 Karimov, Nieuwveld and Ouaknine \cite[Section 1.4]{KNO} identified $n2^n$ as a concrete open case of first-order decidability. The two passages on \href{https://arxiv.org/pdf/2609.20415\#page=9}{p.~9} of \cite{KNO} concern different languages. For multiplicatively dependent distinct roots they use the function $n\mapsto\rho^n$ and say the structure \textquotedblleft has a decidable first-order theory by Sem\"enov's criterion.'' In the following repeated-root case $D=0$, for the \emph{range} language, they write \textquotedblleft A concrete open example is $u_n=n2^n$''. They give the recurrence $u_{n+2}=4u_{n+1}-4u_n$. We refer to the open status reported there. The earlier paper \cite[Section 7]{RT} proposed a positive existential reduction and a single varying matrix entry. We give the needed arithmetic argument here, with unique witnesses and no disjunction in its homogeneous encoding. The main new issue is the upper bound with arbitrary quantifier alternation. A finite table for existential questions does not explain why a fixed formula with alternating quantifiers is computable. In particular, witnesses far beyond the numerical inputs can carry information about the next event in a computation.
+
+
+\paragraph{How the main results depend on each other.}
+For a reader interested in $n2^n$, Section~\ref{sec:blocks} gives the fixed-query algorithm and the nonadaptive upper bound. The first argument of Section~\ref{sec:degrees} gives a second route to compilation once fixed-query computability is known. The lower bounds need the arithmetic representation in Sections 5 and 6. They use no general recurrence estimate. The earlier existential result \cite{RT} supplies the historical comparison. The companion \cite{Entry} lets the literal coefficient replace a power of the base. The Lean proof uses that option for the reduction to formula codes. The use of Evertse's estimate is confined to the extension to general recurrences. The time bound for fixed existential formulas uses an additional table argument, distinct from the computability proof.
 
 \section{From arithmetic to a word of finite blocks}\label{sec:blocks}
 
@@ -474,6 +478,19 @@ only finitely many tuples by uniqueness.
 \section{Exact oracle costs}\label{sec:degrees}
 Let $W_e$ be the halting domain of program $e$. The set $\Inf=\{e:W_e\text{ is infinite}\}$ is $\Pi^0_2$-complete.\footnote{A. Marks, \emph{Computability theory}, lecture notes dated February 25, 2024, \href{https://math.berkeley.edu/~marks/notes/computability_notes_v1.pdf\#page=72}{Proposition 17.5, p.~72}.} Indeed infinitude asks for arbitrarily large halting inputs. Conversely, for a computable $R$, accept $n$ once witnesses $s$ for $R(e,i,s)$ have been found for every $i\le n$. There are infinitely many such $n$ exactly when $\forall i\,\exists s\, R(e,i,s)$. In particular $\Inf$ and $\overline J$ are many-one equivalent. To see the connection directly, a halting computation relative to $K$ has a finite transcript with witnesses to all positive replies and a universal check that no negative reply is ever refuted. Conversely $K$ can test each universal computable condition for a proposed existential witness, so a $K$-program can search for one. Thus $J$ is $\Sigma^0_2$-complete by inserting the input as a constant. Complementing the output of a truth table implements either polarity. We use the usual effective enumeration, with the ability to insert numerical constants into programs.
 
+
+\paragraph{A general route from fixed questions to a compiler.}
+The following argument explains a shortcut in the formal proof. Consider any structure on $\N$ with a computable presentation in a finite relational language. Suppose every fixed first-order formula has a computable satisfaction predicate on all assignments to its free variables. Then $0''$ can compile arbitrary first-order formulas into ordinary decision programs. This implication uses no separation estimate. The hard work for our structure is establishing its hypothesis.
+
+Number expressions so every child has smaller code than its parent. Encode an assignment by a stack, pairing the newest value with the old stack. For input code $z$ seek a single total ordinary program $c(i,x)$ that returns zero exactly when $i\le z$ and formula $i$ holds at assignment $x$. Such a program exists by combining the finitely many deciders up to $z$. We do not know their indices.
+
+Construct a partial procedure $F_{z,c}(i,x)$ that diverges above the cutoff and on the code for false. On an atom it halts just when the effective test succeeds. At a negation it waits for a nonzero return from the child. At a conjunction it requires zero returns from both children. At an existential binder it searches in parallel for a value $y$ and a run on the child at $(y,x)$ that returns zero. Require
+\[
+  \forall i,x\quad c(i,x)\downarrow \quad\text{and}\quad
+  \big(c(i,x)=0\ \longleftrightarrow\ F_{z,c}(i,x)\downarrow\big).
+\]
+This test is $\Pi^0_2$ uniformly in $z,c$. For every $i,x$ and challenge time $s$, demand a finite halting computation of $c(i,x)$. If it outputs zero, demand a finite halting computation of $F_{z,c}(i,x)$. Otherwise check that $F_{z,c}(i,x)$ has not halted by time $s$. In particular, silence from a child can never count as a certificate of a negative answer. Induction on $i$ proves that every successful candidate has the required semantics. With $0''$ choose the first successful program and hardwire $i=z$, reversing the bit convention for the external interface. The search for a suitable program is adaptive. The truth-table upper bound for sentences still needs the separate argument in Section~\ref{sec:blocks}.
+
 \begin{proposition}\label{tablehard}
 Deciding whether a specified simultaneous sign and residue entry $K$ for $\U$ is infinite is $\Pi^0_2$-complete. Hardness holds for $q=1$, all columns high and one varying coefficient in a fixed list of rows.
 \end{proposition}
@@ -582,6 +599,12 @@ For hardness let $W$ in the mixed-system consequence of Theorem~\ref{marker} be 
 If $A,J$ were fixed across all requests, one could hardwire a decider for the entire target relation from Proposition~\ref{time}. Given only $u_0,u_1$, specialize that decider by computing $u_0+bu_1$. This would be an ordinary computable compiler for that fixed pair, even without the promise.
 \end{proof}
 
+
+\paragraph{Two sharpenings of the target bounds.}
+In Corollary~\ref{witness} one can fix the dimensions and all but two entries before choosing $f$. Use the direct-coefficient representation of \cite{Entry} on the two emission relations, with the same program number in both marked positions. Once $f$ is chosen, only the one right-hand side varies with $b$. The same proof applies to the two tags. In \texttt{AllTargets.uniform\_long} even the two coordinates of which at least one must be large are chosen before $f$.
+
+For hardness in Proposition~\ref{finite}, the sparse variant of \cite{Entry} allows all fixed entries to lie in $\{-1,0,1\}$, with at most three nonzero positions per column. Change each strict row $L<0$ to $L+s=-1$ with its own ordinary nonnegative slack $s$ and append $y=b$. This preserves multiplicities. In this subclass the truth value is independent of $b$. For each such fixed template the accepted coefficients form a computably enumerable set. Conversely every computably enumerable set occurs, with singleton fibers on members and empty fibers elsewhere. See \texttt{Promise.spectrum} and \texttt{Promise.compiler\_degree}. Here the compiler may depend on the fixed template and is uniform in its one varying entry. This special upper bound leaves the general promise problem separate.
+
 \subsection*{How often can a revising compiler be right?}
 A compiler could keep offering different solvers, with no limit on how many times it changes its mind. We give an exact error bound even in the simple case where every individual query is an initial segment. The proposer receives the coefficient and a stage number. No labeled examples are provided.
 
@@ -655,7 +678,7 @@ Then $z\equiv xy\bmod(M-y)$. Since $M\ge16^a>a^2\ge xy+y$ and $M>x+1$, the uniqu
 This result gives no obstruction to a four-column compiler in Section~\ref{sec:tables}. In that problem only the values, with no named indices, occur in the linear system.
 
 \section{Proof status and replay}
-The \href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/main/research/frontier/decision/lean}{project} uses Lean 4.33.1 with pinned Mathlib. The declaration names below omit the prefix \texttt{FixedQuery}. The proofs of recursiveness and of the lower bounds use different finite syntaxes. The former gives semantics on arbitrary input vectors. The latter keeps the order of every witness coordinate visible. The kernel statements concern mathematical formula syntax. They do not address a parser for typeset text.
+The \href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/main/research/frontier/decision/lean}{project} uses Lean 4.33.1 with pinned Mathlib. The declaration names below omit the prefix \texttt{FixedQuery}. The semantic proof uses arbitrary input vectors. The raw system syntax keeps every witness coordinate visible. The coded language below connects these proofs. The kernel statements concern mathematical formula syntax. They do not address a parser for typeset text.
 
 \paragraph{Arbitrary alternation.}
 \texttt{Front.every\_fixed\_query} takes any $B\ge2$, any finite arity $n$ and a fixed expression of type \texttt{Eliminate.Query Unit Empty (Fin n) Empty}. It concludes \texttt{ComputablePred} for truth on $\N^n$. In this syntax use signed affine nonnegativity tests for comparisons, with $x<y$ written $\neg(0\le x-y)$ and equality as two opposite weak inequalities. Membership and quantification over ordinary natural values have their own constructors. Negation and existential quantification give universal quantification. The additional index quantifier is allowed even though it is unnecessary in the original language. The two-sort statement \texttt{Front.fixed\_open} also permits external index inputs and fixed computable unary index colors.
@@ -667,15 +690,27 @@ The written proof of Theorem~\ref{marker} uses the exponential representation in
 
 \texttt{Wiring.marker} constructs the actual homogeneous tests. The proof gives a partial computable inverse on admissible labels and bounds every index between the label and three times the anchor index. For the two tags \texttt{classification} constructs common arities and templates, proves the full list of active coordinates and gives the index window. Thus the representation hypotheses of \texttt{Numerical.Realization.sharp} can be discharged, including for the exact real minimax equality. The article \cite{Entry} studies a different question, allowing the input to occupy the varying coefficient directly.
 
+
+\paragraph{Collected entries.}
+The interface \texttt{Wiring.OneRow} alone allows fixed terms on either side to mention the pivot. Collection could therefore give $z+c$. In \texttt{Wiring.marker\_exact} append a fresh last coordinate $y$, impose $y=x_a$ and write $zy+u(x)=v(x)$ with both old terms on the old variables only. The collected coefficient of $y$ in this equation is exactly $z$. The copy and projection maps are primitive recursive inverses on solutions. Duplicating the anchor keeps every label, all index bounds, and the number of solutions. The new statement gives \texttt{Direct.SingleEntry} and the matrix equivalence for all coefficients. It concerns the power-input representation itself.
+
+\paragraph{A common code for both directions.}
+\texttt{Tarski.sat} numbers the addition graph, weak order, equality to a literal and membership, together with negation, conjunction and existential binding. Positions are de Bruijn indices. Zero is false and unassigned variables in the zero environment have value zero. \texttt{Tarski.sat\_fixed} translates these codes into the syntax of the fixed-query result. \texttt{Tarski.equations} proves the satisfaction-table criterion of Section~\ref{sec:degrees}, and \texttt{Tarski.upper} constructs the oracle compiler. In the reverse direction, \texttt{Tarski.express\_matrix} expands the coefficient by repeated addition, \texttt{Tarski.express\_line} binds every matrix column, and \texttt{Tarski.hard\_family} realizes the halting domains. The input threshold is the remaining free variable. This yields \texttt{Tarski.compiler\_degree}. Even a partial compiler promised to return a decider only on positive existential codes has the same degree by \texttt{Tarski.positive\_degree}.
+
+\texttt{Tarski.truth\_degree} gives the Turing equivalence for evaluation at the zero environment. The hard instances have the same value in every environment. Syntactic closedness is not a separate formal conclusion. The grammar \texttt{Positive} uses the four atomic forms, conjunction and existential binding. \texttt{Tarski.positive\_complete} proves computable enumerability and many-one hardness for all computably enumerable predicates on this grammar. \texttt{Tarski.table\_hardness} handles an arbitrary computable finite list of infinitude queries and a total computable Boolean output rule. Its single formula agrees in every environment. The proof of the nonadaptive upper bound and the identification with the specific numbering of $J$ remain on paper.
+
 \paragraph{Programs and timing.}
-\texttt{Jump.second\_jump} characterizes the infinitude oracle by the ability to decide every domain relative to ordinary halting. For the chosen templates the cutoff, the winning answer and a program printing the full tuple all have this compilation degree. Each returned program is ordinary. There is also a reduction using one request for a correct solver, with proof in the accompanying \href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/research/frontier/decision/one-call.pdf}{supplement}. The general theorem for all input formulas makes a further uniformity assertion.
+\texttt{Jump.second\_jump} characterizes the infinitude oracle by the ability to decide every domain relative to ordinary halting. For the chosen templates the cutoff, the winning answer and a program printing the full tuple all have this compilation degree. Each returned program is ordinary. There is also a reduction using one request for a correct solver, with proof in the accompanying \href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/research/frontier/decision/one-call.pdf}{supplement}. The coded compiler result above makes the uniformity explicit.
 
 \texttt{Tape.arbitrary\_cost} quantifies over finite multitape machine descriptions and counts synchronous transitions on the canonical binary input. It couples a decision program and a tuple printer to the unique answer, the coordinate bound at every input and failure of every proposed time multiple on arbitrarily long inputs. The cost refers to the specified transition convention. We have not formalized invariance between machine models.
 
 \paragraph{Reproduction.}
 The registry \texttt{lean/theorems.json} contains source digests, types and axiom lists. With the pinned cache installed, \texttt{python3 check.py} recompiles the development, audits declarations and invokes \texttt{leanchecker} from an empty environment. The separate \texttt{verify.py} checks finite examples, including 67,356 covered thresholds on 5,460 ordered streams and additional tests for ties and absent records. No universal halting matrix is evaluated in those examples. Results of the journal's own runs are recorded separately.
 
-\clearpage
+\paragraph{Source checks.}
+The declaration \texttt{OAI.SingleFold.main} has type \texttt{MainStatement}. In that statement $n\ge1$ is fixed first. For every recursively enumerable $S\subseteq\N^n$ one obtains $m\ge1$ and one integer polynomial on the disjoint union of $n$ and $m$ variables. At each $x\in\N^n$ its zeros in $\N^m$ have cardinality one if $x\in S$ and zero otherwise. The cast to integers occurs at evaluation. The proof passes from a counter-machine representation to a polynomial. See the exact declarations and digests in \texttt{Evidence.md}. The source is \href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/docs/242.md}{OpenAI family 242}. The 2010 source \cite{Single} supports the distinct exponential argument on paper.
+
+\medskip
 \noindent\textbf{Coverage by statement}\par\medskip
 \begingroup\small\renewcommand{\arraystretch}{1.13}
 \noindent\begin{tabular}{@{}p{0.14\linewidth}p{0.38\linewidth}p{0.42\linewidth}@{}}
@@ -683,14 +718,14 @@ The registry \texttt{lean/theorems.json} contains source digests, types and axio
 Statement & Kernel-checked content & Written inputs or remaining steps\\
 \midrule
 1.1(1) & Recursiveness in every finite arity with arbitrary quantifier alternation. & Polynomial time for fixed existential formulas.\\
-1.1(2--3) & Second-jump characterization, reductions and exact compilation degree on the designated families. & Full sentence and compiler problems on coded formulas, including the truth-table bound.\\
+1.1(2--3) & Coded truth and compiler Turing degrees. Positive existential completeness. Truth-table hardness for infinitude. & Nonadaptive upper reduction, specific jump numbering and polynomial-time output guarantee.\\
 1.1(4), 8.1 & Unique leading tuples, bit size and time in the specified multitape model. & No model-invariance claim.\\
 1.2, 3.1 & Basic dyadic case and abstract projection. & General recurrence separation, including the Evertse input.\\
 1.3 & Full positive existential multiplication theorem in finite syntax. & No extra mathematical premise.\\
 4.1, 4.2 & Empty bands, refined-table reduction and search given valid tables. & Complete table construction, Python correctness and bit complexity.\\
 5.1, 6.1--6.2 & Guarded squares, raw allocation, single-fold realization, decoding, geometry. & Alternative polynomial input included in the proof.\\
-7.1 & All-slot test on the positive specialization and infinitude reduction. & General input coding of tables.\\
-8.2, 8.3 & Supporting growth and cutoff lemmas. & The all-input system and finite-fiber promise theorem.\\
+7.1 & All-slot test on the positive specialization and infinitude reduction. & Uniform syntax for arbitrary sign and residue tables.\\
+8.2, 8.3 & All-target system with two marked entries. Sparse singleton hardness. & General finite-fiber size and polynomial-time compilation under the promise.\\
 8.4 & Real minimax equality and parity attainment with the constructed specialization. & No labelled feedback.\\
 9.1 & Unique product and auxiliary values with 28 comparisons. & Affineness read from explicit arguments. The three-index transfer takes the target decider as input.\\
 \bottomrule
@@ -786,8 +821,8 @@ fixed-base gates and establishes uniqueness of the added coordinates.
 \bibitem{DPRM} Yu. V. Matiyasevich, \emph{Diophantine representation of enumerable predicates}, Math. USSR-Izv. 5 (1971), 1--28. \href{https://doi.org/10.1070/IM1971v005n01ABEH001004}{DOI}.
 \bibitem{Single} Yu. Matiyasevich, \emph{Towards finite-fold Diophantine representations}, Zap. Nauchn. Sem. POMI 377 (2010), 78--90. \href{https://www.mathnet.ru/eng/znsl3816}{Original article}.
 \bibitem{McN} R. McNaughton, \emph{Testing and generating infinite sequences by a finite automaton}, Information and Control 9 (1966), 521--530.
-\bibitem{OAI} OpenAI, \emph{Single-fold Diophantine representations}, 24 September 2026. \href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/OAI/NumberTheory/SingleFold/Main.lean}{Family 242, Lean proof}.
-\bibitem{Entry} W. Nilsson, \emph{One matrix entry can recognize any computably enumerable set over the range of $iB^i$}, \href{https://certxiv.org/abs/certxiv:2612.00115v1}{certXiv 2612.00115v1}.
+\bibitem{OAI} OpenAI, \emph{openai/math}, family 242 at revision \texttt{d8a83e95f2784780}. \emph{Single-fold Diophantine representations}, 24 September 2026. \href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/OAI/NumberTheory/SingleFold/Main.lean}{Family 242, Lean proof}.
+\bibitem{Entry} W. Nilsson, \emph{One matrix entry can recognize any computably enumerable set over the range of $iB^i$}, \href{https://certxiv.org/abs/certxiv:2612.00115v2}{certXiv 2612.00115v2}.
 \bibitem{RT} W. Nilsson, research direction, ChatGPT, mathematical work, \emph{Recovering time from a set of recurrence values and deciding the boundary of Presburger arithmetic}, \href{https://certxiv.org/abs/certxiv:2612.00109v2}{certXiv 2612.00109v2}, Section 7.
 \bibitem{SemF} A. L. Sem\"enov, \emph{Logical theories of one-place functions on the set of natural numbers}, Math. USSR-Izv. 22 (1984), 587--618. \href{https://doi.org/10.1070/IM1984v022n03ABEH001456}{DOI}.
 \bibitem{Thomas} W. Thomas, \emph{Languages, automata, and logic}, in Handbook of Formal Languages, vol. 3 (1997), 389--455. \href{https://www.labri.fr/perso/anca/Logic/thomas96_handbook.pdf}{Author manuscript}, Section 5.
@@ -795,7 +830,7 @@ fixed-base gates and establishes uniqueness of the added coordinates.
 \clearpage
 \section*{Appendix B. Direct threshold program and transcript}
 This is the actual integer scan from the combined replay, followed by its finite-cap test. Run the listing in order with Python 3.11 or later. Its last line prints 16. Five import statements use four standard-library modules. The solver for mixed equations, other tests and the transcript are also available directly in the
-\href{https://github.com/WillyNilsson/math-extensions-certxiv-2026-12-15/blob/5bf37d40be65d583ad449b3fc6ffde152123fe7a/verify.py}{sixth-edition combined source}. The fifth, sixth and present copies have identical bytes. The SHA-256 digest begins \texttt{c9724ffa571149bd}. Lines 138--344 contain the mixed solver and lines 345--531 include the exhaustive signed-triple, moving-root, special-case and mixed-target controls. This listing verifies the recorded finite examples only.
+\href{https://github.com/WillyNilsson/math-extensions-certxiv-2026-12-15/blob/5bf37d40be65d583ad449b3fc6ffde152123fe7a/verify.py}{sixth-edition combined source}. The fifth, sixth, seventh and present copies have identical bytes. The SHA-256 digest begins \texttt{c9724ffa571149bd}. Lines 138--344 contain the mixed solver and lines 345--531 include the exhaustive signed-triple, moving-root, special-case and mixed-target controls. This listing verifies the recorded finite examples only.
 \begingroup\fontsize{7.3}{8.5}\selectfont
 \begin{verbatim}
 """Exact simultaneous high-index thresholds for up to three restricted columns.
