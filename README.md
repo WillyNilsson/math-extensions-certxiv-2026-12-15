@@ -6,11 +6,11 @@ Willy Nilsson directed this work. ChatGPT developed the mathematical arguments, 
 
 | Manuscript | Scope | Finite checks |
 | --- | --- | --- |
-| [Recovering time from a set of recurrence values](frontier/existential/recovering-time.pdf) | First-order decidability and relative definability for finite unions of simple integer recurrence ranges. Includes positive existential undecidability for the repeated order-two cases. Uses classical inputs. | [Signed state recovery, trace identities and finite word decoding](frontier/existential/verify.py) |
+| [Recovering time from a set of recurrence values](frontier/universality/recovering-time-v2.pdf) | First-order decidability and relative definability for finite unions of simple integer recurrence ranges. Includes positive existential undecidability and a universal family of linear systems with one varying coefficient. Uses classical inputs. | [Signed state recovery, trace identities and finite word decoding](frontier/universality/verify.py) |
 | [Rational squares in sets of small doubling](frontier/rudin/rudin.pdf) | Conditional on the specified height input, plus the zero hypothesis for the logarithmic bound. | [Finite fields, transfer of square values and weighted energies](frontier/rudin/verify.py) |
 | [Computing return times for split rational maps](frontier/orbits/orbits.pdf) | Conditional on effective truncated Vojta. The extensions name additional hypotheses. | [Specialized hits, local estimates and finite projections](frontier/orbits/verify.py) |
 
-The [first recurrence draft](frontier/time/time.pdf) predates the positive existential proof and was superseded before publication. The manifest runs seven finite checks. To replay a new one, enter its paper folder, run `python3 verify.py` and compare the output to `expected.txt`. The `SHA256SUMS` files bind each new source, PDF, script and transcript. No general theorem or upstream result has been checked by these scripts.
+The [first journal edition](frontier/existential/recovering-time.pdf) of Recovering Time and its [original manifest](https://github.com/WillyNilsson/math-extensions-certxiv-2026-12-15/tree/b52aadb7a1c7b0b6daecc3af64755988547be609) are preserved. The second edition adds Theorem 7.5 and new finite controls. The [first recurrence draft](frontier/time/time.pdf) predates the positive existential proof and was superseded before publication. The manifest runs seven finite checks. To replay a new one, enter its paper folder, run `python3 verify.py` and compare the output to `expected.txt`. The `SHA256SUMS` files bind each new source, PDF, script and transcript. No general theorem or upstream result has been checked by these scripts.
 
 ## Second editions
 

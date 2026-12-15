@@ -1,0 +1,11 @@
+Quartic trace, 616 identities. Positive sample offsets (3, 7, 8, 9) recover 86 states with negative starting value.
+All nine adjacent pairs of three letters, first threshold indices [1, 0, 24, 95, 0, 11, 39, 38, 13]
+Branch (2, 4) auxiliary None genuine starts 44 rejected pairs 2456
+Branch (2, 4) auxiliary 8 genuine starts 44 rejected pairs 9956
+Branch (2, 4) auxiliary 7 genuine starts 44 rejected pairs 9956
+Branch (2, 3) auxiliary 7 genuine starts 44 rejected pairs 9956
+Repeated roots, 287 anchor intervals and 77280 candidate exponents.
+Existential tests, 48 graph tests and 168 guard checks.
+Affine tails, 576 recovered, 9776 false pairs and 1728 altered readings rejected, 16 upper endpoints.
+One-entry tests, 100842 tree assignments, 30 isolated branches, 450 contaminated anchor assignments and 930 inconsistent slot assignments rejected.
+Finite controls passed. No infinite theorem was checked.
