@@ -1,0 +1,2 @@
+Passed 53 specialized hits, 79 forced-prime checks, 327600 local inequalities, ramification and finite-cover examples.
+Finite checks only. The height input and the general theorem remain unverified.

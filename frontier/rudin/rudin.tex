@@ -1,0 +1,947 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
+\usepackage[letterpaper,margin=1.12in,headheight=14pt]{geometry}
+\usepackage[expansion=false]{microtype}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[pdfencoding=auto,colorlinks=true,linkcolor=MidnightBlue,citecolor=MidnightBlue,urlcolor=MidnightBlue]{hyperref}
+\hypersetup{pdftitle={Rational squares in sets of small doubling},pdfauthor={Willy Nilsson}}
+\setlength{\emergencystretch}{1.2em}
+\allowdisplaybreaks
+\raggedbottom
+\widowpenalty=8000
+\clubpenalty=8000
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem*{heightinput}{Height hypothesis V}
+\newtheorem*{zeroinput}{Zero hypothesis Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\A}{\mathbb A}
+\newcommand{\Qbar}{\overline{\Q}}
+\newcommand{\sq}{\mathcal S}
+\newcommand{\E}{\mathcal E}
+\newcommand{\UL}{{}^*\Q}
+\newcommand{\om}{\Omega}
+\DeclareMathOperator{\trdeg}{trdeg}
+\DeclareMathOperator{\ord}{ord}
+\DeclareMathOperator{\Nm}{N}
+\title[Rational squares in sets of small doubling]{Rational squares in sets of small doubling}
+\author{Willy Nilsson}
+\address{Independent researcher}
+\date{December 15, 2026}
+\thanks{Willy Nilsson directed the research. ChatGPT performed the mathematical work and wrote the manuscript. This conditional argument has no independent human mathematical review or formal verification.}
+\subjclass[2020]{Primary 11B30, 11D45. Secondary 11G50, 11L40, 14E20.}
+\keywords{Rational squares, generalized arithmetic progressions, additive energy, Vojta's conjecture, fourth moments}
+\begin{document}
+\begin{abstract}
+Let $P$ be a set of $n$ rational numbers with $|P+P|\le Kn$.
+Assuming the rational empty-boundary case of Vojta's height inequality
+and the Riemann hypothesis for Dedekind zeta functions, we show that
+$P$ contains $O_K(\sqrt{n\log(2n)})$ squares. In fact the squares
+satisfy a weighted additive energy bound with optimal logarithmic
+loss. The key step replaces a rational linear form on a fixed-dimensional
+integer box by a form of polynomial height over a number field of
+bounded degree. All square values remain squares and all additive
+quadruples are preserved in both directions. The proof uses ramification
+along moving divisors to limit the number of square classes in a
+function field. A uniform number field version of Lewko's fourth
+moment estimate completes the proof. The height hypothesis alone
+gives $O_{K,\epsilon}(n^{1/2+\epsilon})$.
+\end{abstract}
+\maketitle
+
+\section{Squares in an additive set}
+
+Put $\sq=\{x^2:x\in\Q\}$. For a finite set $S$ in an additive
+group and complex coefficients $(c_s)_{s\in S}$ write
+\[
+  \E(S,c)=\sum_{\substack{x+y=z+t\\x,y,z,t\in S}}
+               c_xc_y\overline{c_zc_t}.
+\]
+Throughout the paper logarithms are natural unless a base is specified.
+The two inputs used below are treated as hypotheses.
+
+\begin{heightinput}
+For a smooth projective geometrically integral variety $X/\Q$,
+an ample line bundle $A$ and rational $\epsilon>0$, there is a proper
+closed subset off which
+\[
+ h_{K_X}(P)\le\epsilon h_A(P)+O(1)\qquad(P\in X(\Q)).
+\]
+Here $K_X$ denotes a canonical divisor and the heights are logarithmic
+Weil heights.
+\end{heightinput}
+
+\begin{zeroinput}
+For every number field $E$, all zeros of the Dedekind zeta function
+$\zeta_E(s)$ in $0<\Re s<1$ lie on $\Re s=1/2$.
+\end{zeroinput}
+
+Hypothesis V is the projective case of \cite[Theorem A]{Vojta}
+with ground field $\Q$, degree bound one, empty boundary and ample
+auxiliary bundle. The discriminant and counting terms then vanish.
+Hypothesis Z is the statement in \cite{ERH}. We use no effectivity
+assertion from either work. In particular we give no numerical
+bounds for the constants in the following theorem.
+
+\begin{theorem}\label{th:small}
+Suppose V and Z hold. Let $P\subset\Q$ be finite of cardinality
+$n\ge1$ with $|P+P|\le Kn$ and put $S=P\cap\sq$. Then
+\begin{equation}\label{eq:main}
+  \E(S,c)\ll_K\log(2n)\left(\sum_{s\in S}|c_s|^2\right)^2,
+  \qquad |S|\ll_K\sqrt{n\log(2n)}.
+\end{equation}
+Under V alone, for every $\epsilon>0$, the factor $\log(2n)$
+in both bounds can be replaced by $n^\epsilon$, with constants
+also depending on $\epsilon$.
+\end{theorem}
+
+For example, consider the set of distinct values
+\begin{equation}\label{eq:gap}
+ P=\left\{a_0+\sum_{j=1}^d n_j a_j:
+              n_j\in\Z,\ 0\le n_j<L_j\right\},
+       \qquad a_j\in\Q,\quad L_j\in\Z_{\ge1}.
+\end{equation}
+The sum of two index boxes is covered by $2^d$ translates of the
+box. Thus $|P+P|\le2^d|P|$, and \eqref{eq:main} applies with
+$n=|P|$ even if many indices represent the same number. There is
+no condition on the relative sizes of the sides or the heights
+of the coefficients.
+
+Taking $P=\{1,\ldots,n\}$ gives order $\sqrt n$ in the counting
+problem. For unit weights on its squares the energy is of order
+$|S|^2\log(2n)$, by the classical fourth moment for the first
+$\lfloor\sqrt n\rfloor$ squares, see \cite[\S7]{Lewko}.
+Thus the logarithmic loss in the energy estimate is sharp. The
+corresponding question for the counting estimate is left open.
+
+\subsection{Context}
+Rudin's progression problem concerns the one-dimensional instance of
+\eqref{eq:gap}. In that case Kravatskiy \cite{Krav} proves the
+sharper $O(\sqrt n)$ count assuming $abc$. The companion paper
+\cite{Nilsson} studies eventual exact maxima in one dimension
+under V. In higher rank the original coefficients can have arbitrarily
+large height even when many squares occur on a lower-dimensional
+slice. For example $\{j+Mt:j\in\{1,\ldots,n\},\ t\in\{0,1\}\}$ with
+arbitrarily large integral $M>n$ has at least $\lfloor\sqrt n\rfloor$
+squares on the first slice. We seek a small model preserving the
+square condition and additive relations.
+Shkredov and Solymosi
+\cite[Theorem 10]{SS} obtain bounds for squares in proper generalized
+arithmetic progressions under the uniformity conjecture for rational
+points on curves and additional conditions on the side lengths.
+Cilleruelo and Granville \cite{CG} discuss the links between square
+values, additive relations and fourth moments. Our energy estimate
+depends on the size of the \emph{ambient} set of small doubling.
+It gives no comparable bound in terms of $|S|$ alone for an arbitrary
+set of rational squares.
+
+\subsection{Reduction to a bounded field degree}
+Let $I_N=[-N,N]^r\cap\Z^r$ for positive integers $r,N$.
+
+\begin{theorem}[Compression]\label{th:compress}
+Assume V. For fixed $r$ there is $C=C(r)$ with the following
+property. For $N\ge2$ and $a\in\Q^r$ there are a number field $E$
+of degree at most $C$ and $b\in\mathcal O_E^r$ such that
+\begin{enumerate}
+\item $|\sigma b_j|\le N^C$ for every embedding $\sigma:E\to\C$ and every $j$,
+\item for $v\in I_{4N}$, $a\cdot v=0$ if and only if $b\cdot v=0$,
+\item for $v\in I_N$ with $a\cdot v\in\sq$, the value $b\cdot v$ is a square in $\mathcal O_E$.
+\end{enumerate}
+\end{theorem}
+
+The field $E$ may vary with the input. The third assertion only
+concerns the originally represented squares. No assertion about
+nonsquares in the new field is needed.
+
+\begin{theorem}[Uniform fourth moment]\label{th:fourth}
+Assume Z. Let $[E:\Q]\le D$ and let $S$ be a finite set of distinct
+squares in $\mathcal O_E$ with $|\sigma s|\le H$ for every embedding
+$\sigma:E\to\C$ and $s\in S$, where $H\ge2$. Then
+\[
+ \E(S,c)\ll_D\log(2H)\left(\sum_{s\in S}|c_s|^2\right)^2.
+\]
+Without Z the same estimate holds with $H^\epsilon$ in place of
+$\log(2H)$ and a constant depending on $D,\epsilon$.
+\end{theorem}
+
+\begin{proof}[Proof of Theorem~\ref{th:small} from the two estimates]
+By Freiman's theorem \cite{GR}, $P$ is contained in a proper
+progression \eqref{eq:gap} of rank $O_K(1)$ and volume
+$\prod_j L_j\ll_K n$. Indeed, clear denominators of $P$, apply
+the theorem in $\Z$ and scale the containing progression back.
+Represent $P$ by vectors $(1,n_1,\ldots,n_d)$ in $I_N$ with
+$N=\max(2,L_1,\ldots,L_d)\ll_K n$. For each $s\in S$ choose one
+representative $v_s$. By Theorem~\ref{th:compress},
+$s\mapsto b\cdot v_s$ is injective and preserves all additive
+quadruples in both directions, since
+$v_x+v_y-v_z-v_t\in I_{4N}$. The image consists of squares of
+algebraic integers, with every conjugate of size at most $N^{O_K(1)}$.
+Theorem~\ref{th:fourth} gives the two energy assertions, reducing
+the exponent there if needed. Finally Cauchy--Schwarz gives
+\[
+  |S|^4\le |S+S|\E(S,1)\le Kn\,\E(S,1).
+\]
+This proves the counting assertions.
+\end{proof}
+
+\section{Small coefficients and general type}
+
+Fix a sequence $N_i\to\infty$ of integers at least two and a
+nonprincipal ultrafilter on the positive integers. In the ultraproduct
+$\UL$ equality means equality of representatives on a set belonging
+to this ultrafilter, called a large set below. Write $N=[N_i]$ and
+put
+\[
+  k_0=\{q\in\UL:h(q)=O(\log N)\},\qquad
+  k=\overline{k_0}\subset{}^*\Qbar,\qquad L=k\,\UL.
+\]
+Here $h$ is the absolute logarithmic height and the implied constant
+is an ordinary real number independent of $i$ on a large set. We
+work with varieties of ordinary finite type over these fields.
+The usual height inequalities show that $k_0$ is a field.
+It is relatively algebraically closed in $\UL$. In fact if an
+element satisfies a nonzero polynomial over $k_0$, the rational
+root bound after clearing denominators gives height $O(\log N)$.
+Consequently $\UL/k_0$ is regular and $\UL$ and $k$ are linearly
+disjoint over $k_0$.
+
+\begin{lemma}\label{lem:noGT}
+Under V no function field of positive dimension and general type
+over $k$ embeds over $k$ into $L$.
+\end{lemma}
+
+\begin{proof}
+First suppose $W_0/k_0$ is smooth projective geometrically
+integral, positive dimensional and of general type, with a generic
+$\UL$-point $w_0$ over $k_0$. Descend the variety and a projective
+embedding to a finitely generated field $B\subset k_0$ over $\Q$.
+Enlarge $B$ inside $k_0$ to include a witness to bigness of the
+canonical bundle, for instance a nonzero section of a multiple
+minus a hyperplane class. Since $\Q$ is relatively algebraically
+closed in $\UL$ by the rational root test on constant polynomials,
+$B$ has a smooth projective geometrically integral model $D/\Q$.
+Its generic point $t$ given by $B\subset k_0$ has height
+$O(\log N)$ for any fixed projective embedding. By taking a
+projective closure and resolving singularities, obtain a smooth
+projective model $p:X\to D$ over $\Q$ with the prescribed
+generic fiber. Resolution can be taken to preserve the smooth
+generic fiber.
+
+The pair $(t,w_0)$ gives a generic $\UL$-point $P$ of $X$ over
+$\Q$. It is represented by points of $X(\Q)$ on a large set,
+since only finitely many equations need hold. Its representatives
+avoid any single fixed proper closed locus on a large set.
+Let $A,H$ be very ample on $X,D$, respectively. For some positive
+integers $m,j$ the bundle $mK_X-A+jp^*H$ has a nonzero section.
+Indeed $K_X$ restricts on the generic fiber to the canonical
+bundle up to a constant line, so bigness makes $p_*(mK_X-A)$
+nonzero for a suitable $m$. A sufficiently large twist on $D$
+then provides the section. Away from its zeros the height machine
+gives
+\[
+ h_A(P)\le m h_{K_X}(P)+j h_H(t)+O(1).
+\]
+Apply V with $\epsilon=1/(2m)$. The right side is at most
+$\tfrac12 h_A(P)+O(\log N)$. Thus $P$ has coordinates in $k_0$,
+contradicting genericity of $w_0$ over $k_0$.
+
+Now suppose $W/k$ is a smooth projective integral model of a
+field as in the lemma. The asserted embedding gives a generic
+$L$-point $w$. Choose a finite Galois extension $k_1/k_0$ inside
+$k$ over which $W$ is defined and for which $w$ has coordinates
+in $k_1\UL$. Linear disjointness identifies
+$k_1\otimes_{k_0}\UL$ with that field. Thus $w$ gives a
+$\UL$-point of the Weil restriction from $k_1$ to $k_0$.
+Take its locus over $k_0$ and resolve it to obtain a smooth
+projective $W_0$ with a generic $\UL$-point. This locus is
+geometrically integral by regularity of $\UL/k_0$.
+Over $k$ the resolution maps to the product of the conjugates
+$W^\sigma$ for $\sigma\in\operatorname{Gal}(k_1/k_0)$.
+The total map is generically finite onto its image, and each
+projection $f_\sigma$ is dominant. Indeed its generic point on
+that factor is a conjugate of $w$, using the action on $L$
+that fixes $\UL$.
+
+Write $Y=(W_0)_k$. Each pullback $f_\sigma^*K_{W^\sigma}$
+injects as a sheaf into $\om_Y^{\dim W}$ by the differential
+at the generic point. Their tensor product therefore injects
+into a tensor power of $\om_Y^1$. The product line bundle is
+big. To see this, decompose a positive multiple of each
+$K_{W^\sigma}$ as ample plus effective. Dominance allows the
+effective parts to be pulled back, and the sum of the ample
+parts pulls back to a big class since the total map is generically
+finite onto its image. The Campana--P\u{a}un criterion
+\cite[Corollary 8.6]{CP}, with empty boundary, gives that
+$K_Y$ is big. The complex form of the criterion applies by
+descending these finite data to a finitely generated subfield
+and embedding it in $\C$, since dimensions of spaces of sections
+are invariant under field extension. Hence $W_0$ is of general
+type and positive dimensional, contradicting the first part.
+\end{proof}
+
+\section{A geometric square-class principle}
+
+\begin{lemma}\label{lem:square}
+Let $k$ be algebraically closed of characteristic zero and $L/k$ any field
+extension with the conclusion of Lemma~\ref{lem:noGT}. Let $F\subset L$ be
+finitely generated over $k$, $T/k$ smooth projective integral, and $f\in
+F(T)^\times$. Suppose $U\subset T(k)$ is Zariski dense and $f(t)\in
+L^{\times 2}$ for every $t\in U$, with all these evaluations defined and
+nonzero. On some nonempty open subset of $T$, the values on $U$ lie in a
+single square class in $F^\times$.
+\end{lemma}
+
+\begin{proof}
+
+\emph{Step 1. Descent of the odd part.}
+
+Write on $T_F$
+\[
+ \operatorname{div}(f)=R+2E,
+\]
+where $R$ is reduced effective and $E$ is an integral divisor, possibly with
+negative coefficients. Remove from $R$ all geometric components fixed over
+$k$, writing $R=R_0+R'$ with $R_0$ defined over $k$. A fixed $k$-component
+is defined over $F$ as well, so the residual $R'$ is defined over $F$.
+Reducedness survives extension since the characteristic is zero. Let
+$K\subset F$ be the field generated over $k$ by the point of the Hilbert
+scheme parametrizing $R'$, and let $K'$ be the relative algebraic closure of
+$K$ in $F$. Then $K'/K$ is finite.
+
+The line bundle class $[E]$ satisfies $2[E]=-[R]$. It descends to $K'$
+because multiplication by two on the Picard scheme of $T$ has finite fibers.
+Indeed the kernel on $\operatorname{Pic}^0$ is finite and the
+N\'eron--Severi group is finitely generated. The class therefore has
+coordinates algebraic over $K$ inside $F$. Since $T$ has a $k$-point the
+rigidified Picard functor supplies a bundle over $T_{K'}$ representing the
+class, see \cite{Kleiman}. Select a divisor $E'$ for this bundle by a
+nonzero rational section. The class of $R+2E'$ is zero over $K'$, as may be
+checked after extension to $F$. There exists $g\in K'(T)^\times$
+satisfying
+\[
+ \operatorname{div}(g)=R+2E',\qquad f=c\,g\,h^2
+\]
+for $c\in F^\times$ and $h\in F(T)^\times$, by linear equivalence of $E$ and
+$E'$ after base change. Here a rational function with trivial divisor on the
+geometrically integral smooth projective $T_F$ is constant. Shrink the open
+on $T$ so all evaluations of $f,g,h$ involved are defined and nonzero. For
+functions with $F$-coefficients one obtains a dense open on $k$-points by
+expanding finitely many coefficients in a $k$-basis of their
+span.
+
+If $K'=k$, the values $g(t)\in k^\times$ are squares, proving the
+conclusion. We show that $d=\operatorname{trdeg}_k K'>0$ is impossible.
+
+\smallskip
+\noindent\emph{Step 2. Bigness from incidence.}
+
+Take a smooth projective integral model $Z$ of $K'$ mapping to the Hilbert
+scheme of $T$ by resolving the rational map. It is generically finite over
+its image by construction. Pull the universal family back to $Z\times T$ and
+denote it by $B$. Each fiber $B_z\subset T$ is a proper closed subset, since
+its Hilbert polynomial has degree $\dim T-1$. The total family is flat over
+$Z$ with reduced generic fiber $R'$. Consequently it is reduced and all its
+components dominate $Z$, as flatness makes the generic fiber schematically
+dense. They have codimension one, so $B$ is a reduced Cartier divisor on the
+smooth product. Each component dominates $T$ too, since otherwise it is $Z$
+times a fixed divisor of $T$, excluded in $R'$.
+
+For general $t\in T(k)$ write $B^t$ for the slice in $Z$. These are reduced
+effective divisors by generic reducedness in characteristic zero and
+openness after shrinking. They have constant numerical class $D$ by
+algebraic equivalence. Given any curve in $Z$, fix a point $z$ on it.
+General $t$ avoid $B_z$, so the curve is not contained in $B^t$.
+Its intersection with $B^t$ is nonnegative, proving nefness.
+
+We verify $D^d>0$. Let $Z^\circ$ be a dense open where the map to the
+Hilbert scheme is quasi-finite and all its divisors on $T$ are reduced and
+pure of codimension one. Any positive-dimensional irreducible locally closed
+$W\subset Z^\circ$ gives infinitely many different reduced divisors. Their
+union is dense in $T$, since a proper closed subset has only finitely many
+components of codimension one. The union is constructible by the incidence
+description, so a general $t$ cuts $W$ nontrivially. It also avoids any
+predetermined point of $W$, so $B^t$ cuts $W$ in codimension one. Repeat for
+$d$ choices. The successive intersections are proper on all of $Z$ by also
+requiring the next $B^t$ to avoid containing any component of the preceding
+intersection, possible by avoiding a point on each. A nonempty
+zero-dimensional intersection remains in $Z^\circ$. Thus $D^d>0$, and the
+nef class $D$ is big by the numerical criterion \cite[Theorem
+2.2.16]{Laz}.
+
+The relation on $T_{K'}$ gives on $Z\times T$
+\[
+ \operatorname{div}(g)=B+Z\times R_0+2\mathcal E+\mathcal V,
+\]
+where $\mathcal E$ is the closure of $E'$ and $\mathcal V$ is supported over
+proper closed subsets of $Z$, hence consists of products of divisors of $Z$
+with $T$. After restriction at general $t$, each component of $B^t$ has odd
+valuation in $g(t)$, since $B^t$ is reduced, $t$ avoids $R_0$, and one can
+avoid sharing a component with the fixed vertical divisors. The same holds
+for $g(t)/g(t_0)$ after fixing one good $t_0\in U$ and avoiding the finitely
+many components of its divisor.
+
+\smallskip
+\noindent\emph{Step 3. Forcing a general-type subfield.}
+
+There is a rational $\alpha>0$, independent of the number of slices, such
+that $(Z,\alpha B^t)$ is log canonical for all $t$ in a nonempty open. For
+instance take an embedded log resolution over $k(T)$ and spread it out,
+shrinking $T$ so the smoothness and normal crossings of the strata,
+multiplicities and discrepancies specialize. Choose $\alpha$ small enough on
+that resolution.
+
+For each fixed $m$ choose $t_1,\ldots,t_m\in U$ satisfying these open
+conditions, with no shared components among the $B^{t_j}$ and with no point
+on more than $d$ of them. At each step require proper intersections for
+every subset by avoiding points on the finitely many existing components,
+including all zero-dimensional intersections. Density of $U$ suffices. Put
+$D_m=\sum_j B^{t_j}$. For any divisorial valuation $v$ over $Z$ with log
+discrepancy $A_Z(v)$,
+\[
+ v(D_m)\le(d/\alpha) A_Z(v),
+\]
+since at most $d$ slices contain its center.
+
+The field
+\[
+ M=K'\big(\sqrt{g(t_j)/g(t_0)}:1\le j\le m\big)
+\]
+is a subfield of $L$, because $f(t_j)/f(t_0)$ are squares there. Let $q:X\to
+Z$ be a smooth projective resolution of the normalization of $Z$ in $M$.
+Take $0<\lambda\le\min(1/2,\alpha/(2d))$ rational. Then
+\[
+ K_X\ \ge\ q^*(K_Z+\lambda D_m)
+\]
+with compatible canonical divisors. Indeed for any prime on $X$ the
+restricted valuation is $e v$ for a divisorial valuation $v$ over $Z$ and
+positive ramification index $e$. The residue extension is finite and
+the residue transcendence degree is $d-1$. The coefficient of the difference
+is
+\[
+ e\,A_Z(v)-1-e\lambda v(D_m).
+\]
+This follows by taking a smooth model extracting $v$, applying the ordinary
+ramification formula at the generic point of its divisor in characteristic
+zero, and accounting for its discrepancy over $Z$. If $v$ is exceptional
+over $Z$ then $A_Z(v)\ge2$, and the displayed estimate suffices. For a
+divisor on $Z$ outside $D_m$ the coefficient is $e-1$. On $D_m$, $v(D_m)=1$
+and adjoining the square root of an element of odd valuation gives
+$e\ge2$.
+
+Since $D_m$ has numerical class $mD$ with $D$ big, $K_Z+\lambda D_m$ is big
+for all sufficiently large $m$. Its generically finite pullback is big. This
+forces $M$ to be of general type, a contradiction.
+\end{proof}
+
+\section{Specializing all square values at once}
+\begin{proof}[Proof of Theorem~\ref{th:compress}]
+Suppose no constant $C(r)$ works. Choose counterexamples for constants
+$C_i\to\infty$ with $N_i\to\infty$. This last requirement causes no loss
+since for bounded $N_i$ there are only finitely many zero and square patterns
+and each is realized by a rational vector. Multiplying by the square of a
+common denominator gives a bounded integral representative for each. Let
+$a=[a_i]\in({}^*\mathbb Q)^r$ and put $F_0=k_0(a)$ and $F=k(a)$. Let $S_*$
+be the set of sequences $v=[v_i]$ with $v_i\in I_{N_i}$ and $0\ne a_i\cdot
+v_i\in\sq$ on a large set, viewed as a subset of $k_0^r$. All $a\cdot v$ are
+nonzero squares in $\,{}^*\mathbb Q$.
+
+\emph{Finiteness of the square classes in $F_0^\times$.} First work over
+$F$. Take the Zariski closure of $S_*$ in $\mathbb A^r_k$. On each
+irreducible component take a smooth projective birational model $T$, and on
+its birational chart use $f(t)=a\cdot t$ with $t$ denoting the original
+affine coordinates. The lifted points of $S_*$ in this chart are dense.
+Lemmas~\ref{lem:noGT} and~\ref{lem:square} give a single square class on a
+dense open in each component, and Noetherian induction treats the
+complement. This proves finiteness over $F$. For $v,w$ in the same class a
+square root of $(a\cdot v)/(a\cdot w)$ lies both in $F$ and in
+$\,{}^*\mathbb Q$, since both roots are in the latter. The intersection
+equals $F_0$ by linear disjointness. Indeed a representation over $k$ clears
+to a ratio of two $k$-linear combinations of elements of $F_0$. Expand the
+coefficients in a $k_0$-basis of their span in $k$ and compare any component
+with nonzero denominator.
+
+\smallskip
+\noindent\emph{Specialization of the locus.}
+Choose representatives $w_1,\ldots,w_s\in S_*$. Let $Y/k_0$ be the affine
+locus of $a$, geometrically integral by the same regularity. Spread $Y$ to a
+family over a finite-type $\mathbb Q$-domain inside $k_0$. After
+localization its fibers are geometrically integral of constant dimension and
+bounded degree. All defining parameters evaluated on representatives give a
+sequence $Y_i/\mathbb Q$ of such varieties, with defining equations of
+bounded degrees and heights $O(\log N_i)$. Here and below a fixed finite
+collection of polynomial identities and nonvanishing conditions on small
+coefficients specializes on a large set. Concretely, choose generators of
+the coefficient domain, their finitely many defining relations and a
+nonvanishing localization denominator, and evaluate those on the rational
+representatives.
+
+For all indices in a large set the following hold simultaneously.
+\begin{enumerate}
+
+\item For every integral $v$ in $[-4N_i,4N_i]^r$, the linear form $X\cdot v$
+vanishes identically on $Y_i$ exactly when $a_i\cdot v=0$.
+\item For every $v\in I_{N_i}$ with $0\ne a_i\cdot v\in\sq$ there is some
+$j$ for which $(X\cdot v)/(X\cdot w_{j,i})$ is a square in $\mathbb
+Q(Y_i)$.
+
+\end{enumerate}
+To prove this choose a sequence of violating vectors if either assertion
+fails. It belongs to $k_0^r$. For the first assertion, $a_i\in Y_i$ by
+specialization of the defining equations, and vanishing at $a$ means
+vanishing in $k_0[Y]$ by definition of the locus. The polynomial ideal
+membership witnessing vanishing specializes. For the second, the sequence is
+in $S_*$. The rational function identity in $F_0=k_0(Y)$ specializes by
+clearing denominators and using another fixed finite ideal membership. The
+nonzero denominator remains nonzero because it does not vanish at $a_i$ on
+a large set. The witness is chosen \emph{after} the hypothetical violating
+sequence, so no uniform degree bound for square-root functions is
+needed.
+
+\smallskip
+\noindent\emph{One point for the entire box.}
+Choose a smooth point $b'_i$ of $Y_i$ over a number field of bounded degree
+with coordinates of height $O(\log N_i)$ avoiding the union of the
+$O_r(N_i^r)$ hyperplanes from the first assertion that do not contain $Y_i$.
+To justify this, choose a fixed Noether normalization $Y\to\mathbb A^d$ over
+$k_0$ and spread its finiteness and surjectivity after localization. Each
+original coordinate satisfies a monic polynomial over the base with bounded
+degrees and coefficient heights $O(\log N_i)$. The singular locus and the
+individual hyperplane sections have proper images of uniformly bounded
+degrees by elimination with fixed degree and variable bounds. Alternatively
+a fixed nonzero Jacobian minor and each nonzero linear form have a nonzero
+norm on the generically finite normalization, with uniformly bounded degree.
+A grid of side $C' N_i^r$ with $C'$ large enough contains an integer base
+point outside these images by the elementary polynomial zero bound. A closed
+point above it has bounded degree by finiteness with a fixed number of
+module generators. Root height estimates give the required height. In
+dimension zero take the rational point of the geometrically integral
+variety.
+
+Each ratio in the second assertion specializes at $b'_i$ to a
+square in its residue field. The square root is integral over the smooth
+local ring since its square is a unit, so belongs to the ring by normality.
+Adjoin the square roots of the $s$ nonzero representative values, keeping
+bounded degree. Now every required value is a square and all required nonvanishings
+hold. Clear denominators of the coordinates by a common rational integer of
+size $N_i^{O(1)}$, scaling the vector by its square. Algebraic integers
+obtained this way have all conjugates of polynomial size, and a square root
+of an algebraic integer in the field is itself integral. This contradicts
+the choice of counterexamples and proves compression.
+\end{proof}
+
+\section{Differences of squares without the zero hypothesis}
+\label{sec:divisor}
+
+\begin{proof}[Proof of the elementary part of Theorem~\ref{th:fourth}]
+Each nonzero difference $\delta$ of elements of $S$ is represented
+by $O_{D,\epsilon}(H^\epsilon)$ ordered pairs.
+Indeed the representations give factorizations
+\[
+ \delta=(u-v)(u+v)
+\]
+in the ring of integers of $E$, with both factors having all conjugates
+$H^{O_D(1)}$ in absolute value, and a choice of $u-v$ determines $u+v$ and
+hence both original squares. The norm of $(\delta)$ is $H^{O_D(1)}$. If the
+norm is $n$, at most $\tau(n)^{[E:\mathbb Q]}$ ideals divide $(\delta)$ by
+prime ideal factorization. For each such ideal the possible generators
+differ by units. Every conjugate of a nonzero factor also has inverse of
+polynomial size by integrality of its norm. The logarithmic absolute-value
+vectors therefore lie in a box of radius $O_D(\log H)$. Distinct vectors of
+generators of a given ideal have a fixed positive minimum separation by
+Northcott's theorem for units of bounded degree applied to quotients. The
+fiber of the logarithmic map consists of boundedly many roots of unity by
+the same theorem. This costs a fixed power of $\log(2H)$. The divisor bound
+proves the assertion.
+For each $\delta\ne0$, Cauchy--Schwarz now gives
+\[
+  \left|\sum_{x-y=\delta} c_x\overline{c_y}\right|^2
+  \ll_{D,\epsilon} H^\epsilon
+                 \sum_{x-y=\delta}|c_x|^2|c_y|^2 .
+\]
+Summing over $\delta$ and adding the zero difference gives the
+claimed energy bound.
+\end{proof}
+
+By the same argument and Theorem~\ref{th:compress}, under V alone,
+each nonzero difference of squares represented by a rational form
+on $I_N$ has $O_{r,\epsilon}(N^\epsilon)$ representations by
+ordered pairs of distinct values. In particular this holds with
+$O_{K,\epsilon}(n^\epsilon)$ pairs for the set in
+Theorem~\ref{th:small}.
+
+\section{The uniform logarithmic fourth moment}
+\label{sec:fourth}
+
+We now assume Z. Our argument adapts Lewko's proof
+\cite[\S\S4--6]{Lewko} for the first integer squares. The use of
+odd test functions, the pairing of dyadic levels and the Fourier
+majorants come from that proof. Uniformity here requires control
+of varying discriminants and a Fourier argument on a lattice that
+need not surject onto the residue fields.
+
+For a quadratic field extension $K/E$ the Hecke $L$-function of
+the associated character is $\zeta_K(s)/\zeta_E(s)$ and is
+holomorphic in the open critical strip by classical Hecke theory.
+Thus its nontrivial zeros lie on the critical line by Z. For the
+trivial character this is Z itself.
+
+\begin{proof}[Proof of Theorem~\ref{th:fourth} under Z]
+
+\noindent\emph{Coordinates.} Any finite set of algebraic integers generates a free additive group of
+finite rank. Its weighted energy equals the fourth power of the $L^4$ norm
+of the corresponding Fourier polynomial on the dual torus, by orthogonality.
+We may therefore discard zero by the triangle inequality and treat singleton
+sets separately. Replace $E$ by the field generated by one integral square
+root of each $s\in S$. The degree $d$ is at most $D$. A tower obtained by
+adjoining generators one by one and skipping trivial extensions has at most
+$\log_2 D$ steps. Products of powers of those generators, with exponents
+less than the successive extension degrees, give a $\mathbb Q$-basis of
+algebraic integers $\eta_1,\ldots,\eta_d$ of $E$. Each conjugate is bounded
+by $H^{O_D(1)}$. Put $M=|\det(\operatorname{Tr}_{E/\mathbb
+Q}(\eta_i\eta_j))|$. It is a nonzero integer at most $H^{O_D(1)}$
+and a multiple of the absolute field discriminant. Solving the trace
+equations shows that $M^2s=\iota(n_s)$, where
+\[
+ \iota(n)=\sum_{j=1}^d n_j\eta_j,\qquad n_s\in\mathbb Z^d,\qquad
+ |n_s|_\infty\le B=H^{O_D(1)} .
+\]
+Take $B$ integral and at least $H$. This new set obeys exactly the same
+additive relations, and its values are still squares. Write $L=\log(2B)$.
+Every $0<|n|_\infty\le2B$ satisfies $\log|\operatorname{Norm}_{E/\mathbb
+Q}\iota(n)|\ll_D L$.
+
+\smallskip
+\noindent\emph{The character inequality.}
+
+For an odd prime ideal $\mathfrak p$ of norm $q$, let $\chi_{\mathfrak
+p}(m)$ be the quadratic character of $m\bmod\mathfrak p$, extended by zero.
+Fix $J=O_D(L)$, $m=\iota(n)$ with $0<|n|_\infty\le 2B$ and arbitrary
+$b_1,\ldots,b_J$. We claim
+\begin{equation}\label{eq:fourth1}
+ {\mathbf 1}_{m\in E^{\times 2}}\left|\sum_j b_j\right|^2
+ \le C_D L\sum_j 2^{-j}|b_j|^2+
+ \sum_{\mathfrak p\nmid2}\frac{\log q}{\sqrt q}
+ \chi_{\mathfrak p}(m)
+ \sum_{i,j}c_{ij}(q)b_i\overline{b_j}.
+ \end{equation}
+The implied constants may depend on the fixed upper bound for $J/L$. The
+symmetric real coefficients are independent of $m$, bounded by
+$O(2^{-(i+j)/2})$ and supported on
+\[
+ I_q=\{(i,j):\operatorname{dist}(\log_2 q,\{i+j,|i-j|\})\le1/4\}.
+\]
+
+For details, use the primitive character $\chi_m$ of $E(\sqrt m)/E$, trivial
+when $m$ is a square. Its conductor divides $(4m)$ by the discriminant of
+the quadratic order in the nonsplit case and the quadratic conductor-discriminant
+formula. Its completed conductor $Q=|\Delta_E|\operatorname{Norm}(\mathfrak
+f_{\chi_m})$ has $\log(2Q)\ll_D L$. Its archimedean factors are $d$ factors
+$\Gamma_{\mathbb R}(s+\kappa)$ with $\kappa\in\{0,1\}$, counting a complex
+factor as two real ones.
+
+For a smooth odd compactly supported function $f$ on $\mathbb R$, possibly
+complex valued, put
+\[
+ A_f(s)=\int f(x)e^{(s-1/2)x}\,dx,\qquad
+ B_f(y)=\int f(x+y)\overline{f(x)}\,dx .
+\]
+The explicit formula with $H_f(s)=A_f(s)\overline{A_f(1-\bar s)}$
+gives
+\begin{equation}\label{eq:fourth2}
+ {\mathbf 1}_{m\in E^{\times2}}|A_f(1)|^2
+ \le C_D(L\|f\|_2^2+\|f'\|_2^2)
+ -\sum_{\mathfrak p,a\ge1}
+ \frac{\log q}{q^{a/2}}\chi_m(\mathfrak p^a)B_f(a\log q).
+ \end{equation}
+Here the sum runs over all prime ideals and all positive exponents. Indeed
+$B_f(-y)=B_f(y)$ by oddness, and $B_f(-y)=\overline{B_f(y)}$ for every $f$,
+so $B_f$ is real and even. Integrating $H_f(s)$ times the logarithmic
+derivative of the completed Hecke function on the lines $2$ and $-1$ and
+using the functional equation gives the zeros minus poles sum for $H_f$. It
+equals $\log Q\,B_f(0)$ plus the archimedean term minus twice the
+prime-power sum. The archimedean term is $O_D(\|f\|_2^2+\|f'\|_2^2)$ by
+Stirling on the central line and Plancherel. The horizontal contour
+integrals vanish along heights avoiding zeros, as in \cite[Lemma
+6.1]{Lewko}, by rapid decay in the strip and the usual zero-counting
+estimate for a fixed Hecke function. This limit is taken before seeking any
+uniform estimate. Every zero contributes $|A_f(1/2+i\gamma)|^2\ge0$. For the
+trivial character the poles have $H_f(0)=H_f(1)=-|A_f(1)|^2$.
+Discard the nonnegative sum and divide by two to obtain \eqref{eq:fourth2}.
+
+Choose an even, nonnegative smooth bump $\phi$ on $[-(\log 2)/8,(\log 2)/8]$
+normalized by $\int\phi(x)e^{x/2}\,dx=1$. Take
+\[
+ f=\sum_j b_j\phi_j,\qquad
+ \phi_j(x)=\frac{\phi(x-j\log 2)-\phi(x+j\log 2)}{2^{j/2}-2^{-j/2}}
+.
+\]
+Then $A_f(1)=\sum b_j$. Disjoint support gives
+$\|f\|_2^2+\|f'\|_2^2\ll\sum_j2^{-j}|b_j|^2$. The support of $B_f$ is in
+$[-O_D(L),O_D(L)]$. We have $\sum_{q\le X}\log q\ll_D X$ for prime ideals,
+since each rational prime contributes at most $D\log p$ by the degree
+formula and the bound of Chebyshev. Thus the terms $a=2$ cost
+$O_D(L\|f\|_2^2)$ by dyadic summation, and $a\ge3$ cost $O_D(\|f\|_2^2)$.
+Replacing the character by the residue symbol and dropping ideals over $2$
+costs $O_D(L\|f\|_2^2)$, since the total log norm of the prime divisors of
+$2m$ is $O_D(L)$. Now take $c_{ij}(q)=-\int\phi_i(x+\log q)\phi_j(x)\,dx$.
+The support and size follow immediately from the bump locations and
+Cauchy--Schwarz. This proves \eqref{eq:fourth1}.
+
+\smallskip
+\noindent\emph{The Fourier estimate.}
+
+Use probability measure on $\mathbb T^d$. For arbitrary $g_j\in L^2(\mathbb
+T^d)$ we prove
+\begin{equation}\label{eq:fourth3}
+ \sum_{s\in S}\left|\sum_j\widehat g_j(n_s)\right|^2
+ \ll_D L\sum_j2^{-j}\|g_j\|_2^2+
+ \left(\sum_j 2^{j/2}\|g_j\|_1\right)^2 .
+ \end{equation}
+With $\Phi_b$ the one-dimensional Fej\'er kernel of Fourier coefficients
+$(1-|n|/b)_+$, put $V=(2\Phi_{2B}-\Phi_B)^{\otimes d}$ and $W=(2\Phi_{2B}+\Phi_B)^{\otimes
+d}$. Then $v_j=V*g_j$ has the required Fourier coefficients on the inner box
+and $|v_j|\le h_j=W*|g_j|$. All these polynomials have frequencies in the
+outer box $[-2B,2B]^d$ and $\|h_j\|_p\le3^d\|g_j\|_p$ for $p=1,2$.
+
+For an odd prime ideal, the finite-field Gauss sum expansion
+yields
+\begin{equation}\label{eq:fourth4}
+ \left|\sum_n\chi_{\mathfrak p}(\iota(n))
+ \widehat v_i(n)\overline{\widehat v_j(n)}\right|
+ \le\sqrt q\sum_{\ell:\,\iota(\ell)\in\mathfrak p}
+ |\widehat h_i(\ell)|\,|\widehat h_j(\ell)|.
+ \end{equation}
+Indeed expand the quadratic character on the residue field in additive
+characters. Its zero coefficient is zero and all others have absolute value
+$q^{-1/2}$. Pulling each additive character back by $\iota$ yields
+translation on the torus. Bound the translated correlations by those of
+$h_i,h_j$ and include the trivial translation. Orthogonality on the residue
+field selects exactly the indicated frequencies. This works even if the
+image of the lattice modulo $\mathfrak p$ is a proper subgroup.
+
+Apply \eqref{eq:fourth1} with $b_j=\widehat v_j(n)$ and sum over all nonzero
+frequencies in the outer box. The nonnegative left side dominates that in
+\eqref{eq:fourth3}. Parseval bounds the first right side term as required.
+In the rest use \eqref{eq:fourth4}, with zero frequency in the character sum
+harmless. The contribution with $\ell=0$ is bounded by the second term of
+\eqref{eq:fourth3} since $\sum_{\mathfrak p:(i,j)\in I_q}\log q\ll_D
+2^{i+j}$. For $\ell\ne0$, each fixed $q,i$ allows at most two indices $j$.
+Indeed for the unique admissible integer $k$ within $1/4$ of $\log_2 q$, if
+it exists, the options are $i+k$ and $|i-k|$ with zero excluded. Thus by
+symmetry and $2xy\le x^2+y^2$ the inner sum of $2^{-(i+j)/2}|\widehat
+h_i(\ell)\widehat h_j(\ell)|$ over $I_q$ is at most $2\sum_i2^{-i}|\widehat
+h_i(\ell)|^2$. The sum of $\log q$ over prime divisors of $\iota(\ell)$ is
+$O_D(L)$, since $\iota$ is injective. Another application of Parseval proves
+\eqref{eq:fourth3}.
+
+Finally let $F(x)=\sum_{s\in S}c_s e^{2\pi i n_s\cdot x}$, normalized to
+$\|F\|_4=1$. At each $x$ choose the smallest $j\ge1$ with $2^{j/2}\ge
+L^{1/4}|F(x)|$, and split $g=|F|^2F$ over the resulting disjoint level sets
+as $\sum g_j$. Since $\|F\|_\infty\le |S|^{1/2}\|F\|_2\le(2B+1)^{d/2}$, we
+have $J=O_D(L)$ as required. On these sets $2^{-j}L^{1/2}|F|^2\le1$ and
+$2^{j/2}\ll 1+L^{1/4}|F|$. Direct integration gives
+\[
+ L\sum_j2^{-j}\|g_j\|_2^2\le L^{1/2},\qquad
+ \sum_j 2^{j/2}\|g_j\|_1\ll L^{1/4}.
+\]
+By \eqref{eq:fourth3} and Cauchy--Schwarz, $1=|\int F\overline g|\ll_D
+L^{1/4}(\sum_s|c_s|^2)^{1/2}$. Homogeneity and orthogonality prove the
+asserted fourth moment.
+\end{proof}
+
+\section{Power values of bounded-degree polynomials}
+
+The use of a linear form in Theorem~\ref{th:compress} is convenient
+for the additive application. There is also a version that preserves
+polynomial relations. In this version the output may have denominators.
+
+\begin{proposition}\label{prop:poly}
+Assume V. Fix $r,d$ and an integer $\ell\ge2$.
+There exists $C=C(r,d,\ell)$ such that for every $a\in\Q^r$ and
+$N\ge2$ there is $b\in E^r$ with $[E:\Q]\le C$ and
+$h(b_j)\le C\log N$ satisfying the following conditions for every
+$P\in\Z[X_1,\ldots,X_r]$ of degree at most $d$ with coefficients of
+absolute value at most $N$.
+\begin{enumerate}
+\item $P(a)=0$ if and only if $P(b)=0$.
+\item If $P(a)$ is an $\ell$th power in $\Q$, then $P(b)$ is an
+$\ell$th power in $E$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+First replace squares in Lemma~\ref{lem:square} by $\ell$th
+powers. In the divisor of $f$ write the coefficients modulo $\ell$
+as integers in $\{0,\ldots,\ell-1\}$, obtaining
+$\operatorname{div}(f)=R+\ell E$. Use the \emph{reduced} union of
+the moving components of $R$ to define $K$ and $B$. Each geometric
+component of this union is defined over a finite extension of $K$.
+Thus the weighted divisor itself descends to $K'$. Indeed there are
+only finitely many assignments of the multiplicities to the components,
+and the point of the Hilbert scheme representing the weighted divisor
+is defined over $F$ and algebraic over $K$. Multiplication by $\ell$
+on the Picard scheme still has finite fibers, so the descent gives
+$f=cgh^\ell$.
+
+Use exactly the same reduced slices for the incidence and discrepancy
+estimates. Each component of a general slice has valuation nonzero
+modulo $\ell$ in $g(t)/g(t_0)$, since the total reduced slice has
+multiplicity one there. Adjoining $\ell$th roots of these ratios
+again gives ramification index at least two on each component.
+The same contradiction proves the assertion about $\ell$th power
+classes.
+
+Now use the counterexample sequence and the locus of $a=[a_i]$
+as in the proof of Theorem~\ref{th:compress}. For bounded $N$
+only finitely many patterns occur, so $N_i\to\infty$ can again be
+assumed. Take the closure of the coefficient vectors of the
+polynomials whose values are nonzero $\ell$th powers. On this
+parameter space use $f(t)=\sum_\nu t_\nu a^\nu$, where $\nu$ runs
+over the monomial exponents of total degree at most $d$. The previous
+argument gives finitely many classes over $F$. The roots of a
+nonzero ratio in $F$ differ by roots of unity, all in $k$. Thus
+the root in $\UL$ lies in $F$ and hence in $F_0$.
+
+The two specialization assertions now use polynomial evaluations in
+place of linear forms, with identical ideal membership witnesses.
+There are $O_{r,d}(N_i^{\binom{r+d}{d}})$ polynomials to consider.
+Their nontrivial zero sets on $Y_i$ have bounded degree, so the grid
+argument still gives a smooth point of bounded degree and height
+$O(\log N_i)$. Normality specializes the roots of the ratios there.
+Adjoin $\ell$th roots of the finitely many representatives and use
+this point without scaling. This contradicts the counterexample
+assumption.
+\end{proof}
+
+For linear forms, apply Proposition~\ref{prop:poly} with coefficient
+bound $4N$ and scale by the $\ell$th power of a common denominator.
+This proves Theorem~\ref{th:compress} with $\ell$th powers throughout.
+The argument of Section~\ref{sec:divisor} also works for the difference
+$\delta=u^\ell-v^\ell\ne0$. The nonzero divisor $u-v$ of $\delta$
+has the same bounds on conjugates, and for fixed $w=u-v$ the equation
+$(v+w)^\ell-v^\ell=\delta$ has at most $\ell-1$ roots. Hence under
+V alone the $n^\epsilon$ energy estimate of Theorem~\ref{th:small}
+holds for any fixed power, with constants also depending on $\ell$.
+
+\begin{corollary}
+Under V and Z the logarithmic estimate in Theorem~\ref{th:small}
+holds with $\sq$ replaced by $\{x^\ell:x\in\Q\}$ for every fixed
+$\ell\ge2$, with constants also depending on $\ell$.
+\end{corollary}
+
+\begin{proof}
+It remains to adapt Section~\ref{sec:fourth} to $\ell$th powers.
+Take the field generated by one integral $\ell$th root of each
+element and by the group $\mu_\ell$ of $\ell$th roots of unity.
+The degree is bounded in terms of $D,\ell$, and the extra generator
+has all conjugates of absolute value one. Use $M^\ell$ in place
+of $M^2$ in the coordinates. Thus the corresponding lattice values
+are still powers and the same polynomial bounds hold.
+
+For $m\ne0$ take the character of the cyclic extension
+$K=E(\sqrt[\ell]{m})$ given by the action on a chosen root, identifying
+$\mu_\ell$ with the complex $\ell$th roots of unity. This character
+is trivial precisely when $m\in E^{\times\ell}$. By abelian class
+field theory the associated primitive Hecke character has conductor
+dividing the relative discriminant. That discriminant divides
+the discriminant ideal of $T^\ell-m$ by the discriminant of the
+order generated by the root and the product formula for the
+discriminant of a monic polynomial and its factors. Thus
+$\log(2Q)\ll_{D,\ell}L$. Factorization of $\zeta_K$ into the Hecke
+functions for the characters of $\operatorname{Gal}(K/E)$, which
+are holomorphic in the open strip, gives the required zero statement
+from Z.
+
+Apply the explicit formula to this character and its conjugate and
+average. The functional equation now exchanges the two characters.
+The same nonnegative zero terms and the same pole contribution
+give \eqref{eq:fourth2} with real parts of the character values
+and the indicator for $\ell$th powers. Off the primes dividing
+$\ell m$, Frobenius acts on a root by the residue symbol
+$m^{(q-1)/\ell}\bmod\mathfrak p$, lifted to $\mu_\ell$.
+For $\mathfrak p\nmid\ell$ the reduction of $\mu_\ell$ is injective,
+so this is a nontrivial multiplicative character of the residue
+field as a function of $m$, extended by zero. The finite-field
+Fourier coefficients of its real part are bounded by $q^{-1/2}$
+by averaging the character and its conjugate. The primes dividing
+$\ell m$ cost $O_{D,\ell}(L\|f\|_2^2)$ in making the replacement
+and omitting primes over $\ell$. Thus \eqref{eq:fourth1}
+and \eqref{eq:fourth4} hold with the indicated substitutions.
+The rest of the argument applies without change.
+\end{proof}
+
+For $\ell>2$ this gives no counting bound at the $n^{1/\ell}$ scale.
+Among higher powers the logarithmic energy bound is particularly
+relevant for cubes. For $\ell\ge4$ there is already a simpler argument
+under uniformity for curves, as explained in \cite[\S5]{SS}. The
+smooth projective curve $u^\ell-v^\ell=\delta w^\ell$ for $\delta\ne0$
+has genus $(\ell-1)(\ell-2)/2\ge2$. A uniform bound for its rational
+points gives a uniform bound for nonzero difference multiplicities,
+and hence the weighted energy bound with constant loss for arbitrary
+sets of rational $\ell$th powers.
+
+\begin{thebibliography}{10}
+\small
+
+\bibitem{CP}
+F.~Campana and M.~P\u{a}un,
+\href{https://arxiv.org/abs/1508.02456v4}{\emph{Foliations with positive slopes and birational stability of orbifold cotangent bundles}},
+arXiv 1508.02456v4 (2017).
+
+\bibitem{CG}
+J.~Cilleruelo and A.~Granville,
+\href{https://arxiv.org/abs/math/0608109}{\emph{Lattice points on circles, squares in arithmetic progressions and sumsets of squares}},
+CRM Proceedings and Lecture Notes \textbf{43} (2007), 241--262.
+
+\bibitem{GR}
+B.~Green and I.~Z.~Ruzsa,
+\href{https://arxiv.org/abs/math/0505198}{\emph{Freiman's theorem in an arbitrary abelian group}},
+Journal of the London Mathematical Society \textbf{75} (2007), 163--175.
+
+\bibitem{Kleiman}
+S.~L.~Kleiman,
+\href{https://arxiv.org/abs/math/0504020}{\emph{The Picard scheme}},
+in \emph{Fundamental Algebraic Geometry}, Mathematical Surveys and Monographs \textbf{123}, AMS (2005).
+
+\bibitem{Krav}
+A.~Kravatskiy,
+\href{https://arxiv.org/abs/2611.37753}{\emph{Rudin's conjecture on squares in arithmetic progressions from the abc conjecture}},
+arXiv 2611.37753 (2026).
+
+\bibitem{Laz}
+R.~Lazarsfeld, \emph{Positivity in Algebraic Geometry I}, Ergebnisse der Mathematik und ihrer Grenzgebiete \textbf{48}, Springer (2004).
+
+\bibitem{Lewko}
+M.~Lewko,
+\href{https://arxiv.org/abs/2612.14190v1}{\emph{The $\Lambda(4)$ constant of the squares}},
+arXiv 2612.14190v1 (2026).
+
+\bibitem{Nilsson}
+W.~Nilsson,
+\href{https://certxiv.org/abs/certxiv:2612.00101v2}{\emph{The eventual maximum of powers in arithmetic progressions}},
+certXiv 2612.00101v2 (2026).
+
+\bibitem{Vojta}
+OpenAI,
+\href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf}{\emph{Vojta's conjecture and strong Bombieri--Lang}},
+Theorem A, OpenAI Math, December 2026, commit \texttt{0a7d702}.
+
+\bibitem{ERH}
+OpenAI,
+\href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf}{\emph{The extended Riemann hypothesis for Dedekind zeta functions}},
+OpenAI Math, December 2026, commit \texttt{0a7d702}.
+
+\bibitem{SS}
+I.~D.~Shkredov and J.~Solymosi,
+\href{https://arxiv.org/abs/2005.11559}{\emph{The uniformity conjecture in additive combinatorics}},
+arXiv 2005.11559 (2020).
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,7 @@
+F_9: 81 linear maps, 135 distinct symbol/shift checks
+F_25: 625 linear maps, 825 distinct symbol/shift checks
+F_49: 2401 linear maps, 2891 distinct symbol/shift checks
+Signed box [-20,20]^3: 39 square values preserved
+Nonnegative sub-box: |P|=9261, |P+P|=68921, squares=26
+Equal energies: unit=1326, Gaussian weights=28940
+Finite checks passed. The general theorems and inputs remain unverified.

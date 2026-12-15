@@ -1,0 +1,866 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
+\usepackage[letterpaper,margin=1.12in,headheight=14pt]{geometry}
+\usepackage{microtype}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[pdfencoding=auto,colorlinks=true,linkcolor=MidnightBlue,citecolor=MidnightBlue,urlcolor=MidnightBlue]{hyperref}
+\hypersetup{pdftitle={Computing return times for split rational maps with wandering critical points},pdfauthor={Willy Nilsson}}
+\setlength{\emergencystretch}{1.2em}
+\allowdisplaybreaks
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\A}{\mathbb A}
+\newcommand{\Gm}{\mathbb G_{\mathrm m}}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Line}{\mathbb P^1}
+\newcommand{\oo}{\mathcal O}
+\newcommand{\exc}{\mathcal E}
+\newcommand{\pc}{\operatorname{PC}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\rad}{N^{(1)}_S}
+\newcommand{\NR}{N_S}
+\newcommand{\degp}{\operatorname{deg}}
+\newcommand{\V}{\textup{(V)}}
+\newcommand{\Sk}{\textup{(S)}}
+\newcommand{\Pair}{\textup{(P)}}
+\title[Computing return times for split rational maps]{Computing return times for split rational maps with wandering critical points}
+\author{Willy Nilsson}
+\address{Independent researcher}
+\date{December 15, 2026}
+\thanks{Willy Nilsson directed the research. ChatGPT performed the mathematical work and wrote the manuscript. This conditional argument has no independent human mathematical review or formal verification.}
+\begin{document}
+\begin{abstract}
+Assume the effective truncated Vojta inequality for rational points.
+Let $f$ be a rational function over a number field with a wandering
+critical point. For its coordinatewise action on any power of the
+projective line we compute all return times of a given orbit to an
+arbitrary closed subvariety, including every isolated time. More generally
+we allow different nonlinear maps, with at most one postcritically
+finite map of each degree among the wandering coordinates.
+The key is to specialize a target equation at a forward critical value.
+A hit forces repeated prime factors in the specialized equation.
+A height estimate bounds their total excess outside an effectively
+given proper subset of a smaller product. We handle periodic pair
+relations by descending through finite projections. With a zero-set
+algorithm for integer recurrences we can add arbitrary fractional linear
+coordinates. A separate reduction treats periodic critical points given
+a two-coordinate return algorithm.
+\end{abstract}
+\maketitle
+
+\section{The return problem}
+
+Let $K$ be a number field and let $F=(f_1,\ldots,f_m)$ act on
+$(\Line)^m$ by applying each rational function to its own coordinate.
+We write $\N=\{0,1,\ldots\}$. Our output for a point $x$ and a closed
+subvariety $W$ is a finite list of singletons and progressions $a+q\N$,
+$q\ge1$, with union exactly
+\[
+  \mathcal R(F,x,W)=\{n\in\N:F^n(x)\in W\}.
+\]
+All fields, functions, points and defining equations are given by
+finite algebraic data over number fields. We allow finite extensions
+during the algorithm. Components and critical points are geometric
+unless specified otherwise. A point is \emph{wandering} if its forward
+orbit is infinite. A nonlinear map is \emph{postcritically finite}
+(PCF) if all its critical points have finite forward orbit.
+
+\begin{theorem}\label{thm:main}
+Assume the effective height inequality \V\ of Section~\ref{sec:input}.
+Suppose $d_i=\deg f_i\ge2$ for every $i$. For each $d$, among those
+$i$ with $d_i=d$ and $x_i$ wandering, suppose at most one $f_i$ is PCF.
+Then there is a uniform algorithm computing $\mathcal R(F,x,W)$ for
+arbitrary closed $W$.
+
+Constant coordinates can be included. If one also assumes the integer
+recurrence algorithm \Sk\ of Section~\ref{sec:input}, one may include
+arbitrarily many maps of degree one.
+\end{theorem}
+
+\begin{corollary}
+Under \V, a single rational function with a wandering critical point
+admits the return algorithm in every Cartesian power. For example, take
+$f(z)=z^2+1$ and any finite tuple of algebraic starting values.
+\end{corollary}
+\begin{proof}
+The hypothesis holds at every multiplicity of the map. In the example
+the forward orbit of the critical point $0$ increases strictly.
+\end{proof}
+
+In particular the algorithm can decide whether a prescribed polynomial
+relation among iterates ever holds. There is no restriction on the
+dimension or codimension of the relation. We give no practical estimate
+for the running time.
+
+\subsection*{Context}
+Recent work on the qualitative dynamical Mordell--Lang conjecture for
+split maps includes Zhang \cite{Zhang} and Mishra \cite{Mishra}.
+Knowing a bound on periods leaves open the location of sporadic hits.
+Goel \cite[Theorem~5.8]{Goel} gives an algorithm for curve targets in
+arbitrary dimension under split polynomials, with stated arithmetic
+inputs. Our main theorem allows rational functions and arbitrary targets
+under the stated critical-orbit condition. It does not invoke any of
+these return results. Section~\ref{sec:periodic} gives a further reduction
+which can use the two-variable case of Goel's assertion.
+
+The use of multiplicities of iterates in height estimates is related to
+work of Matsuzawa \cite{Matsu}. We need an upper bound for the
+\emph{difference} of ordinary and truncated counting functions of a
+hypersurface. Its exceptional set may contain infinitely many orbit
+points. The key to using this bound is that we first eliminate one
+variable. At a hit, reducing that variable to a critical value gives
+large excess in the remaining variables. Thus the exceptional set
+itself becomes a target in fewer variables. We will also encounter
+orbits that enter an invariant relation between two coordinates.
+A finite projection then replaces the elimination step.
+
+\section{Arithmetic inputs and reductions}\label{sec:input}
+
+For $v$ a finite place of $K$ write $w_v=\log\#\kappa(v)/[K:\Q]$.
+For an effective Cartier divisor $D$ and a rational point $p$ off $D$,
+let $v(D,p)$ be the order of its pullback by the local integral point on
+a proper model, at places of good definition. With $S$ containing the
+archimedean places and the model exclusions, write
+\[
+ \NR(D,p)=\sum_{v\notin S}w_v v(D,p),\qquad
+ \rad(D,p)=\sum_{v\notin S}w_v\min\{1,v(D,p)\}.
+\]
+Put $\exc_S(D,p)=\NR(D,p)-\rad(D,p)$. At a crossing the truncated
+function counts the prime once. For a point $b$ on $\Line$, the
+notation $v(b,p)$ uses its reduced point divisor. We take absolute
+logarithmic heights, using the sum of the factor heights on products
+of lines.
+
+\paragraph{Input \V.}
+For a smooth projective integral variety $Y$ over a number field, a
+reduced divisor $T$ with geometric normal crossings, possibly empty, a
+big line bundle $A$, the model and places as above, prescribed height
+presentations and rational $\epsilon>0$, compute a proper closed subset
+$Z$ containing $T$ and a constant $C$ such that
+\begin{equation}\label{eq:V}
+ h_{K_Y+T}(p)\le \rad(T,p)+\epsilon h_A(p)+C
+ \qquad(p\in Y(K)\setminus Z).
+\end{equation}
+This is the projective case with degree bound one of OpenAI
+\cite[Theorem A, (1.1)]{Vojta}. The field discriminant term is fixed.
+All uses below have $\epsilon=1$.
+
+\paragraph{Input \Sk.}
+Given integral initial values and integral coefficients of a monic
+linear recurrence, compute its entire zero set as singletons and
+arithmetic progressions. This is the \texttt{SkolemZeroSet} conjunct of
+\texttt{SkolemProblem.Statement} in the Alp\"oge--anonymous--Claude
+archive \cite{Skolem}. The input lists the coefficient of the most
+recent term first. A progression of difference zero in that statement
+represents a singleton. Only the degree-one extension uses this input.
+
+\subsection{Heights and models}
+For clarity, we specify how all constants used with \V\ can be obtained.
+Present a line bundle as a difference of two globally generated bundles
+with generating tuples, taking the difference of the corresponding
+projective heights. Products of tuples give exact sums of heights.
+For an effective divisor $E$ on a smooth projective variety, choose a
+sufficiently ample twist $L$ so that $L$ and $L+E$ are globally
+generated. Include among the generators of $L+E$ a generating tuple for
+$L$ multiplied by the canonical section of $E$. For the resulting
+difference presentation,
+\begin{equation}\label{eq:positive}
+ h_E(p)\ge \NR(E,p)\qquad (p\notin E).
+\end{equation}
+Indeed, project onto that subtuple. It gives the same projective point
+as the tuple for $L$. At every place the full maximum norm dominates
+the projected one, and at good finite places the logarithmic difference
+contributes at least $w_v v(E,p)$ with the normalized weights.
+These choices can be made before applying \V.
+
+We use the usual operations of effective algebraic geometry in
+characteristic zero. We factor equations, compute irreducible
+components, and compute closed images under projective morphisms by
+elimination. For log resolutions one can enumerate sequences of
+blowups in smooth centers over the divisor and check smoothness,
+isomorphism off the divisor and the simple normal crossings condition
+on charts. Embedded resolution \cite{Hir} guarantees termination.
+One may likewise search for generating tuples and check for a common
+zero. All data needed for an individual estimate are finite.
+After clearing denominators one can discard finitely many places to
+preserve the required incidences, identities of ideals and generation
+by sections. For example a verified containment of closed supports
+can be spread out using identities for powers of their ideal generators.
+We use locally primitive projective coordinates at good places.
+Enlarging $S$ only decreases $\exc_S$. Lower bounds for truncated
+counts will be applied with the final set of places.
+
+\subsection{Growth and finite orbits}
+For $f$ of degree $d\ge2$ there is an effective $C_f>0$ with
+\[
+ |h(f(p))-d h(p)|\le C_f.
+\]
+Use the two homogeneous forms of $f$ for the upper estimate and
+homogeneous B\'ezout identities for powers of the two coordinates for
+the lower estimate. The local bounds are trivial outside finitely
+many places. By Northcott finiteness, searching for either a repeated
+point or a strict inequality $h(f^j(p))>C_f/(d-1)$ terminates. A
+strict comparison may be certified by refining approximations in
+parallel with the repeat search. Telescoping the estimate gives, for
+each wandering coordinate $y_i(n)=f_i^n(x_i)$, effective positive
+constants $c_i,C_i$ such that
+\begin{equation}\label{eq:growth}
+ c_i d_i^n\le h(y_i(n))\le C_i d_i^n
+\end{equation}
+past a computable threshold. This also decides membership of a fixed
+algebraic point in
+$\pc(f)=\bigcup_{\ell\ge1} f^\ell(\operatorname{Crit}(f))$,
+by testing each critical orbit up to repetition or escape beyond the
+given height. See \cite{Sil} for background on dynamical heights.
+
+Remove finite orbits by testing the initial segment and then working on
+residue classes where these coordinates are constant. On $n=a+qt$
+use initial points $F^a(x)$ and the step $F^q$. All degree comparisons
+persist under common iteration. A wandering critical point remains
+critical with infinite orbit for every positive iterate. Henceforth
+all nonlinear coordinates are wandering.
+
+\subsection{The slow coordinates}\label{sec:slow}
+Without degree-one maps take $B$ to be a point. Otherwise conjugate
+each fractional linear transformation over a finite extension to a
+scaling or a translation, allowing the identity. Fixed initial values
+are constants. Compute a basis modulo torsion for the multiplicative
+group generated by the nonzero scaling constants. This uses the
+valuations at the finitely many primes occurring in their ideals,
+followed by unit group computation and integer linear algebra. Split
+into residue classes killing the torsion. On each class the degree-one
+orbits are fixed morphisms of the parameter
+\[
+  z_n=(n,\lambda_1^n,\ldots,\lambda_s^n)
+   \in\A^1\times\Gm^s\subset B=(\Line)^{s+1},
+\]
+where the $\lambda_j$ are multiplicatively independent. Indeed the
+scalings use Laurent monomials, and each translated variable is affine
+in $n$ before conjugating back. Take the preimage of $W$ on this open
+product and then its closure in $X=B\times(\Line)^m$, renumbering
+nonlinear coordinates. The closure agrees with that preimage on the
+open product. The parameter has height $O(n+1)$ with effective constants
+and evolves by an automorphism of $B$. Later changes $n=a+qt$ merely
+replace the bases by their $q$th powers and compose the parameter
+with an automorphism of $B$.
+
+\begin{lemma}\label{lem:slow}
+Under \Sk, the visits of $z_n$ to any proper closed subset of $B$
+form a computable finite set. This holds without arithmetic input
+when $B$ is a point.
+\end{lemma}
+\begin{proof}
+After clearing Laurent monomials an equation evaluates to
+$\sum_j P_j(n)\alpha_j^n$ with polynomial coefficients and distinct
+nonzero bases. Distinct monomials in the multiplicatively independent
+bases remain distinct on any progression. The sequences are linearly
+independent in the sense that an identically zero sum forces every
+$P_j=0$. Indeed the shift minus $\alpha_j$ kills the $j$th summand
+after $\deg P_j+1$ applications and acts invertibly on each other
+polynomial-exponential space of the indicated bounded degree.
+Consequently every progression of $z_n$ is Zariski dense.
+
+Each such evaluation is a matrix coefficient $u M^n v$ over a number
+field, using Jordan blocks. Expand in a rational basis of the field
+to obtain rational matrix coefficients for its components. Clearing
+denominators separately in the matrix and the two vectors only
+multiplies the sequence by a nonzero factor of the form $a b^n$.
+Cayley--Hamilton now gives integral recurrences. Intersect the outputs
+of \Sk\ for all components and equations, using congruences. Density
+on progressions excludes any infinite part.
+\end{proof}
+
+\section{An effective estimate for excess multiplicity}
+
+In this section write $X=B\times(\Line)^r$ for any subproduct
+retaining the slow parameter. Put $y(n)=(z_n,y_1(n),\ldots,y_r(n))$,
+and let $d\ge2$ be any upper bound on the nonlinear degrees. We will
+keep $d$ fixed even when deleting a coordinate of largest degree.
+A \emph{coordinate divisor} in the $i$th nonlinear variable is the
+whole hyperplane $y_i=a$.
+
+\begin{proposition}\label{prop:excess}
+Assume \V. Let $D$ be a reduced hypersurface of $X$. Whenever $y_i=a$
+is a component of $D$ for a nonlinear coordinate, suppose
+$a\notin\pc(f_i)$. For every rational $\eta>0$ one can compute a
+proper closed $Z\subset X$ containing $D$, a finite $S$ and $N_0$ with
+\begin{equation}\label{eq:excess}
+ \exc_S(D,y(n))\le \eta d^n
+ \qquad(n>N_0,\ y(n)\notin Z).
+\end{equation}
+The same bound holds on further enlarging $S$.
+\end{proposition}
+\begin{proof}
+The empty divisor is immediate. Fix a positive integer $k$ and put
+\[
+ G_k=\operatorname{id}_B\times\prod_{i=1}^r f_i^k,\qquad
+ u=(z_n,y_1(n-k),\ldots,y_r(n-k)),\qquad D_k=G_k^*D .
+\]
+Thus $G_k(u)=y(n)$. This map is finite and its branch locus lies in
+coordinate divisors at postcritical points. By the component
+hypothesis it is unramified above each generic point of $D$, so
+$D_k$ is reduced.
+
+\smallskip
+\noindent\emph{Multiplicity off totally ramified cycles.}
+For each nonlinear factor delete its exceptional points, those with
+finite full backward orbit, to obtain an open subproduct $U\subset X$.
+These points are precisely the cycles of totally ramified points.
+Indeed a finite backward orbit including the point itself contains
+all the preimages of each of its members. Counting distinct preimages
+forces exactly one per member, and the map permutes that set.
+Conversely a totally ramified cycle has no other predecessors.
+Riemann--Hurwitz bounds the number of totally ramified points by two,
+so these cycles are computable. A wandering orbit misses them.
+It also misses their reductions outside a fixed finite set of places.
+Exclude the primes of bad reduction, primes of collision with the
+initial point, and those where the identities for the totally
+ramified fibers fail to specialize.
+
+For every $p\in U$ the local degree of $f_i^k$ at $p_i$ is at most
+\[
+ M_k=\left\lceil\max\left(\{1\}\cup
+ \left\{d_i^k\left(\frac{d_i-1}{d_i}\right)^{\lfloor k/3\rfloor}
+   :1\le i\le r\right\}\right)\right\rceil=o(d^k).
+\]
+In each block of three successive factors in the local degree product,
+one factor is at most $d_i-1$. Otherwise a totally ramified point
+repeats and the orbit meets a deleted cycle, whose backward orbit
+is the cycle itself.
+
+Let $L$ be the sum of the multidegrees of $D$. At any point of $U$
+the multiplicity of $D_k$ is at most $L M_k$. To see this, take
+independent local coordinates on the lines at the image point
+and write a local equation of $D$ of total degree at most $L$.
+Each coordinate pulls back to a power of its corresponding local
+parameter times a unit. The terms of smallest weighted degree, with
+weights given by those powers, have distinct leading monomials after
+pullback. They cannot cancel.
+
+\smallskip
+\noindent\emph{Resolution and counting.}
+Take a log resolution $\pi:Y\to X$ of $D_k$ isomorphic off its support.
+Set $R=K_Y-\pi^*K_X$ using the Jacobian divisor, and
+$T=(\pi^*D_k)_{\rm red}$. For an exceptional prime $E$ meeting
+$\pi^{-1}U$ set $m_E=\ord_E(\pi^*D_k)$ and $r_E=\ord_E R$. We claim
+\begin{equation}\label{eq:mult}
+   m_E\le L M_k(1+r_E).
+\end{equation}
+At a general point of the center in $U$, an ambient coordinate
+partial derivative of the local equation of order at most $L M_k$
+is nonzero, hence is a unit at the generic point of the center.
+Each differentiation downstairs decreases the pulled-back valuation
+by at most $1+r_E$. Indeed near the generic point of $E$ use smooth
+local coordinates upstairs, one cutting out $E$. Each such derivative
+decreases the valuation by at most one, and the inverse Jacobian
+matrix has poles of order at most $r_E$ along $E$ by the adjugate
+formula. Iterating proves \eqref{eq:mult}.
+
+For $u\notin D_k$ let $p=\pi^{-1}(u)$. After excluding finitely
+many places the identities of pullbacks hold on the models, and
+components over $X\setminus U$ have no contact with $p$ outside $S$.
+For a prime of contact let $a_j$ be the local orders for the components
+of $T$, with multiplicities $m_j$ in $\pi^*D_k$. The contribution to
+the excess before weighting is
+\[
+ \sum_j m_j a_j-1=\left(\sum_j a_j-1\right)+
+                       \sum_j (m_j-1)a_j .
+\]
+Strict transforms have multiplicity one. On an exceptional component
+$r_E\ge1$ because the center has codimension at least two on a
+smooth variety. Hence $m_E-1\le2 L M_k r_E$ by \eqref{eq:mult}.
+Summing gives
+\begin{equation}\label{eq:pull}
+ \exc_S(D,y(n))\le 2 L M_k
+ \big(\NR(T,p)-\rad(T,p)+\NR(R,p)\big).
+\end{equation}
+
+Write $H=\oo_X(1,\ldots,1)$. Apply \eqref{eq:V} with boundary $T$
+and big bundle $\pi^*H$. Since $K_X=-2H$ in additive bundle notation,
+use the presentation
+$h_{K_Y+T}=-2h_X\circ\pi+h_R+h_T$ with \eqref{eq:positive}.
+The parentheses in \eqref{eq:pull} are bounded by $3h_X(u)+C_k$
+off a computable proper closed set on $Y$. Include its image under
+$G_k\pi$ and $D$ in $Z$. This is proper by dimension and closed by
+projectivity.
+
+Finally \eqref{eq:growth} gives $h_X(u)\le C d^{n-k}+C'(n+1)$
+with $C,C'$ independent of $k$ for all sufficiently large $n-k$.
+Choose $k$ such that $6 L M_k C d^{-k}<\eta/2$. For this fixed $k$
+compute the remaining constants and a threshold beyond which the
+other terms contribute at most $\eta d^n/2$. This proves
+\eqref{eq:excess}.
+\end{proof}
+
+\begin{lemma}\label{lem:lower}
+Assume \V. For a wandering coordinate $y_i$ of degree $d$ and a
+nonexceptional algebraic point $c$ of $\Line$ one can choose a
+computable $\gamma>0$ independent of $S$ such that
+\[
+ \rad(c,y_i(n))\ge \gamma d^n
+\]
+for all sufficiently large $n$, effectively once $S$ is specified.
+\end{lemma}
+\begin{proof}
+Choose $t$ with at least four distinct points in $f_i^{-t}(c)$.
+The nondecreasing level sizes, if bounded, would stabilize. Then
+each point at every sufficiently deep level has exactly one inverse
+image. Those inverse images are totally ramified, so the union of
+the levels would be finite. This contradicts nonexceptionality.
+
+Apply \eqref{eq:V} on $\Line$ to the reduced level of size $s\ge4$,
+with $A=\oo(1)$, at $y_i(n-t)$. The exceptional points are eventually
+avoided effectively by \eqref{eq:growth}. Discard any additional bad
+places before applying the inequality, so that each contact upstairs
+implies a contact with $c$ downstairs. Thus
+\[
+ \rad(c,y_i(n))\ge (s-3)h(y_i(n-t))-C.
+\]
+We may take $\gamma=c_i d^{-t}/2$, decreasing to a positive rational
+if necessary. The threshold absorbs $C$.
+\end{proof}
+
+\section{Eliminating a coordinate at a critical value}\label{sec:spec}
+
+Return to $X=B\times(\Line)^m$. For a hypersurface $H$ we use a
+multihomogeneous defining form, which exists since the Picard group of
+a product of projective lines is generated by the factor classes.
+Suppose $H$ is irreducible, depends on every nonlinear variable,
+and $m\ge2$. Choose a maximal degree index $i$, write $d=d_i$ and
+suppose $f_i$ has a wandering critical point $c$. Let $X_{\hat i}$
+and $y_{\hat i}(n)$ denote the product and orbit omitting $i$.
+
+\begin{definition}
+A specialization $b=f_i^\ell(c)$, $\ell\ge1$, is \emph{good} if the
+divisor $D_b$ on $X_{\hat i}$ obtained by putting $y_i=b$ in $H$ is
+reduced and has no coordinate divisor $y_j=a$ as a component with
+$a\in\pc(f_j)$ for $j\ne i$ nonlinear.
+\end{definition}
+
+\begin{lemma}\label{lem:force}
+Under \V, a good specialization gives a computable threshold $N$ and
+proper closed $Z\subset X_{\hat i}$ such that
+\[
+  n>N,\quad y(n)\in H \quad\Longrightarrow\quad
+  y_{\hat i}(n)\in Z.
+\]
+\end{lemma}
+\begin{proof}
+Irreducibility and dependence on the other variables ensure that the
+specialized equation is nonzero. Include $D_b$ in $Z$. At a hit
+outside its inverse image we have, away from finitely many places,
+\begin{equation}\label{eq:force}
+ v(D_b,y_{\hat i}(n))\ \ge\ v(b,y_i(n))\
+                 \ge\ 2v(c,y_i(n-\ell)).
+\end{equation}
+For the first inequality, primitive coordinates for $y_i(n)$ and $b$
+agree up to a unit modulo the indicated prime power. Substitute them
+in the integral homogeneous equation, whose value at the first tuple
+is zero. For the second, the divisor $(f_i^\ell)^*b$ contains $c$
+with multiplicity at least two. The finitely many exact contacts of
+the wandering orbit with fixed points can be handled directly.
+
+Every prime on the right with positive order contributes at least
+one unit of excess on the left. By Lemma~\ref{lem:lower},
+\[
+  \exc_S(D_b,y_{\hat i}(n))
+     \ge \rad(c,y_i(n-\ell))\ge \gamma d^{n-\ell}
+\]
+for large $n$. Here $c$ is nonexceptional since it wanders. Choose
+$\eta<\gamma d^{-\ell}$ and apply Proposition~\ref{prop:excess} to
+$D_b$ with upper degree $d$. Take $S$ large enough for both arguments,
+then compute the lower-bound threshold. The two inequalities force
+membership in the exceptional set of that proposition.
+\end{proof}
+
+\subsection{Existence of a good specialization}
+
+Call $H$ a \emph{pair cylinder} if it is the inverse image of a curve
+in two nonlinear coordinates, with both projections nonconstant.
+
+\begin{lemma}\label{lem:generic}
+If $H$ is not a pair cylinder, all but finitely many $b\in\Line$
+give a reduced divisor with no nonlinear coordinate components.
+In particular a good specialization can be found.
+\end{lemma}
+\begin{proof}
+The generic fiber over the $i$th line is integral over its function
+field and geometrically reduced in characteristic zero. The locus of
+forms of fixed multidegree with a repeated factor is closed. It is
+a finite union of images of projective multiplication maps
+$([P],[Q])\mapsto[P^2Q]$ for possible positive multidegrees of $P$.
+Hence only finitely many fibers fail reducedness.
+
+For each nonlinear $j\ne i$ expand the equation in the remaining
+variables, including the slow variables. The pairs $(b,a)$ giving
+a component $y_j=a$ in the fiber at $b$ are common zeros of the
+bihomogeneous coefficients on $(\Line)^2$. If this set contained a
+curve, its equation would divide every coefficient, forcing $H$
+itself to be a pair cylinder by irreducibility. Hence there are only
+finitely many such pairs. Factorization tests the conditions and
+the points $f_i^\ell(c)$ are distinct.
+\end{proof}
+
+\subsection{The pair alternative}
+
+We record an elementary bound used several times. If a form has
+degree $e$ in one coordinate and multidegrees $e_j$ in the others,
+then away from the simultaneous vanishing of its coefficients in the
+chosen variable, every root $p$ satisfies
+\begin{equation}\label{eq:root}
+ h(p)\le \sum_j e_j h(p_j)+C .
+\end{equation}
+Indeed local evaluation bounds the projective height of the coefficient
+vector by the right side. For a finite root use the usual root bound
+relative to the leading nonzero coefficient at each place, with
+factor two allowed at the archimedean places, and use the product
+formula. A root at infinity has height zero. All bounds are effective.
+
+\begin{lemma}\label{lem:pair}
+Let $C$ be an irreducible curve in $(\Line)^2$ involving both
+variables, and let $f,g$ have the same degree $d\ge2$. Suppose $f$
+has a wandering critical point $c$. One can find either a good
+specialization on the first coordinate, or an integer $q>0$ with
+$(f,g)^q C=C$.
+\end{lemma}
+\begin{proof}
+Run the two searches in parallel. Postcritical membership of each
+point of the specialized fiber is decidable by Section~\ref{sec:input}.
+If no good specialization exists, reducedness for all large $\ell$
+shows that for each such $\ell$ there are a critical point $c'$ of
+$g$ and $t\ge1$ with
+\[
+ (f^\ell(c),g^t(c'))\in C .
+\]
+The bound \eqref{eq:root} works in both directions everywhere on
+$C$ since a common zero of the coefficients would give a coordinate
+component. In particular $h(g^t(c'))$ tends to infinity, and $c'$
+must eventually be wandering. Equations \eqref{eq:growth} and
+\eqref{eq:root} give $|t-\ell|\le L_0$ for a fixed $L_0$ since
+there are only finitely many $c'$.
+
+Color each large $\ell$ with one possible pair $(c',t-\ell)$.
+In each disjoint block of length one greater than the number of
+colors some color repeats. Infinitely many such repetitions have the
+same positive gap $q$ and color. The corresponding first points
+are distinct and lie in $C\cap(f,g)^{-q}C$. Thus $(f,g)^q C=C$,
+since the map is finite and $C$ is irreducible. No effective bound
+on the first successful search is needed.
+\end{proof}
+
+\begin{proposition}\label{prop:pair}
+Under \V, for two wandering nonlinear coordinates satisfying the
+hypothesis of Theorem~\ref{thm:main}, visits to an irreducible curve
+$C$ involving both variables are computable. If infinitely many visits
+occur, one obtains a time $a$ and period $q>0$ such that the pair
+at time $a$ belongs to $C$ and the $q$th power of the pair map
+preserves $C$.
+\end{proposition}
+\begin{proof}
+With unequal degrees, \eqref{eq:root} bounds the larger-degree
+coordinate by the height of the other times a constant plus a
+constant. Equation \eqref{eq:growth} gives a computable cutoff.
+With equal degrees arrange that the first coordinate has a wandering
+critical point and use Lemma~\ref{lem:pair}. A good specialization
+reduces late hits by Lemma~\ref{lem:force} to a proper subset of one
+line, hence to finitely many computable candidates by height growth.
+
+In the periodic case let $T=(f,g)^q$ preserve $C$. Work on each
+residue class modulo $q$. If the starting pair belongs to $C$ the
+entire class is retained. Otherwise a first entry has a predecessor
+on some component $C'\ne C$ of $T^{-1}C$. Each such $C'$ maps onto
+$C$ by finiteness, involves both coordinates and is nonperiodic under
+$T$ since all its positive images are $C$. The first factor of $T$
+still has a wandering critical point. Lemma~\ref{lem:pair} for $T,C'$
+therefore supplies a good specialization. The preceding finite
+calculation finds all possible predecessors. This decides first
+entry on every class, after which the corresponding tail belongs to
+$C$.
+\end{proof}
+
+\section{Computing all returns}\label{sec:algorithm}
+
+We separate finding a drop in dimension from recovering the full
+answer. A \emph{periodic pair relation} for an orbit consists of two
+nonlinear indices $i,j$, an irreducible curve $C$ involving both
+variables, and $a\ge0$, $q>0$ with
+\[
+  (y_i(a),y_j(a))\in C,\qquad (f_i,f_j)^q C=C.
+\]
+It constrains the ambient orbit and need not imply a hit on the
+target under investigation.
+
+\begin{lemma}\label{lem:preliminary}
+Under the assumptions of Theorem~\ref{thm:main}, for any proper
+closed target in $X=B\times(\Line)^m$ one can produce either a
+finite list containing every hit time or a periodic pair relation.
+\end{lemma}
+\begin{proof}
+Induct on $m$, using Lemma~\ref{lem:slow} for $m=0$. Treat
+irreducible components separately and unite the finite lists,
+stopping if any periodic pair relation is found. If projection
+omitting a nonlinear coordinate has proper image, apply induction
+to that image. A pair relation in the smaller product is already a
+relation in the original one.
+
+We are left with an irreducible proper target projecting onto every
+product obtained by omitting one nonlinear coordinate. By dimension
+it is a hypersurface, and its equation depends on every nonlinear
+variable. If there is a unique largest degree, say $d_i$, expand
+in that variable. The common zero locus of its coefficients in
+$X_{\hat i}$ is proper. Apply induction there. Away from this
+locus a hit gives by \eqref{eq:root}
+\[
+  c_i d_i^n\le C\left(1+n+\sum_{j\ne i}d_j^n\right)
+\]
+for large $n$. This gives a computable cutoff and includes $m=1$.
+
+If the largest degree is shared, choose a coordinate of that degree
+having a wandering critical point. For a pair cylinder use
+Proposition~\ref{prop:pair}. Otherwise Lemmas~\ref{lem:generic}
+and \ref{lem:force} force all late hits into a proper projected
+target. Use induction on that target and add the finite prefix.
+\end{proof}
+
+\subsection{Returning through a finite cover}
+The next argument is purely geometric. It avoids any need to
+compute a Zariski closure of an orbit.
+
+\begin{lemma}\label{lem:cover}
+Let $Y,X'$ be projective varieties with endomorphisms $T,T'$ and a
+finite morphism $\rho:Y\to X'$ satisfying $\rho T=T'\rho$.
+Suppose one has the full return algorithm downstairs for the given
+projected orbit, its tails and positive step changes. Then the full
+return algorithm upstairs follows for any closed $W\subset Y$.
+\end{lemma}
+\begin{proof}
+Induct on $\dim W$, treating the empty target directly. Compute all
+visits downstairs to $\rho(W)$. Check singleton times upstairs, and
+work on each infinite progression with the new starting point $p$
+and corresponding powers of $T,T'$, retaining the same notation.
+The entire projected suborbit belongs to $\rho(W)$.
+
+Starting with $D_0=\rho(W)$ form
+\[
+ D_{j+1}=D_j\cap (T')^{-1}D_j .
+\]
+This descending chain of closed sets stabilizes by Noetherianity,
+and equality at one step implies equality thereafter. The final set
+$D_*$ is forward invariant and contains the projected orbit. Hence
+$Y_*=\rho^{-1}D_*$ is forward invariant and
+$\dim Y_*\le\dim W$ by finiteness.
+
+Decompose $Y_*$ into irreducible components, choose one containing
+$p$, and for each component choose a component containing its
+image under $T$. Irreducibility ensures that such a choice exists,
+and inclusion can be tested algebraically. Following this deterministic
+route through a finite set gives a finite prefix and a cycle. Check
+the prefix and split the rest into progressions, each staying in
+one component $A$. If $A\subset W$, retain the whole progression.
+Otherwise test the smaller target $A\cap W$ on that suborbit,
+using the original cover $Y\to X'$ with the new starting point and
+step. Its dimension is strictly less than $\dim W$. The induction
+therefore terminates and gives exactly the desired times.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Use the reductions of Section~\ref{sec:input}. Induct on the number
+of nonlinear factors, starting with Lemma~\ref{lem:slow}. The full
+ambient target gives all times. For a proper target use
+Lemma~\ref{lem:preliminary}. If the result is a finite list, check
+each time directly.
+
+For a periodic pair relation test the times before $a$. Split the
+rest into the $q$ progressions starting at $a+r$, $0\le r<q$.
+On each the pair stays on the curve $(f_i,f_j)^r C$, invariant for
+the $q$th step, giving an invariant cylinder $Y$. Drop one coordinate
+of the pair. Both projections of an irreducible projective pair
+curve involving both variables are finite, so this gives a finite
+morphism of $Y$ to a product with one fewer nonlinear variable. The
+projection commutes with the step and all later powers. The downstairs
+system still satisfies the hypotheses by stability under deletion
+and common iteration. Apply induction downstairs and
+Lemma~\ref{lem:cover} upstairs to the intersection of the original
+target with $Y$. Convert all outputs back to the original time
+variable. This proves termination and exactness.
+\end{proof}
+
+\section{Periodic critical points and a reduction to pairs}
+\label{sec:periodic}
+
+The preceding proof has a variant for certain PCF maps. A periodic
+critical point supplies arbitrary ramification at one fixed fiber.
+Unlike a wandering critical orbit, it need never supply a reduced
+specialization. The following extra input is confined to pairs.
+
+\paragraph{Input \Pair.}
+For two wandering nonlinear coordinates, including their common
+positive iterates and shifted initial values, compute all return times
+to any irreducible curve involving both coordinates. It suffices to
+supply this for pairs of equal degree in which both maps are PCF,
+by Proposition~\ref{prop:pair} and the unequal-degree height bound.
+
+\begin{theorem}\label{thm:periodic}
+Assume \V\ and \Pair, with \Sk\ if degree-one coordinates are
+present. Among the wandering nonlinear coordinates of each degree
+suppose that all but at most one map have either a wandering critical
+point or a nonexceptional periodic critical point. Then the conclusion
+of Theorem~\ref{thm:main} holds.
+\end{theorem}
+
+For split polynomials one may take \Pair\ as the two-coordinate case
+of \cite[Theorem~5.8]{Goel}, with its stated inputs. A wandering
+point of a polynomial is finite, and the affine part of a pair curve
+suffices. For example, the theorem then applies in every power of
+$z^2-1$. Its critical point $0$ has period two and is nonexceptional
+since the cycle contains the unramified point $-1$.
+
+\begin{lemma}\label{lem:gcd}
+Assume \V. Fix two wandering nonlinear coordinates of degrees at most
+$d$ and fixed algebraic values $b,a$. For every rational $\eta>0$ the
+sum
+\[
+  \sum_{\substack{v\notin S\\
+   v(b,y_i(n))>0,\ v(a,y_j(n))>0}}w_v
+\]
+is at most $\eta d^n$ for all sufficiently large $n$ outside a proper
+closed exceptional set of the pair product. The places, threshold
+and exceptional set are computable.
+\end{lemma}
+\begin{proof}
+Pull both coordinates back $k$ steps and blow up the reduced finite
+set $(f_i^k,f_j^k)^{-1}(b,a)$ on the smooth surface $(\Line)^2$.
+The relative canonical divisor is the exceptional divisor $E$.
+Away from finitely many places every simultaneous contact gives a
+reduction in the reduced center at the earlier time and hence contact
+of order at least one with $E$ on the blowup. Here one can spread
+out equality of the supports using containment of powers of the
+defining ideals. Include the center's image in the exceptional set
+for the conclusion.
+
+Apply \eqref{eq:V} with empty boundary, the pullback of $\oo(1,1)$,
+and \eqref{eq:positive} for $E$. Off the image of the excluded set
+under the blowdown followed by the pair iterate, the sum is at most
+\[
+ 3\big(h(y_i(n-k))+h(y_j(n-k))\big)+C_k .
+\]
+Choose $k$ large using \eqref{eq:growth}, then take $n$ sufficiently
+large. The image is proper by dimension.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:periodic}]
+The additional condition persists under common iteration. A periodic
+critical point remains critical and periodic, and a point with
+infinite backward orbit for a map also has infinite backward orbit
+for every positive iterate, by separating inverse levels into
+residue classes.
+
+A proper closed set on a pair product gives either finitely many
+computable visits or a periodic pair relation. Indeed points and
+coordinate curves are handled by \eqref{eq:growth}. For each other
+irreducible curve use \Pair. A whole progression on the curve
+forces its invariance under the progression step by irreducibility,
+since the pairs are distinct. This handles pair cylinders directly.
+
+The only remaining change in Lemma~\ref{lem:preliminary} occurs when
+a maximal degree $d$ is shared and we use a nonexceptional periodic
+critical point $b$ of the $i$th map in place of a wandering one.
+Specialize the hypersurface equation at $b$ to obtain a nonzero
+form $P$ on $X_{\hat i}$. Write its divisor as
+\[
+  \operatorname{div}(P)
+      =\sum_{\nu} m_\nu D_\nu+\sum_{j,a} m_{j,a}\{y_j=a\},
+\]
+where the second sum comprises all nonlinear coordinate components
+and the first comprises the remaining distinct components. Put
+$D=\sum_\nu D_\nu$ and let $M\ge1$ bound all multiplicities.
+Include $\{P=0\}$ among the proper targets on $X_{\hat i}$.
+Choose a positive multiple $\ell$ of the period of $b$ such that
+the local degree of $f_i^\ell$ at $b$ is at least $2M$.
+
+At any hit off $\{P=0\}$, a prime where $y_i(n-\ell)$ meets $b$
+gives $v(P,y_{\hat i}(n))\ge2M$ outside fixed bad places, by the
+argument of \eqref{eq:force}. Thus either the prime contributes at
+least one unit to the excess of $D$, or it gives simultaneous
+contact of $(y_i(n),y_j(n))$ with some $(b,a)$ from the second sum.
+This yields
+\[
+ \rad(b,y_i(n-\ell))\ \le\ \exc_S(D,y_{\hat i}(n))
+ + \sum_{j,a}\ \sum_{\substack{v\notin S\\
+   v(b,y_i(n))>0,\ v(a,y_j(n))>0}} w_v .
+\]
+The left side is at least $\gamma d^{n-\ell}$ by
+Lemma~\ref{lem:lower}. Apply Proposition~\ref{prop:excess} and
+Lemma~\ref{lem:gcd} with tolerances summing to less than
+$\gamma d^{-\ell}$. As before, fix the final places before computing
+the lower-bound cutoff. Every late hit therefore lies over a proper
+target on $X_{\hat i}$ or over a proper target on a pair product.
+Apply induction to the former and the pair calculation to the latter,
+even when there are just two nonlinear variables and a slow parameter.
+This proves the required preliminary alternative. The finite-cover
+argument is unchanged.
+\end{proof}
+
+\subsection*{Scope}
+A strictly preperiodic critical point need not give arbitrarily high
+ramification at a fixed fiber. If all relevant critical orbits are
+finite, their forward images can be confined to bad specializations.
+The arguments above leave open the general case of several PCF maps
+of a common degree. They also use the split structure both for
+multiplicity growth and for induction on projected orbits.
+
+\begin{thebibliography}{99}
+
+\bibitem{Skolem}
+L.~Alp\"oge, an anonymous collaborator and Claude,
+\href{https://github.com/Deicyde/alpoge-dec14/blob/e4d4ff2f8631c051f6ddfc27bb8e47996bd4ff92/Arithmetic/project-03/src/Statements/SkolemProblem.lean}{\emph{Skolem problem, project 03}},
+Lean statement in the unofficial mirror (2026), file
+\texttt{SkolemProblem.lean}. See also the
+\href{https://math.mit.edu/~drew/alpoge-anon-claude/source/index.html}{original source archive}.
+
+\bibitem{Goel}
+D.~Goel,
+\href{https://hexagonmath.org/pdf/2612.00876v2}{\emph{The Dynamical
+Mordell--Lang Conjecture Is Decidable for Abelian Varieties and
+Curves Under Split Polynomials, and Undecidable for 9 Commuting
+Unipotent Maps}}, Hexagon Math 2612.00876v2 (2026).
+
+\bibitem{Hir}
+H.~Hironaka, \emph{Resolution of singularities of an algebraic variety
+over a field of characteristic zero. I, II}, Ann. of Math. (2)
+\textbf{79} (1964), 109--203, 205--326.
+
+\bibitem{Matsu}
+Y.~Matsuzawa,
+\href{https://arxiv.org/abs/2012.04693}{\emph{Vojta's conjecture,
+heights associated with subschemes, and primitive prime divisors in
+arithmetic dynamics}}, arXiv:2012.04693.
+
+\bibitem{Mishra}
+B.~Mishra, \href{https://arxiv.org/abs/2609.15121}{\emph{The
+Dynamical Mordell--Lang Conjecture for Relatively \'Etale Systems over
+Products of Curves}}, arXiv:2609.15121.
+
+\bibitem{Vojta}
+OpenAI,
+\href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/build/main.tex}{\emph{Vojta's conjecture and strong Bombieri--Lang}},
+11 December 2026, Theorem A, equation (1.1), source at commit
+\texttt{0a7d702ba75d}.
+
+\bibitem{Sil}
+J.~H.~Silverman, \emph{The Arithmetic of Dynamical Systems},
+Graduate Texts in Mathematics \textbf{241}, Springer, 2007.
+
+\bibitem{Zhang}
+Y.~Zhang, \href{https://arxiv.org/abs/2609.07419}{\emph{On Dynamical
+Mordell--Lang Conjecture for Split Map}}, arXiv:2609.07419.
+
+\end{thebibliography}
+\end{document}

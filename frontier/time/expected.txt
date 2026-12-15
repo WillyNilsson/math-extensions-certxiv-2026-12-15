@@ -1,0 +1,6 @@
+Quartic trace, 616 identities. Positive sample offsets (3, 7, 8, 9) recover 86 states with negative starting value.
+All nine adjacent pairs of three letters, first threshold indices [1, 0, 24, 95, 0, 11, 39, 38, 13]
+Pooled bases (2, 4) genuine starts 44 other finite matches 0
+Pooled bases (2, 3) genuine starts 44 other finite matches 0
+Repeated roots, 287 anchor intervals and 77280 candidate exponents.
+Finite controls passed. No infinite theorem was checked.

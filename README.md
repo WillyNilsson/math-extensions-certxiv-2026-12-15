@@ -2,9 +2,19 @@
 
 Willy Nilsson directed this work. ChatGPT developed the mathematical arguments, prepared the papers, wrote the programs and ran the checks. The manuscripts contain written proofs. There has been no independent human review or machine verification of these proofs. Each script checks specific finite examples. A successful replay only establishes the outcome of those computations.
 
+## December research papers
+
+| Manuscript | Scope | Finite checks |
+| --- | --- | --- |
+| [Recovering time from a set of recurrence values](frontier/time/time.pdf) | First-order decidability and relative definability for finite unions of simple integer recurrence ranges. Uses classical inputs. | [Signed state recovery, trace identities and finite word decoding](frontier/time/verify.py) |
+| [Rational squares in sets of small doubling](frontier/rudin/rudin.pdf) | Conditional on the specified height input, plus the zero hypothesis for the logarithmic bound. | [Finite fields, transfer of square values and weighted energies](frontier/rudin/verify.py) |
+| [Computing return times for split rational maps](frontier/orbits/orbits.pdf) | Conditional on effective truncated Vojta. The extensions name additional hypotheses. | [Specialized hits, local estimates and finite projections](frontier/orbits/verify.py) |
+
+The manifest runs seven finite checks. To replay a new one, enter its paper folder, run `python3 verify.py` and compare the output to `expected.txt`. The `SHA256SUMS` files bind each new source, PDF, script and transcript. No general theorem or upstream result has been checked by these scripts.
+
 ## Second editions
 
-The [first editions and original manifest](https://github.com/WillyNilsson/math-extensions-certxiv-2026-12-15/tree/53a4f263a120a0fb14dd37171cc22c9d2e7aac12) remain available. The current manifest selects the four scripts under [v2](v2). Each version has its own file hashes. The analytic and logical arguments are written proofs. The finite computations do not establish them.
+The [first editions and original manifest](https://github.com/WillyNilsson/math-extensions-certxiv-2026-12-15/tree/53a4f263a120a0fb14dd37171cc22c9d2e7aac12) remain available. The previous manifest at [363f80a](https://github.com/WillyNilsson/math-extensions-certxiv-2026-12-15/tree/363f80a8c4a888adfd505edea1ac59404e3d34ce) selects the four scripts under [v2](v2). Each version has its own file hashes. The analytic and logical arguments are written proofs. The finite computations do not establish them.
 
 | Article | Changes |
 | --- | --- |
