@@ -1,0 +1,40 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Checking FixedQuery.Square
+Checking FixedQuery.Events
+Checking FixedQuery.Runs
+Checking FixedQuery.First
+Checking FixedQuery.Half
+Checking FixedQuery.Local
+Checking FixedQuery.Table
+Checking FixedQuery.Three
+Checking FixedQuery.Anchor
+Checking FixedQuery.Drift
+Checking FixedQuery.Comparison
+Checking FixedQuery.Limit
+Checking FixedQuery.Majority
+Checking FixedQuery.Compiler
+Checking FixedQuery.Diagonal
+Checking FixedQuery.LocalComputable
+Checking FixedQuery.Refinement
+Checking FixedQuery.ThreeFO
+Checking FixedQuery.Circuit
+Checking FixedQuery.GeneralDrift
+Checking FixedQuery.Family
+Checking FixedQuery.TailEstimate
+Checking FixedQuery.Windows
+Checking FixedQuery.Emission
+Checking FixedQuery.Learning
+Checking FixedQuery.Minimax
+Checking FixedQuery.Differences
+Checking FixedQuery.Raw
+Checking FixedQuery.Revision
+Checking FixedQuery.Asymptotic
+Checking FixedQuery.PolynomialDrift
+Checking FixedQuery.Interface
+Checking FixedQuery.DriftSyntax
+Checking FixedQuery.Numerical
+Checking FixedQuery
+Replaying from an empty environment
+replaying FixedQuery with --fresh
+Kernel replay passed
+34 modules, 510 public theorem rows. All local declarations audited.

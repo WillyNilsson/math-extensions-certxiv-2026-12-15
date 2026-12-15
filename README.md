@@ -34,7 +34,7 @@ The [first editions and original manifest](https://github.com/WillyNilsson/math-
 
 ## Reproduce the checks
 
-Use Python 3.11 or later at the repository root. Read the ten entries from the manifest, check every checksum and compare the complete output of each isolated script with its own archived transcript.
+Use Python 3.11 or later at the repository root. Read the eleven entries from the manifest, check every checksum and compare the complete output of each isolated script with its own archived transcript.
 
 ```sh
 python3 - <<'PYTHON'
@@ -61,6 +61,10 @@ Each folder contains the matching PDF and self-contained LaTeX source. Run pdfLa
 The [research repository](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions) holds the original notes and supervision history. See the [integration record](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/pull/39) and [edition dossier](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/main/research/supervision/2026-12-15-december-math).
 
 ## Fixed queries and two jumps
+
+[Fourth edition](frontier/fixed-v4/fixed-query-v4.pdf) · [LaTeX](frontier/fixed-v4/fixed-query-v4.tex) · [response and limits](frontier/fixed-v4/RESPONSE.md) · [combined Python source](frontier/fixed-v4/verify.py) · [complete transcript](frontier/fixed-v4/expected.txt) · [Lean sources](frontier/fixed-v4/lean) · [exact registry](frontier/fixed-v4/lean/theorems.json).
+
+The [combined result](frontier/fixed-v4/lean/FixedQuery/Numerical.lean) connects the numerical formulas to the unique answer, compiler, growth and optimal error statements under a common arithmetic hypothesis. The end-to-end proof of Theorem 1.3 and the outstanding steps for the main theorem are detailed in the [verification map](frontier/fixed-v4/lean/README.md).
 
 [Third edition](frontier/fixed-v3/fixed-query-v3.pdf) · [LaTeX](frontier/fixed-v3/fixed-query-v3.tex) · [six revisions and new theorem](frontier/fixed-v3/RESPONSE.md) · [Lean sources and verification scope](frontier/fixed-v3/lean) · [replay](frontier/fixed-v3/verify.py).
 
