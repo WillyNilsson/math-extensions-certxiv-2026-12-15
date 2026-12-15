@@ -1,6 +1,6 @@
 # Lean results for Every fixed query is computable, but the theory needs two jumps
 
-[Manuscript](../fixed-query-v5.pdf) · [Referee response](../RESPONSE.md) · [Fully qualified declarations, types and axiom lists](theorems.json)
+[Manuscript](../fixed-query-v6.pdf) · [Referee response](../RESPONSE.md) · [Fully qualified declarations, types and axiom lists](theorems.json)
 
 Willy Nilsson directed the research. ChatGPT and Codex developed the mathematical arguments, wrote the Lean code and ran the checks. This is a separate pinned project for the frontier paper. It has its own theorem registry and is outside the root Extensions count.
 

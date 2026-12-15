@@ -21,11 +21,11 @@
 \title[Fixed queries and two jumps]{Every fixed query is computable,\\ but the theory needs two jumps}
 \author{Willy Nilsson}
 \address{Independent researcher}
-\date{December 15, 2026, fifth edition}
+\date{December 15, 2026, sixth edition}
 \thanks{Willy Nilsson directed the research. ChatGPT and Codex developed the mathematical arguments, wrote the software and drafted the article. The collaboration included a prior working derivation of the target tables, single-fold encoding and compiler obstruction. This paper presents proposed proofs with AI scrutiny and finite checks. Parts of the proof have been checked in Lean. The final section specifies the remaining gaps in formal coverage. Independent expert review is open.}
 \begin{document}
 \begin{abstract}
-Let $B\ge2$ be an integer. In additive arithmetic with the unary predicate $\{nB^n:n\ge0\}$, every first-order definable relation is recursive. The complete theory has degree $0''$, and precisely this oracle strength is needed to compile formulas into ordinary decision algorithms, even for existential formulas. Every fixed existential query is polynomial-time. For every total computable time bound some fixed unary query with one quantifier alternation exceeds that bound. For either answer, the displayed definitions have a unique winning leading tuple. The lower bound on witness size concerns that presentation. One family has this uniqueness at every coefficient and realizes the full compiler lower bound. On its initial-segment subfamily, for every computable prefix length tending to infinity at each coefficient, the optimal worst-case limit superior of error fractions is $1/2$. The proposer may computably revise its solver at every stage without labelled feedback. The computability conclusion extends to any finite family of integer linear recurrence ranges whose roots of unity are simple. Its proof reduces arbitrary alternations to a finite prefix followed by a suffix of a fixed computable word. The restriction on roots of unity is sharp. Replacing $nB^n$ by $nB^n+n$ makes multiplication positive existentially definable. We also obtain a single-fold linear representation, lower bounds on explicit witnesses and a compiler for three restricted variables.
+Let $B\ge2$ be an integer. In additive arithmetic with the unary predicate $\{nB^n:n\ge0\}$, every first-order definable relation is recursive. The complete theory has degree $0''$, and precisely this oracle strength is needed to compile formulas into ordinary decision algorithms, even for existential formulas. Every fixed existential query is polynomial-time. For every total computable time bound some fixed unary query with one quantifier alternation exceeds that bound. For either answer, the displayed definitions have a unique winning leading tuple. The lower bound on witness size concerns that presentation. One family has this uniqueness at every coefficient and realizes the full compiler lower bound. On its initial-segment subfamily, for every computable prefix length tending to infinity at each coefficient, the optimal worst-case limit superior of error fractions is $1/2$. The computable proposer receives no labelled feedback. Only a halt with output zero counts as rejection, so divergence receives credit on positive inputs. The computability conclusion extends to any finite family of integer linear recurrence ranges whose roots of unity are simple. Its proof reduces arbitrary alternations to a finite prefix followed by a suffix of a fixed computable word. The restriction on roots of unity is sharp. Replacing $nB^n$ by $nB^n+n$ makes multiplication positive existentially definable. We also obtain a single-fold linear representation, lower bounds on explicit witnesses and a compiler for three restricted variables.
 \end{abstract}
 \maketitle
 
@@ -129,7 +129,7 @@ Fix a finite list of exponential polynomial terms $P_j(n)\beta_j^n$ in a number 
 \begin{proof}
 Scale once by a positive integer to make all polynomial coefficients integral over $\Z$, keeping the name $y$ for the scaled total. Let $x_j$ denote the surviving terms. Take a normal containing field $K$ and $S$ containing the infinite places and all prime divisors of the bases. Use product-formula absolute values normalized by $[K:\Q]$. Set $Y=\max_{\sigma,j}|\sigma x_j|$ using the ordinary complex absolute value over embeddings. Every base has a conjugate of modulus greater than one by Kronecker's theorem. For a surviving term at index $N$ the polynomial factor at that embedding is bounded below away from zero for all sufficiently large $N$. Thus $\log Y\gg N$ uniformly over the finitely many choices.
 
-Here is the precise estimate we use from Evertse \cite[Theorem 2, p.~228]{Evertse}. Write $d=[K:\Q]$. At a real or complex place use ordinary modulus to the power $\lambda_v=1/d$ or $2/d$ respectively. At a prime ideal $\mathfrak p$ use $(\mathrm{N}\mathfrak p)^{-\operatorname{ord}_{\mathfrak p}(\cdot)/d}$. For a fixed number of algebraic integers $x_j$ in $K$, with no nonempty zero subsum, every nonempty $T\subseteq S$ and $\epsilon>0$, one has
+Here is the precise estimate we use from Evertse \cite[Theorem 2, p.~228]{Evertse1984}. Write $d=[K:\Q]$. At a real or complex place use ordinary modulus to the power $\lambda_v=1/d$ or $2/d$ respectively. At a prime ideal $\mathfrak p$ use $(\mathrm{N}\mathfrak p)^{-\operatorname{ord}_{\mathfrak p}(\cdot)/d}$. For a fixed number of algebraic integers $x_j$ in $K$, with no nonempty zero subsum, every nonempty $T\subseteq S$ and $\epsilon>0$, one has
 \[
  \left(\prod_{w\in S}\prod_j|x_j|_w\right)
  \prod_{v\in T}\left|\sum_j x_j\right|_v
@@ -155,11 +155,13 @@ For a fixed matrix $M$ with integer entries and a fixed set of columns $S$, writ
  L_{M,S}=\{\mathbf b\in\Z^m:\exists \mathbf x\in\N^d\
  (M\mathbf x=\mathbf b\ \land\ \bigwedge_{j\in S}x_j\in\U)\}.
 \]
-Signed inputs can also be represented by pairs of naturals. Write $k=|S|$. For positive range predicates, introduce a variable for each use, retaining its argument by an equality. Eliminate all ordinary existential variables with the range variables and targets free, by Presburger elimination or the least-witness argument of Lemma~\ref{val}. Use signed integer elimination with explicit nonnegativity conditions on ordinary natural variables and on all retained range values. Keep those conditions when substituting the original signed sequences, before separating off bounded components. There remains a fixed Boolean combination of signs and congruences of forms
+Signed inputs can also be represented by pairs of naturals. Write $k=|S|$. First put the quantifier-free part of the existential query in negation normal form. For $\mathcal M_B$ replace negative memberships by the existential cases below, treating negative arguments separately. Move ordinary existential quantifiers out over the nonempty domain $\N$, renaming bound variables. Expand the remaining Boolean combination into a finite disjunction of conjunctions. This is a fixed formula, so the expansion is independent of the numerical input.
+
+\emph{Process each conjunction separately.} Only inside that branch introduce a fresh range variable for each positive membership literal, retaining its argument by an equality. No variable restricted to a possibly empty range is required by another branch. For example, take $F(n)=-1$ for every $n$. Its nonnegative range $R$ is empty, but $x\in R\lor x=0$ still accepts zero through the second branch. A branch without range literals is simply Presburger. Accept the union of the resulting branch decisions. Within a branch the reduction continues as follows. Eliminate all ordinary existential variables with the range variables and targets free, by Presburger elimination or the least-witness argument of Lemma~\ref{val}. Use signed integer elimination with explicit nonnegativity conditions on ordinary natural variables and on all retained range values. Keep those conditions when substituting the original signed sequences, before separating off bounded components. There remains a fixed Boolean combination of signs and congruences of forms
 \[
  c_\ell(\mathbf b)+\sum_{j=1}^k a_{\ell j} F_j(n_j),
 \]
-where $c_\ell$ is affine and all moduli divide a fixed integer $q\ge1$. Finite disjunctions can be handled separately. In Theorem~\ref{general} split off periodic and exceptional contributions as above, retaining the corresponding individual index tests. In $\mathcal M_B$ even negated memberships are allowed. For $x\ge0$,
+where $c_\ell$ is affine and all moduli divide a fixed integer $q\ge1$. In Theorem~\ref{general} split off periodic and exceptional contributions as above, retaining the corresponding individual index tests. In $\mathcal M_B$ even negated memberships are allowed. For $x\ge0$,
 \[
  x\notin\U\ \Longleftrightarrow\
  0<x<B\ \lor\ \exists u,v\in\U\ (0<u<x<v\le2Bu).
@@ -413,6 +415,8 @@ ordered nonzero digits determine all gaps. Finally every raw index is
 at least $N-1\ge C\ge t$, since $N\ge B^{D+C}>C$.
 \end{proof}
 
+\emph{A zero-step example.} Set $B=2$, take the two wires $e,t$ and impose $e=0$ and $t=0$ by two paths of one wire step each against empty paths. Include the separate final step $(e)$. Thus $h=2$, $s=0$, $d=3$ and there are 60 raw columns. Take $K=2$. On the unique satisfying tuple the offsets are $0,1,2,4$, so $C=4$, $D=20$ and $N=23\cdot2^{20}$. The six working positions in allocation order are $N,N+16,N+20,N,N,N$. At each such $m$ take the five pairs at $m,m+20,m+21,m+22,m+24$. In particular the last three blocks are copies of the first, forced separately by the move rows. The last row gives $z=1$. The least raw index is $N-1$.
+
 With $E=\{(e,0): e\in W\}$, replace each strict inequality $L>0$ by $L-s=1$ with its own ordinary nonnegative slack. This gives a fixed mixed system with exactly one solution at $z=B^e$ for $e\in W$ and none otherwise. Splitting fixed coefficients by copies with equality rows preserves uniqueness and gives fixed entries in $\{-1,0,1\}$ with targets in $\{0,1\}$. This is an existence theorem, without a small explicit halting matrix. The unrestricted slacks explain why the NP bound for equations with all variables restricted does not apply.
 
 \begin{corollary}\label{sharedmarks}
@@ -514,7 +518,7 @@ Here are syntax details. A record stores a presence bit, a tag, both raw slots a
 Given $e$, insert $z_e$ from Corollary~\ref{sharedmarks}. There are no zero-tag events, so the positive query has the initial-segment form of Section~\ref{sec:degrees} for this marked enumeration. Finite endpoints may depend on the encoding. It accepts zero precisely for nonemptiness and accepts every input precisely for infinitude. The same two compiler calls therefore work, and the general upper bound applies.
 
 \emph{Simultaneous time and size.}
-Fix a deterministic machine model on canonical binary inputs, with $\ell_2(0)=1$. For the given $f$ write a program of index $p$ which on input $e$ starts with $x_0=1$. At stage $i$ visit machine number $\pi_1(i)$, where $\pi_1$ is the first projection of a computable pairing, so each machine recurs arbitrarily late.
+Fix an effective numbering of deterministic multitape Turing machines, with a read-only input tape, finitely many work tapes per machine, and distinct accepting and rejecting halting states. Count one transition as one step, with the input already on its tape and the heads at their initial cells. Use canonical binary without leading zeros and the one-symbol word $0$ for zero, so $\ell_2(0)=1$. A bounded simulation reports the bit if halting occurs within the given number of transitions and reports no bit otherwise. Invalid indices can denote an infinite loop. The running time of the simulated machine is the quantity being bounded. The constructing program only needs to carry out each bounded simulation effectively. For the given $f$ write a program of index $p$ which on input $e$ starts with $x_0=1$. At stage $i$ visit machine number $\pi_1(i)$, where $\pi_1$ is the first projection of a computable pairing, so each machine recurs arbitrarily late.
 \begin{enumerate}
 \item Simulate that machine on $x_i$ for $L(1+f(L))$ steps with $L=\ell_2(x_i)$. If it returns a bit, take $j_i$ to be the opposite bit. Otherwise take $j_i=0$.
 \item Emit $(j_i,x_i)$. Only then search the corresponding system at $z=B^e$ for the raw tuple whose decoded wire is $x_i$. Calling its anchor $a_i$, set
@@ -651,11 +655,33 @@ The combined statement in \texttt{Numerical} uses one pair of input systems of f
 
 The finite replay covers cutoff tables, signed cancellations, paired readings, arithmetic gates, padding, drift, block examples and the comparison threshold on named indices. It compares both guards with direct lookup on 5,460 ordered streams at 67,356 covered thresholds and separately tests ties and absent records. The checks use no universal halting matrix. The accompanying scope notes distinguish exact finite comparisons from checks on particular witnesses. No finite replay tests an infinite time lower bound.
 
-The pinned companion tree contains only this edition. The root file \texttt{Evidence.md} gives a short index and the exact theorem types for the principal new declarations. The Lean project is the same 34-module project as in the preceding edition. The circuit allocation lemma and Proposition~\ref{finite} are written arguments. The root includes all five generations of the finite controls, their exact transcripts, and the Lean project. The finite checks include $n=g=0$ and constant affine rows. The entry file \texttt{verify.py} runs the combined article tests. The proof registry \texttt{lean/theorems.json} includes dependency hashes and complete statement types. Its separate command \texttt{python3 check.py}, run in the Lean folder with the pinned packages, recompiles the sources and checks the registry. The journal's Python sandbox does not perform that Lean build.
+The pinned companion tree contains only this edition. The root file \texttt{Evidence.md} gives a short index and the exact theorem types for the principal new declarations. The Lean project retains the 34 modules of editions four and five. The circuit allocation lemma and Proposition~\ref{finite} are written arguments. The root includes all five generations of the finite controls, their exact transcripts, and the Lean project. The finite checks include $n=g=0$ and constant affine rows. The entry file \texttt{verify.py} runs the combined article tests. The proof registry \texttt{lean/theorems.json} includes dependency hashes and complete statement types. Its separate command \texttt{python3 check.py}, run in the Lean folder with the pinned packages, recompiles the sources and checks the registry. The journal's Python sandbox does not perform that Lean build.
 
 \emph{What the representation must still supply.} The Lean theorem \texttt{Interface.\allowbreak Representation.\allowbreak high\_iff} quantifies over a supplied list of raw values. The formal link to numerical formulas alone does not say this list exhausts all active coordinates. The allocation lemma supplies that connection in the written argument. Separately, the size conclusion of \texttt{hard\_coefficient} names an actual numerical coordinate.
 
-\section*{Appendix. Four primary sources and their use}
+\clearpage
+\noindent\textbf{Coverage by statement}\par\medskip
+\begingroup\small\renewcommand{\arraystretch}{1.13}
+\noindent\begin{tabular}{@{}p{0.14\linewidth}p{0.38\linewidth}p{0.42\linewidth}@{}}
+\toprule
+Statement & Kernel-checked content & Written inputs or remaining steps\\
+\midrule
+1.1, 1.2 & Projection, synchronized runs, finite tables, compiler reductions. & Full translations, number theory, automata, oracle hierarchy and common arithmetic realization.\\
+1.3 & Complete positive existential multiplication theorem in finite syntax. & No further mathematical premise beyond its stated hypotheses.\\
+2.1--2.3 & Point logic projection with alternation and fixed-query code from effective input data. & Translate the original arithmetic syntax into that point logic, construct the data and the deterministic automaton.\\
+3.1 & No formal claim. & Evertse estimate and its application.\\
+4.1, 4.2 & Empty bands, refined-table reduction, bounded search given valid tables and certificate inequalities. & Presburger front end, effective table construction, Python and complexity bounds.\\
+5.1 & Guarded square equivalence and displacement. & Expansion into general raw circuits.\\
+6.1, 6.2 & Decoded circuits, individual marker gates, anchor frame and specialization given the presentation. & Single-fold input and global allocation of homogeneous rows, including the inverse on all raw coordinates.\\
+7.1 & Infinitude reductions and high-index test under the representation. & Uniform instantiation and full oracle classification.\\
+8.1 & Numerical records, duality, stage program, termination, size and simulator contradiction given a realization. & Construct \texttt{Numerical.}\allowbreak\texttt{Realization} for a single pair of templates and identify the bounded simulator with machine costs.\\
+8.2, 8.3 & Supporting growth and cutoff lemmas only. & The all-input system and finite-fiber promise theorem.\\
+8.4 & Exact real minimax equality and parity attainment under the same realization. & Construct the specialization from the actual raw formulas.\\
+9.1 & Unique product and auxiliary values with 28 comparisons. & Affineness read from explicit arguments. The three-index transfer takes the target decider as input.\\
+\bottomrule
+\end{tabular}\par\endgroup
+
+\section*{Appendix A. Four primary sources and their use}
 \begingroup
 \small
 \noindent\textbf{The question about the range.}
@@ -673,7 +699,7 @@ predicate. This is the authors' report of the problem's status in that version.
 
 \medskip
 \noindent\textbf{The estimate for a surviving sum.}
-Evertse \cite{Evertse}, \emph{Compositio Math.} 53 (1984), pp.~225--226 and
+The \href{https://www.numdam.org/item/CM_1984__53_2_225_0/}{NUMDAM catalogue entry} for \cite{Evertse1984} identifies Jan-Hendrik Evertse, \texttt{CM\_1984\_\_53\_2\_225\_0}, MR0766298 and Zbl 0547.10008. We cite that record and the original scan directly. No DOI is used for this item. See Evertse, \emph{Compositio Math.} 53 (1984), pp.~225--226 and
 Theorem~2, p.~228 (scan pp.~2--3 and 5).
 Fix a number field $K$ of degree $d$, a finite set $S$ of places containing
 all archimedean places, $n\ge1$ and $\epsilon>0$. There is a
@@ -739,7 +765,7 @@ fixed-base gates and establishes uniqueness of the added coordinates.
 \par\endgroup
 
 \begin{thebibliography}{99}
-\bibitem{Evertse} J.-H. Evertse, \emph{On sums of $S$-units and linear recurrences}, Compositio Mathematica 53 (1984), no.~2, 225--244. \href{https://www.numdam.org/item/CM_1984__53_2_225_0.pdf\#page=5}{Theorem 2, p.~228}.
+\bibitem{Evertse1984} Jan-Hendrik Evertse. \emph{On sums of S-units and linear recurrences}. Compositio Mathematica, vol.~53, no.~2 (1984), pp.~225--244. MR0766298. Zbl 0547.10008. \href{https://www.numdam.org/item/CM_1984__53_2_225_0/}{NUMDAM CM\_1984\_\_53\_2\_225\_0}.
 \bibitem{KNO} T. Karimov, J. Nieuwveld and J. Ouaknine, \emph{Rich sequences and decidability of arithmetic theories}, \href{https://arxiv.org/abs/2609.20415}{arXiv:2609.20415}.
 \bibitem{Karp} R. M. Karp, \emph{Reducibility among combinatorial problems}, in Complexity of Computer Computations (1972), 85--103. \href{https://doi.org/10.1007/978-1-4684-2001-2_9}{DOI}.
 \bibitem{DPRM} Yu. V. Matiyasevich, \emph{Diophantine representation of enumerable predicates}, Math. USSR-Izv. 5 (1971), 1--28. \href{https://doi.org/10.1070/IM1971v005n01ABEH001004}{DOI}.
@@ -749,4 +775,210 @@ fixed-base gates and establishes uniqueness of the added coordinates.
 \bibitem{SemF} A. L. Sem\"enov, \emph{Logical theories of one-place functions on the set of natural numbers}, Math. USSR-Izv. 22 (1984), 587--618. \href{https://doi.org/10.1070/IM1984v022n03ABEH001456}{DOI}.
 \bibitem{Thomas} W. Thomas, \emph{Languages, automata, and logic}, in Handbook of Formal Languages, vol. 3 (1997), 389--455. \href{https://www.labri.fr/perso/anca/Logic/thomas96_handbook.pdf}{Author manuscript}, Section 5.
 \end{thebibliography}
+\clearpage
+\section*{Appendix B. Direct threshold program and transcript}
+This is the actual integer scan from the combined replay, followed by its finite-cap test. Run the listing in order with Python 3.11 or later. Its last line prints 16. The four import lines are from the standard library. The solver for mixed equations, other tests and the transcript are also available directly in the
+\href{https://github.com/WillyNilsson/math-extensions-certxiv-2026-12-15/blob/000a4c66ee078ba4b43a861b06d6ca786c7974d6/verify.py}{pinned combined source}, unchanged here. Lines 138--344 contain the mixed solver and lines 345--531 include the exhaustive signed-triple, moving-root, special-case and mixed-target controls. This listing verifies the recorded finite examples only.
+\begingroup\fontsize{7.3}{8.5}\selectfont
+\begin{verbatim}
+"""Exact simultaneous high-index thresholds for up to three restricted columns.
+
+An absent key means impossible.
+A finite entry is the maximum of the minimum index. None means unbounded.
+Rows and indices are ordered as in the caller's matrix. Integer arithmetic only.
+
+Research directed by Willy Nilsson. Mathematical development and code by ChatGPT.
+"""
+
+from itertools import permutations
+from math import lcm
+
+
+def _sign(x):
+    return (x > 0) - (x < 0)
+
+
+def _cycle(B, modulus, pair):
+    """First repetition for B^i alone or for the pair (B^i, i B^i)."""
+    seen = {}
+    x, y = 1 % modulus, 0
+    while (x, y) not in seen:
+        seen[x, y] = len(seen)
+        x, y = B * x % modulus, B * (x + y) % modulus if pair else 0
+    start = seen[x, y]
+    return start, len(seen) - start
+
+
+def _first_above(B, bound):
+    """Smallest positive h such that B**h > bound."""
+    h, power = 1, B
+    while power <= bound:
+        h += 1
+        power *= B
+    return h
+
+
+def _samples(lines, start, period):
+    """Yield n and whether it is on a final ray.
+
+    Above start, split the integers whenever an affine sign might change.
+    Take the last occurrence of each residue in each bounded interval. On
+    the final ray take one complete period. Below start keep every integer.
+    """
+    for n in range(start):
+        yield n, False
+    cuts = {start}
+    for slope, constant in lines:
+        if slope:
+            root = (-constant) // slope
+            if root >= start:
+                cuts.update((root, root + 1))
+    cuts = sorted(cuts)
+    for left, right in zip(cuts, cuts[1:]):
+        for n in range(max(left, right - period), right):
+            yield n, False
+    for n in range(cuts[-1], cuts[-1] + period):
+        yield n, True
+
+
+def threshold_table(B, rows, q, k):
+    """Build the exact sign/residue table for k = 1, 2 or 3 columns."""
+    rows = tuple(tuple(row) for row in rows)
+    if (type(B) is not int or B < 2 or type(q) is not int or q < 1
+            or type(k) is not int or k not in (1, 2, 3)
+            or any(len(row) != k or any(type(a) is not int for a in row)
+                   for row in rows)):
+        raise ValueError("expected integral B >= 2, q >= 1 and rows of width 1 to 3")
+
+    C = max(1, max((abs(a) for row in rows for a in row), default=0))
+    p, P = _cycle(B, q, pair=True)
+    start = max(1, p)
+    pre, period = _cycle(B, P, pair=False)
+    D = max(p, _first_above(B, 2 * C))
+    table = {}
+
+    def residue(index):
+        return index * pow(B, index, q) % q
+
+    def scan(ordered, transformed, d, g, moving):
+        # Sorted indices are n+g+d, n+g, n. Signs are affine in n
+        # after g, d are fixed. Residues always use the original rows.
+        power = B**g
+        lines = [((A * power + c), (A * g + H) * power)
+                 for A, H, c in transformed]
+        for n, ray in _samples(lines, start, P):
+            x, y, z = residue(n + g + d), residue(n + g), residue(n)
+            key = tuple((_sign(slope * n + constant), (a*x + b*y + c*z) % q)
+                        for (a, b, c), (slope, constant) in zip(ordered, lines))
+            if ray or (moving and n >= start):
+                table[key] = None
+            elif table.get(key, -1) is not None:
+                table[key] = max(n, table.get(key, -1))
+
+    for order in permutations(range(k)):
+        # Pad missing high coefficients with zeros and fix their gaps to 0.
+        ordered = tuple((0,) * (3 - k) + tuple(row[i] for i in order)
+                        for row in rows)
+        for d in range(D + P if k == 3 else 1):
+            # Divide each row by B**n. Its sign is that of
+            # (A*(n+g) + H)*B**g + c*n. For d>=D and a!=0 the first
+            # term of the original row dominates, so retain its sign only.
+            transformed = []
+            power = B**d if d < D else 0
+            for a, b, c in ordered:
+                if d >= D and a:
+                    transformed.append((0, _sign(a), 0))
+                else:
+                    transformed.append((a * power + b, a * power * d, c))
+            if k == 1:
+                scan(ordered, transformed, 0, 0, False)
+                continue
+
+            # For g>=G every A!=0 gives the fixed sign of A. For A=0
+            # the only positive roots in n are rational multiples of B**g.
+            G = D
+            moving_roots = False
+            for A, H, c in transformed:
+                if A * H < 0:
+                    G = max(G, 1 + abs(H) // abs(A))
+                if A == 0 and H * c < 0:
+                    moving_roots = True
+            span = P
+            if moving_roots:
+                # Distinct positive roots differ by at least B**g/C**2.
+                # Denominators of exact integer roots divide B**bit_length(C).
+                G = max(G, C.bit_length() + pre,
+                        _first_above(B, C*C*(start + P + 1)))
+                span = lcm(P, period)
+            for g in range(G + span):
+                scan(ordered, transformed, d, g, g >= G)
+    return table
+
+from itertools import product
+from random import Random
+import json
+
+
+
+def _reading(B, n):
+    return n * B**n
+
+
+def _signature(rows, values, q):
+    totals = [sum(a*b for a, b in zip(row, values)) for row in rows]
+    return tuple(((v > 0) - (v < 0), v % q) for v in totals)
+
+
+def _filtered(table, signs):
+    return {key: cap for key, cap in table.items()
+            if tuple(sign for sign, _ in key) == signs}
+
+
+def check_finite_caps():
+    # A_h=(B+1)A_m with A_m>0 forces m=B, h=B+1. Requiring A_m>A_n
+    # leaves n=0,...,B-1. Thus every cutoff can be checked directly.
+    count = 0
+    for B, q in product((2, 3, 5, 11), (1, 2, 4, 6)):
+        rows = [(1, -B-1, 0), (0, 1, 0), (0, 1, -1), (0, 0, 1)]
+        table = threshold_table(B, rows, q, 3)
+        seen = {}
+        for n in range(B):
+            vals = [_reading(B, j) for j in (B+1, B, n)]
+            key = _signature(rows, vals, q)
+            seen[key] = n
+        finite = _filtered(table, (0, 1, 1, 0))
+        finite.update(_filtered(table, (0, 1, 1, 1)))
+        if finite != seen:
+            raise AssertionError((B, q, finite, seen))
+        count += 1
+    return count
+
+print(check_finite_caps())
+\end{verbatim}
+\endgroup
+\noindent\textbf{Full combined replay output.} Spaces at line breaks are reflowed below. The exact byte sequence is in \texttt{expected.txt}. The journal replays the Python code separately from the Lean project.
+\begingroup\fontsize{7.3}{8.5}\selectfont
+\begin{verbatim}
+{"finite_cutoff_tables": 16, "mixed_queries": 560, "moving_root_tables": 8,
+"narrow_interval_tables": 3, "signed_triples": 263424, "special_queries": 190}
+Sparse arithmetic agrees with 3000 direct integer evaluations.
+Nine altered witnesses rejected at the intended rows.
+20 interlocked arithmetic witnesses and 156 paired inputs checked.
+Finite controls only. No universal system or infinite theorem was verified.
+{"block_comparisons": 5400, "drift_pairs": 63990, "recovered_drift_triples": 790,
+"simultaneous_projection": 2400, "suffix_starts": 924, "vanishing_leading_runs": 2702}
+{"boundary_pairs": 15840, "divisibility_tests": 3600, "event_tests": 7920,
+"product_tests": 5000}
+{"covered": 67356, "keyed_thresholds": 1280, "old_multiple": 28216, "padded_thresholds":
+44244, "streams": 5460}
+Finite checks of ordered selection, ties, absence and size only.
+{"parity": 8385, "powers": 693, "prefix_errors": 45057, "simultaneous": 93312}
+Finite counts, shared residues and power gates only.
+{"reduced_tables": 720, "threshold_queries": 30096}
+Finite records only. The separate Lean project checks the abstract projection.
+{"dominated_at_origin": 2600, "identically_zero_affine_rows": 575, "transformed_signs":
+183750}
+Finite sign comparisons only. No verification of the full scan or compiler.
+\end{verbatim}
+\endgroup
 \end{document}

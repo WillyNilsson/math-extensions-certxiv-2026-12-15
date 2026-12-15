@@ -1,4 +1,4 @@
-# Evidence for the fifth edition
+# Evidence for the sixth edition
 
 Willy Nilsson directed this work. ChatGPT and Codex wrote the proofs, software and article. The exact types below are generated from the recorded declaration audit. All listed hypotheses matter. The 510 public entries include supporting lemmas. They do not measure a percentage of the manuscript.
 
