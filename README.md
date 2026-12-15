@@ -1,6 +1,6 @@
 # Mathematics manuscripts of 15 December 2026
 
-Willy Nilsson directed this work. ChatGPT developed the mathematical arguments, prepared the papers, wrote the programs and ran the checks. The manuscripts contain written proofs. There has been no independent human review or machine verification of these proofs. Each script checks specific finite examples. A successful replay only establishes the outcome of those computations.
+Willy Nilsson directed this work. ChatGPT developed the mathematical arguments, prepared the papers, wrote the programs and ran the checks. The manuscripts contain written proofs. Independent expert review remains open. The fixed-query revision has a separate Lean component project. No article in this manifest claims complete kernel verification. Each script checks specific finite examples. A successful replay only establishes the outcome of those computations.
 
 ## December research papers
 
@@ -10,7 +10,7 @@ Willy Nilsson directed this work. ChatGPT developed the mathematical arguments, 
 | [Rational squares in sets of small doubling](frontier/rudin/rudin.pdf) | Conditional on the specified height input, plus the zero hypothesis for the logarithmic bound. | [Finite fields, transfer of square values and weighted energies](frontier/rudin/verify.py) |
 | [Computing return times for split rational maps](frontier/orbits/orbits.pdf) | Conditional on effective truncated Vojta. The extensions name additional hypotheses. | [Specialized hits, local estimates and finite projections](frontier/orbits/verify.py) |
 
-The [first journal edition](frontier/existential/recovering-time.pdf) of Recovering Time and its [original manifest](https://github.com/WillyNilsson/math-extensions-certxiv-2026-12-15/tree/b52aadb7a1c7b0b6daecc3af64755988547be609) are preserved. The second edition adds Theorem 7.5 and new finite controls. The [first recurrence draft](frontier/time/time.pdf) predates the positive existential proof and was superseded before publication. The manifest runs seven finite checks. To replay a new one, enter its paper folder, run `python3 verify.py` and compare the output to `expected.txt`. The `SHA256SUMS` files bind each new source, PDF, script and transcript. No general theorem or upstream result has been checked by these scripts.
+The [first journal edition](frontier/existential/recovering-time.pdf) of Recovering Time and its [original manifest](https://github.com/WillyNilsson/math-extensions-certxiv-2026-12-15/tree/b52aadb7a1c7b0b6daecc3af64755988547be609) are preserved. The second edition adds Theorem 7.5 and new finite controls. The [first recurrence draft](frontier/time/time.pdf) predates the positive existential proof and was superseded before publication. The current manifest lists all active checks, including the fixed-query suite and its supplement. To replay a new one, enter its paper folder, run `python3 verify.py` and compare the output to `expected.txt`. The `SHA256SUMS` files bind each new source, PDF, script and transcript. No general theorem or upstream result has been checked by these scripts.
 
 ## Second editions
 
@@ -34,22 +34,39 @@ The [first editions and original manifest](https://github.com/WillyNilsson/math-
 
 ## Reproduce the checks
 
-Use Python 3.11 or later with its standard library. The manifest runs the four second-edition scripts together. To run the original checks instead, omit the v2/ path prefix below. To compare output with each archived result on Linux, run
+Use Python 3.11 or later at the repository root. Read the nine entries from the manifest, check every checksum and compare the complete output of each isolated script with its own archived transcript.
 
 ```sh
-set -eu
-for d in v2/serre v2/powers v2/clocks v2/spectrum; do
-  (cd "$d" && sha256sum -c SHA256SUMS)
-  python3 -I -S -B "$d/verify.py" > "$d/replayed.txt"
-  diff -u "$d/expected.txt" "$d/replayed.txt"
-done
+python3 - <<'PYTHON'
+from pathlib import Path
+import hashlib, json, subprocess, sys
+checks = json.loads(Path("certxiv.json").read_text())["checks"]
+for check in checks:
+    script = Path(check["run"])
+    root = script.parent
+    for line in (root / "SHA256SUMS").read_text().splitlines():
+        digest, name = line.split(maxsplit=1)
+        if hashlib.sha256((root / name).read_bytes()).hexdigest() != digest:
+            raise SystemExit(f"hash mismatch in {root / name}")
+    out = subprocess.check_output([sys.executable, "-I", "-S", "-B", str(script)],
+                                  timeout=check["timeout_seconds"])
+    if out != (root / "expected.txt").read_bytes():
+        raise SystemExit(f"unexpected output from {script}")
+    print("passed", script)
+PYTHON
 ```
 
-Each folder contains the matching PDF and self-contained LaTeX source. Run pdfLaTeX three times on the corresponding TeX file to resolve references. The BibTeX metadata is provided separately for indexing. The submitted articles are offered under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+Each folder contains the matching PDF and self-contained LaTeX source. Run pdfLaTeX three times on the corresponding TeX file to resolve references. The fixed-query paper includes its bibliography in the source. The submitted articles are offered under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 The [research repository](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions) holds the original notes and supervision history. See the [integration record](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/pull/39) and [edition dossier](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/main/research/supervision/2026-12-15-december-math).
 
 ## Fixed queries and two jumps
+
+[Second edition](frontier/fixed-v2/fixed-query-v2.pdf) · [LaTeX](frontier/fixed-v2/fixed-query-v2.tex) · [scope of every finite test and response to the referee](frontier/fixed-v2/RESPONSE.md) · [primary sources](frontier/fixed-v2/source-map.json) · [additional replay](frontier/fixed-v2/verify.py).
+
+The first suite remains in the manifest. The supplement compares both guards against direct lookup and tests ties, missing records and padded prefixes. The [Lean project](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/main/research/frontier/decision/lean) is checked separately. The article's main theorem remains a written proof.
+
+### Original edition
 
 [Manuscript](frontier/decision/fixed.pdf) · [LaTeX](frontier/decision/fixed.tex) · [finite replay](frontier/decision/verify.py).
 

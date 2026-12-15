@@ -1,0 +1,2 @@
+{"covered": 67356, "keyed_thresholds": 1280, "old_multiple": 28216, "padded_thresholds": 44244, "streams": 5460}
+Finite checks of ordered selection, ties, absence and size only.

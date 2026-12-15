@@ -1,0 +1,34 @@
+[
+  {
+    "section": 3,
+    "author": "Jan-Hendrik Evertse",
+    "title": "On sums of S-units and linear recurrences",
+    "year": 1984,
+    "location": "Compositio Mathematica 53(2), 225–244, Theorem 2, page 228",
+    "url": "https://www.numdam.org/item/CM_1984__53_2_225_0/"
+  },
+  {
+    "section": 4,
+    "author": "A. L. Semënov",
+    "title": "Logical theories of one-place functions on the set of natural numbers",
+    "year": 1984,
+    "location": "Math. USSR-Izv. 22(3), 587–618, Theorem 2, pages 616–617",
+    "url": "https://doi.org/10.1070/IM1984v022n03ABEH001456"
+  },
+  {
+    "section": 6,
+    "author": "Yu. Matiyasevich",
+    "title": "Towards finite-fold Diophantine representations",
+    "year": 2010,
+    "location": "Zap. Nauchn. Sem. POMI 377, 78–90, pages 80–81, equations (2) and (6)",
+    "url": "https://www.mathnet.ru/eng/znsl3816"
+  },
+  {
+    "section": 7,
+    "author": "Andrew Marks",
+    "title": "Computability theory",
+    "year": 2024,
+    "location": "Lecture notes, February 25, 2024, Proposition 17.5, page 72",
+    "url": "https://math.berkeley.edu/~marks/notes/computability_notes_v1.pdf#page=72"
+  }
+]
